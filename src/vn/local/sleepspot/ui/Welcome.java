@@ -81,17 +81,12 @@ final class Welcome {
         words(l, "SleepSpot", tr("welcome.language"));
         ScrollView s = new ScrollView(a);
         LinearLayout list = box(a, true);
-        LanguageList.fill(a, list, CARD, BG, this::speak);
+        LanguageList.fill(a, list, CARD, this::speak);
         s.addView(list);
         LinearLayout.LayoutParams p = wide(a, 24);
         p.height = 0; p.weight = 1;         // all the room there is; it scrolls when there are many
         l.addView(s, p);
-        s.post(() -> {                      // the chosen one in sight
-            for (int i = 0; i < list.getChildCount(); i++) {
-                View r = list.getChildAt(i);
-                if (r.isSelected()) s.scrollTo(0, r.getTop() - (s.getHeight() - r.getHeight()) / 2);
-            }
-        });
+        LanguageList.show(s, list);
         l.addView(answer(tr("welcome.next"), true, this::next), wide(a, 20));
     }
 
@@ -106,8 +101,13 @@ final class Welcome {
         badge(l, icon);
         words(l, question, why);
         l.addView(new Space(a), new LinearLayout.LayoutParams(1, 0, 1));
-        l.addView(answer(tr("welcome.yes"), true, () -> { key.save(a, true); next(); }), wide(a, 0));
-        l.addView(answer(tr("welcome.no"), false, () -> { key.save(a, false); next(); }), wide(a, 12));
+        Tiles.grid(a, l, 2, i -> {
+            boolean yes = i == 0;
+            FrameLayout f = Tiles.high(a, new FrameLayout(a), 84);
+            f.setBackground(card(a, 0, yes ? a.theme.ring : new int[]{BG, BG}));
+            f.addView(icon(a, yes ? R.drawable.ic_check : R.drawable.ic_close, yes ? WHITE : DIM, 40), new FrameLayout.LayoutParams(dp(a, 40), dp(a, 40), Gravity.CENTER));
+            return Tiles.tile(a, yes ? tr("welcome.yes") : tr("welcome.no"), CARD, TEXT, key.get(a) == yes, f, () -> { key.save(a, yes); next(); });
+        });
         TextView later = text(a, tr("welcome.change_later"), 13, DIM, BOLD);
         later.setGravity(Gravity.CENTER);
         l.addView(later, wide(a, 16));

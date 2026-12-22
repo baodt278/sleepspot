@@ -38,7 +38,10 @@ public final class Prefs {
     public static final Key<Integer> RING_PATTERN = number("ringPattern", 0);
     public static final Key<Integer> RING_CLOCK = number("ringClock", -1);    // -1 = same as CLOCK
     public static final Key<Integer> RING_SIZE = number("ringSize", 125);     // percent
+    public static final Key<String> RING_HELLO = text("ringHello", "");       // see core/Greeting; "" = the user's own words below
     public static final Key<String> RING_TEXT = text("ringText", "");
+    public static final Key<String> RING_NOTE = text("ringNote", "");
+    public static final Key<String> HELLO_LAST = text("helloLast", "");       // so the next random one differs
     public static final Key<Boolean> RING_MOON = flag("ringMoon", true);
     public static final Key<Boolean> RING_SONG = flag("ringSong", true);
 

@@ -20,12 +20,14 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | R12 | Năm cách tắt: chạm, vuốt, giữ, chạm 10 lần, giải toán | 2.2 |
 | R13 | Bộ màu, kiểu đồng hồ, họa tiết; màn hình báo thức chỉnh riêng, có xem trước | 2.1 |
 | R14 | Hiệu ứng nút bấm và âm thanh khi chọn; thêm được âm thanh riêng dưới 3 giây | 2.1, 2.2 |
-| R15 | Tiếng Việt và tiếng Anh; chọn từ danh sách, thêm ngôn ngữ chỉ bằng một file, câu chưa dịch hiện tiếng Anh | 2.1, danh sách từ 2.4 |
-| R16 | Tự tìm và tải bản mới từ GitHub; người dùng chạm để cài | 2.1 |
+| R15 | Tiếng Việt và tiếng Anh; mỗi ngôn ngữ là một ô có lời chào riêng, thêm ngôn ngữ chỉ bằng một file, câu chưa dịch hiện tiếng Anh | 2.1, một file mỗi ngôn ngữ từ 2.4 |
+| R16 | Tự tìm và tải bản mới từ GitHub mỗi lần mở ứng dụng và vài lần mỗi ngày ở chế độ nền; thẻ báo bản mới nằm đầu trang cho đến khi cài; người dùng chạm để cài | 2.1, mỗi lần mở từ 2.5 |
 | R17 | Lần mở đầu tiên hỏi ngôn ngữ, tự kéo âm lượng, tự bật Wi‑Fi, nạp sẵn playlist; người cập nhật từ bản cũ không bị hỏi. Ngôn ngữ của máy được chọn sẵn | 2.3, chọn sẵn từ 2.4 |
 | R18 | Năm cách chọn giờ: bánh răng, cuộn phẳng, mặt đồng hồ, nút cộng trừ, bàn phím số; có hình minh họa và nút mở thử | 2.4 |
 | R19 | Bảng xác nhận nói rõ ngày reo, ngủ được mấy chu kỳ, còn bao lâu, phát gì, âm lượng nào, có đang mất mạng không | 2.4 |
 | R20 | Âm lượng chỉnh bằng dãy vạch, thời gian chìm vào giấc ngủ chỉnh bằng cung tròn, kèm ví dụ giờ và nút chọn nhanh | 2.4 |
+| R21 | Màn hình báo thức có lời chào và lời nhắn: ngẫu nhiên mỗi lần reo (không lặp câu vừa hiện, không chào buổi sáng lúc chiều tối), chọn câu có sẵn, hoặc tự viết | 2.5 |
+| R22 | Mỗi lựa chọn trong cài đặt cho thấy nó làm gì: cách tắt, hiệu ứng nút, âm thanh, cỡ đồng hồ đều có hình hoặc chạy thử tại chỗ | 2.5 |
 
 ## Ràng buộc
 

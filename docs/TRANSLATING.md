@@ -5,7 +5,7 @@
 Mỗi ngôn ngữ là một file trong `assets/lang/`. Không phải sửa mã.
 
 1. Chép `en.properties` thành file mang mã ngôn ngữ, ví dụ `fr.properties`, `ja.properties`, `pt-BR.properties`.
-2. Dòng `language=` ghi tên ngôn ngữ bằng chính tiếng đó, ví dụ `language=Français`. Đây là tên hiện trong danh sách.
+2. Dòng `language=` ghi tên ngôn ngữ bằng chính tiếng đó, ví dụ `language=Français`. Đây là tên hiện ở chỗ chọn ngôn ngữ. Dòng `hello=` là câu "Chào buổi sáng" hiện trên ô của ngôn ngữ đó.
 3. Dịch phần sau dấu `=`. Giữ nguyên phần trước.
 4. Chạy `python3 tools/check_lang.py`.
 
@@ -27,7 +27,7 @@ Chưa hỗ trợ ngôn ngữ viết từ phải sang trái, và ngôn ngữ có 
 Each language is one file in `assets/lang/`. No code has to change.
 
 1. Copy `en.properties` to a file named after the language code, such as `fr.properties` or `pt-BR.properties`.
-2. Set `language=` to the language's own name, such as `language=Français`. The list shows this name.
+2. Set `language=` to the language's own name, such as `language=Français`. It is shown where the language is chosen, and `hello=` is the "Good morning" on its tile.
 3. Translate what follows each `=`, and leave what comes before it.
 4. Run `python3 tools/check_lang.py`.
 

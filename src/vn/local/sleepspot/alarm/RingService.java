@@ -10,8 +10,9 @@ import android.media.session.MediaController;
 import android.os.*;
 import android.util.Log;
 import android.view.KeyEvent;
+import java.util.*;
 import vn.local.sleepspot.R;
-import vn.local.sleepspot.core.StopWay;
+import vn.local.sleepspot.core.*;
 import vn.local.sleepspot.data.*;
 import vn.local.sleepspot.spotify.*;
 
@@ -41,6 +42,10 @@ public class RingService extends Service {
         startForeground(1, notification());
         if (Ringing.on) return;
         Ringing.on = true;
+        if (Prefs.RING_HELLO.get(this).equals(Greeting.RANDOM)) {
+            Ringing.greeting = Greeting.random(new Random(), Calendar.getInstance().get(Calendar.HOUR_OF_DAY), Prefs.HELLO_LAST.get(this));
+            Prefs.HELLO_LAST.set(this, Ringing.greeting);
+        }
         Net.wake(this);
         Preload.stop(this);                  // gives the volume back before it is remembered below
         String loaded = Preload.ready(this, Alarms.next(this));

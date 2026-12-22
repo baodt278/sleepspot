@@ -76,6 +76,20 @@ public final class Ui {
         return Press.on(t);
     }
 
+    /** A pill with a picture before the words. */
+    public static LinearLayout pill(Context c, int icon, String s, int bg, int fg, View.OnClickListener l) {
+        LinearLayout r = box(c, false);
+        r.setGravity(Gravity.CENTER);
+        r.setPadding(dp(c, 16), dp(c, 14), dp(c, 20), dp(c, 14));
+        r.setBackground(round(c, 28, bg));
+        r.addView(icon(c, icon, fg, 20));
+        TextView t = text(c, s, 16, fg, BOLD);
+        t.setPadding(dp(c, 10), 0, 0, 0);
+        r.addView(t);
+        r.setOnClickListener(l);
+        return Press.on(r);
+    }
+
     public static LinearLayout.LayoutParams wide(Context c, float top) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
         p.topMargin = dp(c, top);

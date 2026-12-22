@@ -2,36 +2,18 @@ package vn.local.sleepspot.ui.widget;
 
 import android.content.Context;
 import android.graphics.*;
-import android.view.View;
 
 /** A small drawing of a TimeInput style, for the tiles in the Look tab. */
-public final class PickerSample extends View {
+public final class PickerSample extends Sketch {
     private final int style;
-    private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final RectF r = new RectF();
-    private float dp, mid;
 
     public PickerSample(Context c, int style) {
         super(c);
         this.style = style;
-        p.setTextAlign(Paint.Align.CENTER);
-        p.setTypeface(Ui.BOLD);
-    }
-
-    private void box(Canvas c, float x, float y, float w, float h, float round, int color) {
-        p.setColor(color);
-        r.set(x - w / 2, y - h / 2, x + w / 2, y + h / 2);
-        c.drawRoundRect(r, round * dp, round * dp, p);
-    }
-    private void word(Canvas c, String s, float x, float y, float size, int color) {
-        p.setTextSize(size * dp); p.setColor(color);
-        c.drawText(s, x, y - (p.ascent() + p.descent()) / 2, p);
     }
 
     @Override protected void onDraw(Canvas c) {
-        dp = getResources().getDisplayMetrics().density;
-        mid = getWidth() / 2f;
-        float y = getHeight() / 2f, side = 28 * dp;
+        float mid = getWidth() / 2f, y = getHeight() / 2f, side = 28 * dp;
         if (style == TimeInput.DIAL) {
             p.setColor(Ui.CARD);
             c.drawCircle(mid, y, 38 * dp, p);

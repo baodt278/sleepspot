@@ -10,6 +10,7 @@
 | `TimeEntryTest` | R18 |
 | `GaugeTest` | R20 |
 | `LangTest` | R15 |
+| `GreetingTest` | R21 |
 | `SpotifyLinkTest` | R05 |
 | `SumTest` | R12 |
 | `ReleaseTest` | R16, C03 |
@@ -36,6 +37,8 @@ Phần dính tới Spotify, màn hình khóa và âm lượng chỉ thử đư�
 | T11 | Chọn giờ bằng từng cách trong năm cách, rồi chỉnh ±5 ở bảng xác nhận | Giờ được đặt đúng như đã chọn, số chu kỳ đổi theo | R18, R19 |
 | T12 | Kéo ngang dãy vạch âm lượng, kéo mặt trăng trên cung tròn, rồi cuộn trang bắt đầu từ dãy vạch và từ giữa cung | Giá trị đổi khi kéo, không đổi khi cuộn | R20 |
 | T13 | Thêm tạm một file ngôn ngữ chỉ có vài câu | Hiện trong danh sách, câu thiếu là tiếng Anh | R15 |
+| T14 | Cài một bản có số phiên bản thấp hơn bản mới nhất trên GitHub rồi mở | Thẻ báo bản mới hiện trong vài giây, còn nguyên sau khi bấm "Thôi", kể cả khi mất mạng | R16 |
+| T15 | Chọn lời chào ngẫu nhiên, cho reo hai lần | Hai câu khác nhau, hợp với giờ | R21 |
 
 Máy MIUI chặn `adb shell input`, nên có `TestReceiver` để bấm hộ. Chỉ adb gọi được nó:
 

@@ -20,6 +20,12 @@ public final class Release {
         return s.isEmpty() || s.length() > 8 ? 0 : Integer.parseInt(s);
     }
 
+    /** The version in ".../releases/tag/v2.4", where GitHub sends whoever asks for the latest release; "" if there is none. */
+    public static String tag(String address) {
+        int i = address == null ? -1 : address.indexOf("/releases/tag/");
+        return i < 0 ? "" : address.substring(i + 14).replaceFirst("^v", "").replaceFirst("[/?#].*", "");
+    }
+
     /** Release notes hold Vietnamese, then a line with ---, then English, which every other language gets. Markdown marks are taken out. */
     public static String notes(String body, String language) {
         String[] s = body.replace("\r", "").split("\n---+\n");

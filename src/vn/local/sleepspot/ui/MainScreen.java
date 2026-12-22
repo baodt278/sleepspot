@@ -123,7 +123,7 @@ public class MainScreen extends Screen {
         int x = demo; demo = 0;
         if (x == 1) AlarmSheets.confirm(this, System.currentTimeMillis() + 464 * MIN, 0); else if (x == 2) sleep.choose(); else if (x == 3) AlarmSheets.pick(this, System.currentTimeMillis() + 74 * MIN, 0);
         else if (x == 4) PlaylistList.add(this); else if (x == 5) PlaylistList.edit(this, Playlists.all(this).get(0));
-        else if (x == 7) PlaylistList.checkAll(this);
+        else if (x == 7) PlaylistList.checkAll(this); else if (x == 8) LanguageList.sheet(this);
         else if (x == 6) SoundList.edit(this, Clicks.all(this).get(0));
     }
     @Override int[] cardColors() { return sleep.wakeMode ? theme.wake : theme.sleep; }
@@ -145,6 +145,7 @@ public class MainScreen extends Screen {
             nav.addView(item, new LinearLayout.LayoutParams(0, -1, 1));
         }
         page.removeAllViews();
+        if (tab != SETTINGS) UpdateSheet.banner(this);          // that tab has its own card for it
         if (tab == SLEEP) sleep.draw(); else if (tab == ALARM) AlarmTab.draw(this); else if (tab == LOOKS) LooksTab.draw(this); else SettingsTab.draw(this);
         picked = "";
     }

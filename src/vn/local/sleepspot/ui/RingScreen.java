@@ -48,19 +48,30 @@ public class RingScreen extends Activity implements Ringing.Screen {
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, 0, 1);
         cp.topMargin = dp(this, 14); cp.bottomMargin = dp(this, 14);
         top.addView(face, cp);
-        String hello = Prefs.RING_TEXT.get(this);
-        TextView say = text(this, hello.isEmpty() ? RingLook.hello() : hello, 20, WHITE, BOLD);
+        String[] hello = RingLook.greeting(this, preview ? GreetingCard.random() : Ringing.greeting);
+        TextView say = text(this, hello[0], 20, WHITE, BOLD);
         say.setGravity(Gravity.CENTER);
         say.setMaxLines(3);
         say.setEllipsize(TextUtils.TruncateAt.END);
         top.addView(say, new LinearLayout.LayoutParams(-2, -2));
+        if (!hello[1].isEmpty()) {
+            TextView more = Screen.center(text(this, hello[1], 15, 0xD9FFFFFF, BOLD));
+            more.setMaxLines(3);
+            more.setEllipsize(TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(-2, -2);
+            mp.topMargin = dp(this, 6);
+            top.addView(more, mp);
+        }
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(-1, 0, 1);
         tp.bottomMargin = dp(this, 20);
         l.addView(top, tp);
         LinearLayout now = box(this, false);
         now.setBackground(round(this, 20, 0x33000000));
-        now.setPadding(dp(this, 18), dp(this, 18), dp(this, 18), dp(this, 18));
-        now.addView(icon(this, R.drawable.ic_music, WHITE, 28));
+        now.setPadding(dp(this, 16), dp(this, 16), dp(this, 18), dp(this, 16));
+        FrameLayout spot = new FrameLayout(this);
+        spot.setBackground(round(this, 24, 0x33FFFFFF));
+        spot.addView(icon(this, R.drawable.ic_music, WHITE, 24), new FrameLayout.LayoutParams(dp(this, 24), dp(this, 24), Gravity.CENTER));
+        now.addView(spot, new LinearLayout.LayoutParams(dp(this, 48), dp(this, 48)));
         LinearLayout names = box(this, true);
         names.setPadding(dp(this, 16), 0, 0, 0);
         song = text(this, "", 17, WHITE, BOLD);
@@ -73,7 +84,7 @@ public class RingScreen extends Activity implements Ringing.Screen {
         now.addView(names, new LinearLayout.LayoutParams(0, -2, 1));
         if (Prefs.RING_SONG.get(this)) l.addView(now, wide(this, 0));
         int snooze = Prefs.SNOOZE.get(this);
-        if (snooze > 0) l.addView(pill(this, tr("ring.snooze_notice", snooze), 0x33FFFFFF, WHITE, v -> send("SNOOZE")), wide(this, 20));
+        if (snooze > 0) l.addView(pill(this, R.drawable.ic_alarm, tr("ring.snooze_notice", snooze), 0x33FFFFFF, WHITE, v -> send("SNOOZE")), wide(this, 20));
         l.addView(StopView.make(this, Prefs.STOP.get(this), () -> send("STOP")), wide(this, 12));
         int[] bg = RingLook.colors(t, Prefs.RING_BACK.get(this));
         getWindow().setStatusBarColor(bg[0]);

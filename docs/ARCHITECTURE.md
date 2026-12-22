@@ -20,13 +20,13 @@ Mọi lớp đều dùng được `core` và `data`.
 
 | Lớp | Việc | File chính |
 |---|---|---|
-| `core` | Chu kỳ ngủ, đọc link Spotify, so phiên bản, phép toán để tắt báo thức, ngôn ngữ. Chạy được không cần điện thoại nên có test | `SleepPlan`, `TimeEntry`, `Gauge`, `SpotifyLink`, `Release`, `Sum`, `Lang` |
+| `core` | Chu kỳ ngủ, đọc link Spotify, so phiên bản, phép toán để tắt báo thức, ngôn ngữ. Chạy được không cần điện thoại nên có test | `SleepPlan`, `TimeEntry`, `Gauge`, `SpotifyLink`, `Release`, `Sum`, `Greeting`, `Lang` |
 | `data` | Nơi duy nhất đọc và ghi thiết lập, kèm giá trị mặc định; nạp file ngôn ngữ | `Prefs`, `Languages`, `Store`, `Ringing`, `Parts` |
 | `spotify` | Mở playlist, phát, trộn bài, nạp sẵn, thử phát, bật Wi‑Fi | `Spotify`, `Playlists`, `Preload`, `TrialPlay`, `Net` |
 | `alarm` | Hẹn giờ với Android; dịch vụ reo và chuông dự phòng | `Alarms`, `RingService` |
 | `update` | Tải bản mới, kiểm tra rồi giao cho Android cài | `Updater` |
 | `ui.widget` | Các mảnh giao diện không biết gì về màn hình chứa chúng | `Ui`, `Theme`, `ClockFace`, `TimeInput`, `Level`, `StopView`, `Clicks` |
-| `ui` | Bốn tab, bảng chọn giờ, màn hình báo thức, câu hỏi lần đầu | `Screen`, `MainScreen`, `SleepTab`, `AlarmTab`, `LooksTab`, `SettingsTab`, `RingScreen` |
+| `ui` | Bốn tab, bảng chọn giờ, màn hình báo thức, câu hỏi lần đầu | `Screen`, `Tiles`, `MainScreen`, `SleepTab`, `AlarmTab`, `LooksTab`, `SettingsTab`, `RingScreen` |
 | gốc | Vỏ mỏng mang tên đã khai trong `AndroidManifest.xml` | `MainActivity`, `AlarmService`, `MediaAccess`… |
 
 ## Quy tắc
@@ -36,6 +36,8 @@ Mọi lớp đều dùng được `core` và `data`.
 3. **Phép tính mới đặt ở `core` và có test.** `core` không được import `android.*`.
 4. **`ui.widget` không biết màn hình nào dùng nó.** Cần báo ngược lên thì nhận một hàm gọi lại.
 5. **Không viết chữ cho người dùng trong mã.** Mọi câu nằm trong `assets/lang/`, mã gọi `tr("nhóm.tên", giá trị…)`. Xem [TRANSLATING.md](TRANSLATING.md).
+
+6. **Giao diện mới dùng lại các mảnh có sẵn.** Xem [DESIGN.md](DESIGN.md).
 
 ## Một lần báo thức
 

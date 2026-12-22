@@ -32,7 +32,7 @@ final class AlarmSheets {
     static void time(Screen a, String title, int hour, int min, Runnable now, Time done) {
         LinearLayout c = box(a, true);
         Dialog d = a.sheet(c);
-        c.addView(Screen.center(text(a, title, 18, TEXT, BOLD)), wide(a, 0));
+        Tiles.header(a, c, R.drawable.ic_clock, title, "");
         TimeInput p = TimeInput.make(a, Prefs.PICKER.get(a), hour, min);
         d.setOnShowListener(x -> p.enter());
         c.addView(p, wide(a, 14));
@@ -96,13 +96,10 @@ final class AlarmSheets {
     /** A small picture and what it says. */
     private static void line(Screen a, LinearLayout c, int icon, String s, int color) {
         LinearLayout r = box(a, false);
-        r.addView(icon(a, icon, color == DIM ? GOLD : color, 20));
+        r.addView(Tiles.badge(a, icon, BG, color == DIM ? GOLD : color));
         TextView t = text(a, s, 14, color == DIM ? TEXT : color, BOLD);
-        t.setPadding(dp(a, 12), 0, 0, 0);
         r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
-        LinearLayout.LayoutParams p = wide(a, 14);
-        p.leftMargin = p.rightMargin = dp(a, 6);
-        c.addView(r, p);
+        c.addView(r, wide(a, 10));
     }
 
     /** Moves the time, never to less than a minute from now. */

@@ -19,6 +19,10 @@ public class ReleaseTest {
         no(Release.newer("99999999999", "2.2"));
         no(Release.newer("2.3-beta", "2.3"));
     }
+    public void theLatestVersionIsReadFromTheAddress() {
+        same("2.4", Release.tag("https://github.com/a/b/releases/tag/v2.4")); same("2.10.1", Release.tag("/a/b/releases/tag/2.10.1?x=1"));
+        same("", Release.tag("https://github.com/a/b/releases")); same("", Release.tag(null)); same("", Release.tag("https://github.com/login"));
+    }
     public void notesInTheRightLanguageWithoutMarkdown() {
         String body = "## Mới\r\n- Một **điều** `mới`\r\n\r\n---\r\n\r\n## New\r\n- One thing\r\n";
         same("Mới\n• Một điều mới", Release.notes(body, "vi"));

@@ -10,7 +10,7 @@ import vn.local.sleepspot.core.Lang;
 /** The languages in assets/lang. A new file there is a new language, nothing else has to change. */
 public final class Languages {
     private static final String DIR = "lang", END = ".properties";
-    private static Map<String, String> names;       // id to its own name, "en" to "English"
+    private static List<Item> all;
 
     private Languages() {}
 
@@ -22,18 +22,24 @@ public final class Languages {
         Lang.use(id, id.equals(Lang.BASE) ? base : read(c, id), base);
     }
 
-    /** Id and own name of every language, sorted by name. */
-    public static synchronized Map<String, String> all(Context c) {
-        if (names != null) return names;
-        Map<String, String> byName = new TreeMap<>(), out = new LinkedHashMap<>();
+    /** A language that can be chosen, described in its own words. */
+    public static final class Item {
+        public final String id, name, hello;
+        Item(String id, Properties p) { this.id = id; name = p.getProperty("language", id); hello = p.getProperty("hello", name); }
+    }
+
+    /** Every language, sorted by name. */
+    public static synchronized List<Item> all(Context c) {
+        if (all != null) return all;
+        List<Item> out = new ArrayList<>();
         try {
             for (String f : c.getAssets().list(DIR)) if (f.endsWith(END)) {
                 String id = f.substring(0, f.length() - END.length());
-                byName.put(read(c, id).getProperty("language", id), id);
+                out.add(new Item(id, read(c, id)));
             }
         } catch (IOException e) { throw new UncheckedIOException(e); }
-        byName.forEach((name, id) -> out.put(id, name));
-        return names = out;
+        out.sort(Comparator.comparing(i -> i.name));
+        return all = out;
     }
 
     /** The phone's own language where there is one. */
@@ -41,7 +47,9 @@ public final class Languages {
         LocaleList l = c.getResources().getConfiguration().getLocales();
         List<String> wanted = new ArrayList<>();
         for (int i = 0; i < l.size(); i++) wanted.add(l.get(i).toLanguageTag());
-        return Lang.best(wanted, all(c).keySet());
+        List<String> there = new ArrayList<>();
+        for (Item i : all(c)) there.add(i.id);
+        return Lang.best(wanted, there);
     }
 
     /** "Tiếng Anh" for "en" while Vietnamese is spoken. */

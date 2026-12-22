@@ -4,6 +4,7 @@ import static vn.local.sleepspot.core.Lang.tr;
 
 import android.content.Context;
 import android.graphics.drawable.*;
+import vn.local.sleepspot.core.Greeting;
 import vn.local.sleepspot.data.*;
 
 /** How the alarm screen looks: its background colours, pattern and greeting. */
@@ -24,5 +25,12 @@ public final class RingLook {
         return new LayerDrawable(new Drawable[]{new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, colors(t, n)), new Pattern(pattern, Ui.dp(c, 1), 0)});
     }
 
-    public static String hello() { return tr("ring.hello"); }
+    /** Greeting and the line under it, for what was saved in RING_HELLO; random is what to show if that says so. */
+    public static String[] greeting(Context c, String random) {
+        String id = Prefs.RING_HELLO.get(c);
+        if (id.equals(Greeting.RANDOM)) id = random;
+        if (Greeting.all().contains(id)) return new String[]{tr("hello." + id), tr("hello." + id + "_note")};
+        String own = Prefs.RING_TEXT.get(c);
+        return new String[]{own.isEmpty() ? tr("hello.time") : own, Prefs.RING_NOTE.get(c)};
+    }
 }

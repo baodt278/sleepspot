@@ -9,6 +9,7 @@ import android.widget.*;
 import java.io.IOException;
 import java.util.List;
 import org.json.JSONObject;
+import vn.local.sleepspot.R;
 import vn.local.sleepspot.core.SpotifyLink;
 import vn.local.sleepspot.data.Store;
 import vn.local.sleepspot.spotify.*;
@@ -37,6 +38,7 @@ final class PlaylistList {
                 String id = o.optString("id");
                 LinearLayout r = box(a, false);
                 r.setPadding(0, dp(a, 10), 0, dp(a, 10));
+                r.addView(Tiles.cover(a, id));
                 r.addView(a.label(o.optString("name"), state(o), color(a, o)), new LinearLayout.LayoutParams(0, -2, 1));
                 Switch s = new Switch(a);
                 s.setChecked(o.optBoolean("on"));
@@ -69,8 +71,7 @@ final class PlaylistList {
     static void add(Screen a) {
         LinearLayout c = box(a, true);
         Dialog d = a.sheet(c);
-        c.addView(text(a, tr("playlists.add_title"), 20, TEXT, BOLD));
-        c.addView(text(a, tr("playlists.add_how"), 14, DIM, BOLD), wide(a, 6));
+        Tiles.header(a, c, R.drawable.ic_music, tr("playlists.add_title"), tr("playlists.add_how"));
         EditText link = a.field(tr("playlists.link"), ""), name = a.field(tr("playlists.name_hint"), "");
         c.addView(link, wide(a, 14));
         c.addView(name, wide(a, 10));
@@ -117,9 +118,7 @@ final class PlaylistList {
         String id = o.optString("id");
         LinearLayout c = box(a, true);
         Dialog d = a.sheet(c);
-        c.addView(text(a, tr("playlists.edit_title"), 20, TEXT, BOLD));
-        TextView s = text(a, state(o), 14, color(a, o), BOLD);
-        c.addView(s, wide(a, 6));
+        Tiles.header(a, c, Tiles.cover(a, id), tr("playlists.edit_title"), state(o));
         EditText name = a.field(tr("app.name"), o.optString("name"));
         c.addView(name, wide(a, 14));
         Runnable save = () -> {
@@ -127,12 +126,12 @@ final class PlaylistList {
             if (!n.isEmpty()) Store.set(a, Playlists.KEY, id, "name", n);
         };
         LinearLayout r = box(a, false);
-        r.addView(a.small(tr("playlists.test_play"), v -> { save.run(); d.dismiss(); TrialPlay.start(a, id); a.render(); }), new LinearLayout.LayoutParams(0, -2, 1));
+        r.addView(a.small("▶  " + tr("playlists.test_play"), v -> { save.run(); d.dismiss(); TrialPlay.start(a, id); a.render(); }), new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1);
         p.leftMargin = dp(a, 8);
         r.addView(a.delete(() -> { Store.remove(a, Playlists.KEY, id); d.dismiss(); a.render(); }), p);
         c.addView(r, wide(a, 12));
-        c.addView(text(a, tr("playlists.test_play_note"), 13, DIM, BOLD), wide(a, 10));
+        Tiles.tip(a, c, tr("playlists.test_play_note"), DIM);
         a.buttons(c, d, tr("app.save"), true, () -> { save.run(); a.render(); });
         d.show();
     }

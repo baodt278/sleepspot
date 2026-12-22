@@ -8,7 +8,9 @@ LANG = ROOT / "assets/lang"
 BASE = "en"                 # as Lang.BASE
 FULL = {"en", "vi"}         # these must have every text; others may lack some and show English there
 # Keys put together while the app runs: the start of the key, and where the rest comes from.
-BUILT = {"theme.": ("ui/widget/Theme.java", r'new Theme\("(\w+)"'), "sound.": ("ui/widget/Clicks.java", r'BUILT_IN = \{(.*?)\}')}
+BUILT = {"theme.": ("ui/widget/Theme.java", r'new Theme\("(\w+)"'), "sound.": ("ui/widget/Clicks.java", r'BUILT_IN = \{(.*?)\}'),
+         "hello.": ("core/Greeting.java", r'IDS = \{(.*?)\}')}
+HEAD = {"language", "hello"}      # a language about itself, read by data/Languages
 # Names of playlists are data, not texts.
 NOT_TEXT = {"Playlists.java"}
 
@@ -20,7 +22,7 @@ def read(f):
         if not line.strip() or line.startswith("#"):
             continue
         key, eq, value = line.partition("=")
-        if not eq or not re.fullmatch(r"language|[a-z]+\.\w+(\.one)?", key):
+        if not eq or not re.fullmatch(r"language|hello|[a-z]+\.\w+(\.one)?", key):
             errors.append(f"{f.name}:{n}: not key=text: {line[:40]}")
         elif key in out:
             errors.append(f"{f.name}:{n}: {key} is there twice")
@@ -48,6 +50,8 @@ for start, (name, pattern) in BUILT.items():
         found = re.findall(pattern, (SRC / name).read_text(encoding="utf-8"), flags=re.S)
         for i in re.findall(r"\w+", " ".join(found)):
             used[start + i] = name
+            if start == "hello.":
+                used[start + i + "_note"] = name
 
 all_ = {f.stem: read(f) for f in sorted(LANG.glob("*.properties"))}
 base = all_[BASE]
@@ -55,14 +59,14 @@ for key, where in used.items():
     if key not in base:
         errors.append(f"{where}: {key} is not in {BASE}.properties")
 for key in base:
-    if key != "language" and key.removesuffix(".one") not in used:
+    if key not in HEAD and key.removesuffix(".one") not in used:
         errors.append(f"{BASE}.properties: {key} is not used")
 marks = lambda s: set(re.findall(r"\{\d\}", s))
 for id_, texts in all_.items():
     if not re.fullmatch(r"[a-z]{2,3}(-[A-Z]{2}|-[A-Z][a-z]{3})?", id_):
         errors.append(f"{id_}.properties: the name must be a language code such as fr or pt-BR")
-    if "language" not in texts:
-        errors.append(f"{id_}.properties: language= is missing, the name shown in the list")
+    for h in sorted(HEAD - set(texts)):
+        errors.append(f"{id_}.properties: {h}= is missing, it is shown where the language is chosen")
     missing = [k for k in base if k not in texts and not k.endswith(".one")]
     (errors if id_ in FULL else notes).extend([f"{id_}.properties: {len(missing)} texts missing: {', '.join(missing[:5])}{'…' if len(missing) > 5 else ''}"] if missing else [])
     for key, text in texts.items():
@@ -72,5 +76,5 @@ for id_, texts in all_.items():
         elif marks(text) != marks(base[plain]) and not (key != plain and marks(text) <= marks(base[plain])):
             errors.append(f"{id_}.properties: {key} must have the same {{0}}, {{1}}… as in {BASE}")
 
-print("\n".join(notes + errors) if errors else "\n".join(notes + [f"languages ok: {', '.join(all_)} ({len(base) - 1} texts)"]))
+print("\n".join(notes + errors) if errors else "\n".join(notes + [f"languages ok: {', '.join(all_)} ({len(base) - len(HEAD)} texts)"]))
 sys.exit(bool(errors))

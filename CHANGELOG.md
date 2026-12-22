@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 2.5
+
+- Mở ứng dụng là thấy bản mới: kiểm tra mỗi lần mở thay vì 6 giờ một lần, có thẻ báo ở đầu trang cho đến khi cài (R16).
+- Kiểm tra bản mới không còn dùng tới giới hạn 60 lượt mỗi giờ của GitHub (R16).
+- Lời chào có sẵn 8 câu, có chế độ ngẫu nhiên, thêm dòng lời nhắn bên dưới (R21).
+- Làm lại phần chọn ngôn ngữ và mọi cài đặt còn lại: ô có hình minh họa, thước kéo, nút chọn nhanh, biểu tượng cho từng mục (R15, R22).
+- Cùng một kiểu thiết kế cho cả ứng dụng, từ câu hỏi lần đầu đến màn hình báo thức; thẻ gợi ý giờ cho thấy số chu kỳ. Quy tắc ghi trong docs/DESIGN.md.
+
 ## 2.4
 
 - Năm cách chọn giờ (R18), bảng xác nhận báo thức mới (R19).

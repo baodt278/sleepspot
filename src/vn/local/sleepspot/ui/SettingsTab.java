@@ -7,6 +7,7 @@ import android.content.*;
 import android.net.Uri;
 import android.provider.Settings;
 import android.widget.*;
+import vn.local.sleepspot.R;
 import vn.local.sleepspot.core.*;
 import vn.local.sleepspot.data.*;
 import vn.local.sleepspot.ui.widget.SleepArc;
@@ -21,31 +22,20 @@ final class SettingsTab {
         boolean missing = missing(a);
         if (missing) access(a);              // nothing works without these, so they come first
         fallAsleep(a);
-        // "Language" stays readable for someone who picked one they cannot read
-        String title = tr("settings.language"), name = Languages.all(a).getOrDefault(Lang.id(), Lang.id());
-        a.fold("language", title.equals("Language") ? title : title + " · Language", name, c ->
-                LanguageList.fill(a, c, BG, CARD, id -> { Prefs.LANGUAGE.set(a, id); a.swap(); }));
+        LanguageList.row(a);
         if (!missing) access(a);
         updates(a);
     }
 
     private static void fallAsleep(Screen a) {
-        LinearLayout c = a.panel(tr("settings.fall_asleep"));
+        LinearLayout c = a.panel(R.drawable.ic_moon, tr("settings.fall_asleep"));
         int now = Prefs.FALL_ASLEEP.get(a);
         TextView example = Screen.center(text(a, asleepAt(now), 14, DIM, BOLD));
         LinearLayout.LayoutParams p = wide(a, 10);
         p.height = dp(a, 178);
         c.addView(new SleepArc(a, now, v -> { Prefs.FALL_ASLEEP.set(a, v); example.setText(asleepAt(v)); }, a::render), p);
         c.addView(example, wide(a, 2));
-        LinearLayout quick = box(a, false);
-        for (int m : new int[]{5, 10, 15, 30}) {
-            TextView t = a.small(SleepPlan.span(m), v -> { Prefs.FALL_ASLEEP.set(a, m); a.render(); });
-            if (m == now) { t.setBackground(round(a, 28, GOLD)); t.setTextColor(ON); }
-            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, -2, 1);
-            if (quick.getChildCount() > 0) q.leftMargin = dp(a, 8);
-            quick.addView(t, q);
-        }
-        c.addView(quick, wide(a, 14));
+        Tiles.quick(a, c, now, SleepPlan::span, n -> Prefs.FALL_ASLEEP.set(a, n), 5, 10, 15, 30);
     }
     private static String asleepAt(int min) {
         long now = System.currentTimeMillis();
@@ -63,32 +53,39 @@ final class SettingsTab {
     static boolean missing(Screen a) { return !notifications(a) || !Settings.canDrawOverlays(a); }
 
     private static void updates(Screen a) {
-        LinearLayout c = a.panel(tr("settings.updates"));
-        TextView state = text(a, UpdateSheet.state(a), 14, DIM, BOLD);
-        c.addView(state, wide(a, 4));
-        a.toggle(c, tr("settings.auto_update"), tr("settings.auto_update_note"),
+        LinearLayout c = a.panel(R.drawable.ic_download, tr("settings.updates")), r = box(a, false);
+        r.addView(Tiles.badge(a, R.drawable.ic_moon, GOLD, ON));
+        r.addView(a.label("SleepSpot " + Updater.installed(a).versionName, UpdateSheet.state(), UpdateSheet.ready() ? GOLD : DIM), new LinearLayout.LayoutParams(0, -2, 1));
+        c.addView(r, wide(a, 12));
+        a.toggle(c, R.drawable.ic_wifi, tr("settings.auto_update"), tr("settings.auto_update_note"),
                 Prefs.AUTO_UPDATE.get(a), on -> { Prefs.AUTO_UPDATE.set(a, on); Updater.schedule(a); });
-        c.addView(a.small(tr("settings.check_now"), v -> UpdateSheet.check(a, true)), wide(a, 12));
+        if (UpdateSheet.ready()) c.addView(pill(a, tr("update.install"), GOLD, ON, v -> UpdateSheet.offer(a, true)), wide(a, 14));
+        else c.addView(a.small(tr("settings.check_now"), v -> UpdateSheet.check(a, true)), wide(a, 14));
     }
 
     private static void permissions(Screen a, LinearLayout c) {
         Uri me = Uri.parse("package:" + a.getPackageName());
-        row(a, c, tr("settings.notifications"), tr("settings.notifications_why"),
+        row(a, c, R.drawable.ic_bell, tr("settings.notifications"), tr("settings.notifications_why"),
                 notifications(a), new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
-        row(a, c, tr("settings.overlay"), tr("settings.overlay_why"),
+        row(a, c, R.drawable.ic_layers, tr("settings.overlay"), tr("settings.overlay_why"),
                 Settings.canDrawOverlays(a), new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, me));
-        row(a, c, tr("settings.lock_screen"), tr("settings.lock_screen_why"),
+        row(a, c, R.drawable.ic_lock, tr("settings.lock_screen"), tr("settings.lock_screen_why"),
                 null, new Intent("miui.intent.action.APP_PERM_EDITOR").putExtra("extra_pkgname", a.getPackageName()));
-        row(a, c, tr("settings.autostart"), tr("settings.autostart_why"),
+        row(a, c, R.drawable.ic_battery, tr("settings.autostart"), tr("settings.autostart_why"),
                 null, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me));
     }
 
-    private static void row(Screen a, LinearLayout parent, String name, String why, Boolean ok, Intent open) {
+    private static void row(Screen a, LinearLayout parent, int icon, String name, String why, Boolean ok, Intent open) {
         LinearLayout r = box(a, false);
-        r.setPadding(0, dp(a, 12), 0, dp(a, 12));
-        r.addView(a.label(name, why, DIM), new LinearLayout.LayoutParams(0, -2, 1));
-        TextView s = text(a, ok == null ? tr("settings.open") : ok ? tr("settings.granted") : tr("settings.grant"), 14, ok != null && ok ? a.good() : GOLD, BOLD);
-        s.setPadding(dp(a, 12), 0, 0, 0);
+        r.setPadding(0, dp(a, 9), 0, dp(a, 9));
+        boolean done = ok != null && ok;
+        r.addView(Tiles.badge(a, icon, BG, done ? a.good() : GOLD));
+        r.addView(Tiles.wrap(a.label(name, why, DIM)), new LinearLayout.LayoutParams(0, -2, 1));
+        TextView s = text(a, ok == null ? tr("settings.open") : ok ? "✓ " + tr("settings.granted") : tr("settings.grant"), 13, done ? a.good() : ok == null ? TEXT : ON, BOLD);
+        if (!done) {                         // looks like a button only while there is something to do
+            s.setBackground(round(a, 18, ok == null ? BG : GOLD));
+            s.setPadding(dp(a, 14), dp(a, 8), dp(a, 14), dp(a, 8));
+        }
         r.addView(s);
         r.setOnClickListener(v -> {
             try { a.startActivity(open); } catch (Exception e) {

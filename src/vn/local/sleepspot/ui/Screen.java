@@ -40,11 +40,11 @@ abstract class Screen extends Activity {
 
     void title(String s) { page.addView(text(this, s, 28, TEXT, BOLD)); }
 
-    LinearLayout panel(String name) {
+    LinearLayout panel(int icon, String name) {
         LinearLayout c = box(this, true);
         c.setBackground(round(this, 20, CARD));
-        c.setPadding(dp(this, 18), dp(this, 16), dp(this, 18), dp(this, 16));
-        c.addView(text(this, name, 17, TEXT, BOLD));
+        c.setPadding(dp(this, 14), dp(this, 14), dp(this, 14), dp(this, 16));
+        Tiles.header(this, c, icon, name, "");
         page.addView(c, wide(this, 16));
         return c;
     }
@@ -57,8 +57,9 @@ abstract class Screen extends Activity {
         LinearLayout c = box(this, true), head = box(this, false), body = box(this, true);
         c.setBackground(round(this, 20, CARD));
         head.setBackground(round(this, 20, CARD));
-        head.setPadding(dp(this, 18), dp(this, 14), dp(this, 14), dp(this, 14));
+        head.setPadding(dp(this, 14), dp(this, 14), dp(this, 14), dp(this, 14));
         head.setMinimumHeight(dp(this, 64));
+        head.addView(Tiles.badge(this, Tiles.ICONS.get(key), BG, GOLD));
         head.addView(label(name, now, DIM), new LinearLayout.LayoutParams(0, -2, 1));
         ImageView arrow = icon(this, R.drawable.ic_expand, DIM, 26);
         arrow.setRotation(open[0] ? 180 : 0);
@@ -85,53 +86,27 @@ abstract class Screen extends Activity {
     /** Small heading between groups of cards. */
     void head(String s) { page.addView(text(this, s, 15, DIM, BOLD), wide(this, 26)); }
 
-    /** One line of a list where only one can be chosen. */
-    void choice(LinearLayout c, String name, String note, boolean on, Runnable pick) {
+    /** A picture and a name with a switch on the right; the picture lights up when it is on. */
+    void toggle(LinearLayout c, int icon, String name, String note, boolean on, Consumer<Boolean> save) {
         LinearLayout r = box(this, false);
-        r.setPadding(0, dp(this, 8), 0, dp(this, 8));
-        RadioButton b = new RadioButton(this);
-        b.setChecked(on); b.setClickable(false);
-        r.addView(b);
-        LinearLayout t = label(name, note, DIM);
-        t.setPadding(dp(this, 8), 0, 0, 0);
-        r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
-        r.setOnClickListener(v -> { picked = name; pick.run(); });
-        if (on && picked.equals(name)) Press.pop(r); else Press.on(r);
-        c.addView(r);
-    }
-
-    /** A name with a switch on the right. */
-    void toggle(LinearLayout c, String name, String note, boolean on, Consumer<Boolean> save) {
-        LinearLayout r = box(this, false);
-        r.addView(label(name, note, DIM), new LinearLayout.LayoutParams(0, -2, 1));
+        r.addView(Tiles.badge(this, icon, on ? GOLD : BG, on ? ON : DIM));
+        r.addView(Tiles.wrap(label(name, note, DIM)), new LinearLayout.LayoutParams(0, -2, 1));
         Switch s = new Switch(this);
         s.setChecked(on);
         s.setContentDescription(name);
-        s.setOnCheckedChangeListener((v, x) -> save.accept(x));
+        s.setOnCheckedChangeListener((v, x) -> { save.accept(x); r.postDelayed(this::render, 220); });
         r.addView(s);
         r.setOnClickListener(v -> s.toggle());      // the whole line, not just the small switch
-        c.addView(r, wide(this, 10));
+        c.addView(r, wide(this, 12));
     }
 
-    /** Clicks on every step, higher to the right. */
-    void slider(LinearLayout c, int min, int max, int value, IntFunction<String> show, IntConsumer save) {
-        TextView v = text(this, show.apply(value), 28, GOLD, LIGHT);
+    /** A big value over a ruler to pull; save runs on every step. */
+    void ruler(LinearLayout c, String name, int min, int max, int step, int value, IntFunction<String> show, IntConsumer save) {
+        TextView v = center(text(this, show.apply(value), 30, GOLD, LIGHT));
         c.addView(v, wide(this, 6));
-        SeekBar s = new SeekBar(this);
-        s.setMin(min); s.setMax(max); s.setProgress(value);
-        s.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar b, int n, boolean user) {
-                v.setText(show.apply(n));
-                save.accept(n);
-                if (!user) return;
-                if (n == min || n == max) Clicks.lock(Screen.this);
-                else Clicks.tick(Screen.this, 0.8f + 0.45f * (n - min) / (max - min), .8f);
-                b.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
-            }
-            public void onStartTrackingTouch(SeekBar b) {}
-            public void onStopTrackingTouch(SeekBar b) { b.post(() -> render()); }      // the card shows the value in its heading
-        });
-        c.addView(s, wide(this, 8));
+        LinearLayout.LayoutParams p = wide(this, 10);
+        p.height = dp(this, 56);
+        c.addView(new Ticks(this, name, min, max, step, value, n -> { v.setText(show.apply(n)); save.accept(n); }, this::render), p);
     }
 
     // ---- inside a card or a sheet ----

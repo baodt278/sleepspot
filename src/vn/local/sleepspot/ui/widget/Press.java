@@ -26,8 +26,20 @@ public final class Press {
     }
 
     /** The same effect once, for a view that was just redrawn as the chosen one. */
-    public static void pop(View v) {
-        int kind = Prefs.PRESS.get(v.getContext());
+    public static void pop(View v) { pop(v, Prefs.PRESS.get(v.getContext()), () -> on(v)); }
+
+    /** Plays an effect over and over while the view is on the screen, to show what it does. */
+    public static void demo(View v, int kind) {
+        if (kind != NONE) v.postDelayed(new Runnable() {
+            @Override public void run() {
+                if (!v.isAttachedToWindow()) return;
+                if (v.isShown()) pop(v, kind, () -> {});
+                v.postDelayed(this, 1500);
+            }
+        }, 600);
+    }
+
+    private static void pop(View v, int kind, Runnable then) {
         if (kind == NONE) return;
         v.setStateListAnimator(null);       // it would pull the view back while this plays
         Animator a;
@@ -36,7 +48,7 @@ public final class Press {
             if (kind == FADE) v.setAlpha(.35f); else { v.setScaleX(kind == BOUNCE ? .86f : .93f); v.setScaleY(v.getScaleX()); }
             a = to(v, 1, 1, kind == BOUNCE ? 420 : 240, kind == BOUNCE ? new OvershootInterpolator(5) : new DecelerateInterpolator());
         }
-        a.addListener(new AnimatorListenerAdapter() { @Override public void onAnimationEnd(Animator x) { on(v); } });
+        a.addListener(new AnimatorListenerAdapter() { @Override public void onAnimationEnd(Animator x) { then.run(); } });
         a.start();
     }
 

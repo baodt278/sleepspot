@@ -5,11 +5,13 @@ import static vn.local.sleepspot.ui.widget.Ui.*;
 
 import android.app.Dialog;
 import android.content.Intent;
+import android.view.Gravity;
 import android.widget.*;
+import java.util.List;
 import org.json.JSONObject;
 import vn.local.sleepspot.R;
 import vn.local.sleepspot.data.*;
-import vn.local.sleepspot.ui.widget.Clicks;
+import vn.local.sleepspot.ui.widget.*;
 
 /** The card with the selection sounds, and the sheet to edit one. */
 final class SoundList {
@@ -23,36 +25,26 @@ final class SoundList {
     }
 
     private static void list(Screen a, LinearLayout c) {
-        LinearLayout r = box(a, false);
-        r.addView(text(a, tr("sounds.switch"), 14, DIM, BOLD), new LinearLayout.LayoutParams(0, -2, 1));
-        Switch s = new Switch(a);
-        s.setChecked(Prefs.CLICKS.get(a));
-        s.setContentDescription(tr("sounds.title"));
-        s.setOnCheckedChangeListener((v, on) -> { Prefs.CLICKS.set(a, on); a.render(); if (on) Clicks.preview(a); });
-        r.addView(s);
-        c.addView(r, wide(a, 4));
+        a.toggle(c, R.drawable.ic_volume, tr("sounds.switch"), "", Prefs.CLICKS.get(a), on -> { Prefs.CLICKS.set(a, on); if (on) Clicks.preview(a); });
         if (!Prefs.CLICKS.get(a)) return;
 
         String chosen = Clicks.chosen(a);
-        for (JSONObject o : Clicks.all(a)) {
+        List<JSONObject> l = Clicks.all(a);
+        Tiles.grid(a, c, l.size(), i -> {
+            JSONObject o = l.get(i);
             String id = o.optString("id");
             boolean on = id.equals(chosen);
-            LinearLayout row = box(a, false);
-            row.setPadding(0, dp(a, 4), 0, dp(a, 4));
-            RadioButton b = new RadioButton(a);
-            b.setChecked(on); b.setClickable(false);
-            row.addView(b);
-            LinearLayout name = a.label(Clicks.name(o), id.startsWith("file_") ? tr("sounds.yours") : "", DIM);
-            name.setPadding(dp(a, 8), 0, 0, 0);
-            row.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
-            ImageView e = icon(a, R.drawable.ic_edit, DIM, 44);
-            e.setPadding(dp(a, 12), dp(a, 12), dp(a, 12), dp(a, 12));
+            FrameLayout f = Tiles.high(a, new FrameLayout(a), 56);
+            FrameLayout.LayoutParams wp = new FrameLayout.LayoutParams(-1, -1);
+            wp.rightMargin = dp(a, 28);          // the pencil sits there
+            f.addView(new WaveSample(a, id, on), wp);
+            ImageView e = icon(a, R.drawable.ic_edit, DIM, 40);
+            e.setPadding(dp(a, 11), dp(a, 4), dp(a, 4), dp(a, 11));
             e.setContentDescription(tr("sounds.edit", Clicks.name(o)));
             e.setOnClickListener(v -> edit(a, o));
-            row.addView(e);
-            row.setOnClickListener(v -> { Clicks.choose(a, id); a.render(); });
-            c.addView(row);
-        }
+            f.addView(e, new FrameLayout.LayoutParams(dp(a, 40), dp(a, 40), Gravity.TOP | Gravity.END));
+            return Tiles.tile(a, Clicks.name(o), BG, TEXT, on, f, () -> { Clicks.choose(a, id); a.render(); });
+        });
         c.addView(a.small(tr("sounds.add_button"), v -> a.startActivityForResult(
                 new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*"), PICK)), wide(a, 10));
         if (!Clicks.complete(a)) c.addView(a.small(tr("sounds.restore"),
@@ -63,7 +55,10 @@ final class SoundList {
         String id = o.optString("id");
         LinearLayout c = box(a, true);
         Dialog d = a.sheet(c);
-        c.addView(text(a, tr("sounds.edit_title"), 20, TEXT, BOLD));
+        Tiles.header(a, c, R.drawable.ic_volume, tr("sounds.edit_title"), Clicks.name(o));
+        LinearLayout.LayoutParams wp = wide(a, 14);
+        wp.height = dp(a, 56);
+        c.addView(new WaveSample(a, id, true), wp);
         EditText name = a.field(tr("app.name"), Clicks.name(o));
         c.addView(name, wide(a, 14));
         c.addView(a.delete(() -> { Clicks.remove(a, id); d.dismiss(); a.render(); }), wide(a, 12));

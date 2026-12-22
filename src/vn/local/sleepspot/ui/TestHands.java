@@ -60,23 +60,6 @@ public final class TestHands {
                 + " after: " + b.getScaleX() + " " + b.getAlpha() + " " + b.getTranslationX()), 900);
     }
 
-    /** Drags the first slider from its left end to its right end through real touch events. */
-    public static void drag() {
-        SeekBar b = front == null ? null : slider(front.getWindow().getDecorView());
-        if (b == null) { Log.w(Parts.TAG, "drag: no slider"); return; }
-        long t0 = SystemClock.uptimeMillis();
-        int steps = 45, w = b.getWidth();
-        for (int i = 0; i <= steps; i++) {
-            int n = i;
-            b.postDelayed(() -> {
-                MotionEvent e = MotionEvent.obtain(t0, SystemClock.uptimeMillis(), n == 0 ? MotionEvent.ACTION_DOWN : n == steps ? MotionEvent.ACTION_UP : MotionEvent.ACTION_MOVE, (float) w * n / steps, b.getHeight() / 2f, 0);
-                b.dispatchTouchEvent(e);
-                e.recycle();
-                if (n == steps) Log.i(Parts.TAG, "drag done value=" + b.getProgress() + " clicks=" + Clicks.played);
-            }, i * 40L);
-        }
-    }
-
     /** Touches the slide or hold button from one point to another (0..1 of its width) over some time. */
     public static void stopButton(float from, float to, int ms) {
         View b = front == null ? null : stop(front.getWindow().getDecorView());
@@ -116,11 +99,6 @@ public final class TestHands {
         return null;
     }
 
-    private static SeekBar slider(View v) {
-        if (v instanceof SeekBar) return (SeekBar) v;
-        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) { SeekBar b = slider(((ViewGroup) v).getChildAt(i)); if (b != null) return b; }
-        return null;
-    }
     private static View find(View v, String text) {
         if (v.getVisibility() != View.VISIBLE) return null;
         if (v instanceof TextView && ((TextView) v).getText().toString().startsWith(text)) return v;

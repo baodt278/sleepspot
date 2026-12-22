@@ -23,7 +23,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 - **Tự bật Wi‑Fi** trước báo thức nếu máy không có mạng (tùy chọn, mặc định tắt).
 - **Năm cách chọn giờ**: bánh răng, cuộn phẳng, mặt đồng hồ, nút cộng trừ hoặc bàn phím số.
 - **Giao diện**: 20 bộ màu, 8 kiểu đồng hồ, 14 họa tiết.
-- **Màn hình báo thức tùy chỉnh được**: màu nền, họa tiết, kiểu và cỡ đồng hồ, lời chào, thời gian báo lại. Có nút xem trước.
+- **Màn hình báo thức tùy chỉnh được**: màu nền, họa tiết, kiểu và cỡ đồng hồ. Lời chào ngẫu nhiên mỗi lần reo, chọn câu có sẵn hoặc tự viết. Có nút xem trước.
 - **Nhiều cách tắt báo thức**: chạm, vuốt, giữ 2 giây, chạm 10 lần hoặc giải toán.
 - **Hiệu ứng khi bấm nút**: lún xuống, nảy, lắc, mờ đi, hoặc tắt hẳn.
 - **Âm thanh khi chọn giờ và kéo thanh trượt**, thêm được âm thanh của riêng bạn.
@@ -43,11 +43,11 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 
 ## Cập nhật hoạt động thế nào
 
-Ứng dụng hỏi GitHub khi bạn mở nó (tối đa 6 giờ một lần) và mỗi ngày một lần ở chế độ nền. Bản mới được tải về và kiểm tra mã SHA-256, tên gói, số phiên bản, khóa ký. Android luôn bắt người dùng xác nhận, nên bạn cần chạm **Cài**. Tắt được trong **Cài đặt › Cập nhật**.
+Ứng dụng hỏi GitHub mỗi khi bạn mở nó và vài lần mỗi ngày ở chế độ nền. Bản mới được tải về và kiểm tra mã SHA-256, tên gói, số phiên bản, khóa ký. Android luôn bắt người dùng xác nhận, nên bạn cần chạm **Cài**. Tắt được trong **Cài đặt › Cập nhật**.
 
 ## Dành cho người phát triển
 
-[Yêu cầu](docs/REQUIREMENTS.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Kiểm thử](docs/TESTING.md) · [Quy trình phát hành](docs/RELEASING.md) · [Nhật ký thay đổi](CHANGELOG.md)
+[Yêu cầu](docs/REQUIREMENTS.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Thiết kế](docs/DESIGN.md) · [Kiểm thử](docs/TESTING.md) · [Quy trình phát hành](docs/RELEASING.md) · [Nhật ký thay đổi](CHANGELOG.md)
 
 ## Quyền riêng tư
 
@@ -62,7 +62,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 <p>
 <img src="docs/en_sleep.png" width="24%" alt="Sleep tab, light theme">
 <img src="docs/en_patterns.png" width="24%" alt="Card patterns">
-<img src="docs/en_ringback.png" width="24%" alt="Alarm screen options">
+<img src="docs/en_ringback.png" width="24%" alt="Greetings on the alarm screen">
 <img src="docs/en_ring.png" width="24%" alt="Alarm screen">
 </p>
 
@@ -76,7 +76,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 - **Turns on Wi‑Fi** before the alarm if there is no internet (optional, off by default).
 - **Five ways to pick a time**: gears, flat list, clock dial, plus and minus, or a number pad.
 - **Looks**: 20 themes, 8 clock faces, 14 card patterns.
-- **Customisable alarm screen**: background, pattern, clock style and size, greeting, snooze length, with a preview.
+- **Customisable alarm screen**: background, pattern, clock style and size, with a preview. The greeting can be random, ready-made or your own.
 - **Several ways to stop the alarm**: tap, slide, hold for 2 seconds, tap 10 times or solve sums.
 - **Button effects**: sink, bounce, shake, fade, or none.
 - **Click sounds** for the time wheels and sliders, including your own files.
@@ -93,7 +93,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 
 ### Updates and privacy
 
-The app asks GitHub when you open it (at most every 6 hours) and once a day in the background. It checks a new version's SHA-256, package name, version and signing key before offering it. Android always asks you to confirm the install. There are no accounts, ads or tracking; the only network calls go to Spotify (playlist links) and GitHub (updates).
+The app asks GitHub whenever you open it and a few times a day in the background. It checks a new version's SHA-256, package name, version and signing key before offering it. Android always asks you to confirm the install. There are no accounts, ads or tracking; the only network calls go to Spotify (playlist links) and GitHub (updates).
 
 ### Build
 
@@ -109,7 +109,7 @@ The first build creates a local `debug.keystore`, which is ignored by Git. A bui
 
 ### How the project is organised
 
-These documents are in Vietnamese: [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [testing](docs/TESTING.md), [development and releases](docs/RELEASING.md), [changelog](CHANGELOG.md).
+These documents are in Vietnamese: [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [design](docs/DESIGN.md), [testing](docs/TESTING.md), [development and releases](docs/RELEASING.md), [changelog](CHANGELOG.md).
 
 ---
 
