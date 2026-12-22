@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 import java.io.*;
+import vn.local.sleepspot.update.Updater;
 
 /** Lets the system installer read the one downloaded update, and nothing else. */
 public class ApkProvider extends ContentProvider {

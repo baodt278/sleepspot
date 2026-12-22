@@ -43,6 +43,10 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 
 Ứng dụng hỏi GitHub khi bạn mở nó (tối đa 6 giờ một lần) và mỗi ngày một lần ở chế độ nền. Bản mới được tải về và kiểm tra mã SHA-256, tên gói, số phiên bản, khóa ký. Android luôn bắt người dùng xác nhận, nên bạn cần chạm **Cài**. Tắt được trong **Cài đặt › Cập nhật**.
 
+## Dành cho người phát triển
+
+[Yêu cầu](docs/REQUIREMENTS.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Kiểm thử](docs/TESTING.md) · [Quy trình phát hành](docs/RELEASING.md) · [Nhật ký thay đổi](CHANGELOG.md)
+
 ## Quyền riêng tư
 
 Ứng dụng không có tài khoản, quảng cáo hay theo dõi. Nó chỉ gọi mạng tới Spotify (kiểm tra link playlist) và GitHub (tìm bản mới).
@@ -96,7 +100,13 @@ No Gradle: plain Java and the Android command-line tools. You need JDK 17 or lat
 ./build.sh "$ANDROID_HOME/platforms/android-34" "$ANDROID_HOME/build-tools/34.0.0"
 ```
 
+The build first checks the rules between the code's layers and runs the unit tests; `./check.sh <platform dir>` does only that.
+
 The first build creates a local `debug.keystore`, which is ignored by Git. A build signed with your own key cannot install over an official release. `tools/` holds the scripts that generate the click sounds and theme styles.
+
+### How the project is organised
+
+These documents are in Vietnamese: [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [testing](docs/TESTING.md), [development and releases](docs/RELEASING.md), [changelog](CHANGELOG.md).
 
 ---
 

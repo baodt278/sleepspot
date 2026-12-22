@@ -1,0 +1,40 @@
+# Yêu cầu
+
+Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mục kiểm thử](TESTING.md) và trong [nhật ký thay đổi](../CHANGELOG.md). Yêu cầu mới lấy số tiếp theo, yêu cầu bỏ đi thì ghi "đã bỏ" chứ không dùng lại số.
+
+## Chức năng
+
+| Mã | Yêu cầu | Từ bản |
+|---|---|---|
+| R01 | Gợi ý giờ dậy theo chu kỳ 90 phút, cộng thời gian chìm vào giấc ngủ, xếp từ ngắn đến dài; có chợp mắt 15 và 30 phút | 2.1 |
+| R02 | Gợi ý giờ đi ngủ khi đã biết giờ muốn dậy; bỏ những giờ đã qua | 2.1 |
+| R03 | Đặt báo thức ở giờ bất kỳ bằng bánh xe, chỉnh nhanh ±5 phút trước khi xác nhận | 2.1 |
+| R04 | Báo thức phát một bài ngẫu nhiên từ các playlist Spotify đang bật | 2.1 |
+| R05 | Thêm, sửa, xóa, khôi phục playlist; kiểm tra link; thử phát | 2.1 |
+| R06 | Spotify không phát được sau thời gian đã chọn (mặc định 30 giây) thì dùng chuông của máy | 2.1, chỉnh được từ 2.2.2 |
+| R07 | Reo được khi máy khóa bằng vân tay, mã PIN hoặc hình vẽ; nạp sẵn playlist lúc đặt | 2.2.1 |
+| R08 | Chỉ nghe thấy bài mới, không nghe bài cũ rồi mới đổi | 2.2.2 |
+| R09 | Tự kéo âm lượng khi reo dù máy đang tắt tiếng, xong trả lại như cũ; tắt được | 2.2.2 |
+| R10 | Tự bật Wi‑Fi trước báo thức nếu không có mạng (mặc định tắt); báo trước khi máy đang mất mạng | 2.2.2 |
+| R11 | Báo lại sau 1 đến 30 phút, hoặc không có nút báo lại | 2.1 |
+| R12 | Năm cách tắt: chạm, vuốt, giữ, chạm 10 lần, giải toán | 2.2 |
+| R13 | Bộ màu, kiểu đồng hồ, họa tiết; màn hình báo thức chỉnh riêng, có xem trước | 2.1 |
+| R14 | Hiệu ứng nút bấm và âm thanh khi chọn; thêm được âm thanh riêng dưới 3 giây | 2.1, 2.2 |
+| R15 | Tiếng Việt và tiếng Anh | 2.1 |
+| R16 | Tự tìm và tải bản mới từ GitHub; người dùng chạm để cài | 2.1 |
+| R17 | Lần mở đầu tiên hỏi ngôn ngữ, tự kéo âm lượng, tự bật Wi‑Fi, nạp sẵn playlist; người cập nhật từ bản cũ không bị hỏi | 2.3 |
+
+## Ràng buộc
+
+| Mã | Ràng buộc |
+|---|---|
+| C01 | Cập nhật không được làm mất thiết lập, quyền đã cấp hay báo thức đang chờ |
+| C02 | Mọi bản phát hành ký bằng cùng một khóa; khóa không bao giờ nằm trong kho mã |
+| C03 | Bản cập nhật tải về phải đúng mã SHA‑256, tên gói, khóa ký và số phiên bản cao hơn |
+| C04 | Ứng dụng chỉ gọi mạng tới Spotify và GitHub, không theo dõi người dùng |
+| C05 | Android 10 trở lên; `targetSdkVersion` giữ ở 28 vì Android chỉ cho tự bật Wi‑Fi đến mức đó |
+
+## Giới hạn đã biết
+
+- Android không cho ứng dụng nào tự bật dữ liệu di động.
+- Khi máy khóa, Spotify không cho đổi playlist. Nếu nghe nhạc khác sau khi đặt báo thức, báo thức phát từ danh sách nghe sau cùng.
