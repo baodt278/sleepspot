@@ -200,7 +200,6 @@ public class MainActivity extends Activity {
         if (wakeMode) page.addView(pill(this, tr("Đặt báo thức ", "Set alarm for ") + hm(wake), GOLD, ON, v -> confirm(wake)), wide(this, 18));
         page.addView(text(this, (wakeMode ? tr("Nên lên giường lúc", "Go to bed at") : tr("Nên dậy lúc", "Wake up at")) + tr(" (đã tính " + fall / MIN + " phút để ngủ)", " (incl. " + fall / MIN + " min to fall asleep)"), 15, DIM, BOLD), wide(this, 28));
 
-        if (!wakeMode) customCard(start + fall + 60 * MIN);
         int shown = 0;
         for (int n : LENGTHS) {
             long t = wakeMode ? wake - n * MIN - fall : (start + fall + n * MIN) / MIN * MIN;
@@ -240,21 +239,6 @@ public class MainActivity extends Activity {
     }
 
     int pattern() { return Alarms.prefs(this).getInt("pattern", 1); }
-
-    private void customCard(long suggestion) {
-        LinearLayout c = box(this, false);
-        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-        g.setColor(CARD); g.setCornerRadius(dp(this, 20)); g.setStroke(dp(this, 2), GOLD);
-        c.setBackground(g);
-        c.setPadding(dp(this, 20), dp(this, 16), dp(this, 20), dp(this, 16));
-        LinearLayout left = box(this, true);
-        left.addView(text(this, tr("Tự chọn giờ dậy", "Pick any wake-up time"), 19, TEXT, BOLD));
-        left.addView(text(this, tr("Giờ bất kỳ, không theo chu kỳ", "Any time, ignoring sleep cycles"), 14, DIM, BOLD));
-        c.addView(left, new LinearLayout.LayoutParams(0, -2, 1));
-        c.addView(icon(this, R.drawable.ic_edit, GOLD, 24));
-        c.setOnClickListener(v -> pickAlarm(suggestion));
-        page.addView(c, wide(this, 10));
-    }
 
     private void card(long shown, int n, long alarm) {
         LinearLayout c = box(this, false);
