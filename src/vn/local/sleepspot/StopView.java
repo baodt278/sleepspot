@@ -41,16 +41,21 @@ final class StopView extends View {
     /** Easy enough to do half asleep, but not without thinking. */
     private static View sums(Context c, Runnable stop) {
         LinearLayout all = box(c, true), row = box(c, false);
-        TextView q = text(c, "", 26, WHITE, BOLD);
+        all.setBackground(round(c, 24, 0x33000000));
+        all.setPadding(dp(c, 14), dp(c, 14), dp(c, 14), dp(c, 14));
+        TextView step = text(c, "", 14, 0xCCFFFFFF, BOLD), q = text(c, "", 32, WHITE, BOLD);
+        step.setGravity(Gravity.CENTER);
         q.setGravity(Gravity.CENTER);
-        all.addView(q, wide(c, 0));
-        all.addView(row, wide(c, 10));
+        all.addView(step, wide(c, 0));
+        all.addView(q, wide(c, 2));
+        all.addView(row, wide(c, 12));
         int[] done = {0};
         Random r = new Random();
         Runnable[] next = new Runnable[1];
         next[0] = () -> {
             int a = 3 + r.nextInt(7), b = 3 + r.nextInt(7), d = 2 + r.nextInt(18), right = a * b + d;
-            q.setText(a + " × " + b + " + " + d + " = ?   " + (done[0] + 1) + "/" + SUMS);
+            q.setText(a + " × " + b + " + " + d + " = ?");
+            step.setText(tr("Giải để tắt báo thức · Câu " + (done[0] + 1) + " trên " + SUMS, "Solve to stop the alarm · " + (done[0] + 1) + " of " + SUMS));
             TreeSet<Integer> set = new TreeSet<>(Collections.singleton(right));
             while (set.size() < 4) set.add(Math.max(1, right + r.nextInt(21) - 10));
             row.removeAllViews();
@@ -59,7 +64,10 @@ final class StopView extends View {
                     if (n == right && ++done[0] == SUMS) { stop.run(); return; }
                     v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                     next[0].run();
-                    if (n != right) Press.shake(q).start();
+                    if (n != right) {
+                        Press.shake(q).start();
+                        step.setText(tr("Chưa đúng, thử câu khác · Câu " + (done[0] + 1) + " trên " + SUMS, "Not quite, try another · " + (done[0] + 1) + " of " + SUMS));
+                    }
                 });
                 t.setPadding(0, dp(c, 14), 0, dp(c, 14));
                 t.setTextSize(19);

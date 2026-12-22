@@ -33,6 +33,17 @@ final class MusicTab {
                     : tr("Báo thức sẽ phát ngẫu nhiên từ danh sách bạn nghe gần nhất.", "The alarm shuffles whatever you played last."), 13, DIM, BOLD), wide(a, 8));
         }
 
+        LinearLayout wait = a.panel(tr("Chuông dự phòng", "Backup alarm sound"));
+        wait.addView(text(a, tr("Nếu Spotify chưa phát, dùng chuông mặc định sau", "If Spotify is not playing, use the default sound after"), 14, DIM, BOLD), wide(a, 4));
+        a.slider(wait, 2, 24, Alarms.fallback(a) / 5, n -> n * 5 + tr(" giây", " seconds"), false, n -> p.edit().putInt("fallback", n * 5).apply());
+        wait.addView(text(a, tr("Spotify lên tiếng sau đó thì chuông tự nhường.", "If Spotify starts later, it takes over."), 13, DIM, BOLD), wide(a, 4));
+
+        LinearLayout net = a.panel(tr("Khi mất mạng", "Without internet"));
+        a.toggle(net, tr("Tự bật Wi‑Fi", "Turn on Wi‑Fi"), tr("Trước khi reo, nếu máy không có mạng", "Before the alarm, if there is no internet"),
+                Net.auto(a), on -> p.edit().putBoolean("wifi", on).apply());
+        net.addView(text(a, tr("Android không cho ứng dụng tự bật dữ liệu di động. Nếu vẫn không có mạng, báo thức dùng chuông mặc định.",
+                "Android does not let apps turn on mobile data. If there is still no internet, the default alarm sound is used."), 13, DIM, BOLD), wide(a, 8));
+
         int[] on0 = {Playlists.enabled(a).size(), Playlists.all(a).size()};
         a.fold("playlists", "Playlist", tr("Đang bật " + on0[0] + " trên " + on0[1], on0[0] + " of " + on0[1] + " on"), true, c -> {
             LinearLayout top = box(a, false);
@@ -62,7 +73,13 @@ final class MusicTab {
                     v -> { Playlists.restore(a); a.render(); }), wide(a, 8));
         });
 
-        a.slider(a.panel(tr("Âm lượng báo thức", "Alarm volume")), 10, 100, p.getInt("vol", 70), n -> n + "%", true, v -> p.edit().putInt("vol", v).apply());
+        LinearLayout vol = a.panel(tr("Âm lượng báo thức", "Alarm volume"));
+        boolean raise = p.getBoolean("raise", true);
+        a.toggle(vol, tr("Tự kéo âm lượng", "Set the volume by itself"), tr("Kêu dù máy đang tắt tiếng, xong trả lại như cũ", "Rings even if muted, then puts it back"),
+                raise, on -> { p.edit().putBoolean("raise", on).apply(); a.render(); });
+        if (raise) a.slider(vol, 10, 100, p.getInt("vol", 70), n -> n + "%", true, v -> p.edit().putInt("vol", v).apply());
+        else vol.addView(text(a, tr("Báo thức dùng âm lượng hiện tại của máy. Nếu máy đang tắt tiếng, bạn sẽ không nghe thấy gì.",
+                "The alarm uses the phone's current volume. If the phone is muted, you will hear nothing."), 13, a.bad(), BOLD), wide(a, 8));
         a.page.addView(pill(a, tr("Thử báo thức sau 15 giây", "Test the alarm in 15 seconds"), GOLD, ON,
                 v -> a.confirm(System.currentTimeMillis() + 15_000)), wide(a, 20));
     }

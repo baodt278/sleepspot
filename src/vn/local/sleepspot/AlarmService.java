@@ -17,14 +17,14 @@ public class AlarmService extends Service {
     static String status = "";
     static String testUri;      // set only by TestReceiver
 
-    private static final int FALLBACK_AFTER = 60, SILENCE_LIMIT = 12, GIVE_UP = 20 * 60;
+    private static final int SILENCE_LIMIT = 12, GIVE_UP = 20 * 60;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private PowerManager.WakeLock wake;
     private MediaPlayer tone;
     private String uri;
-    private int sec, silent, tries, oldVolume = -1;
-    private boolean heard, linked, fixed;
+    private int sec, silent, tries, oldVolume = -1, oldAlarm = -1, volume;
+    private boolean raise, loud, heard, linked, fixed;
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -41,6 +41,7 @@ public class AlarmService extends Service {
         startForeground(1, notification());
         if (ringing) return;
         ringing = true;
+        Net.wake(this);
         Preload.stop(this);                  // gives the volume back before it is remembered below
         String loaded = Preload.ready(this, Alarms.next(this));
         Alarms.prefs(this).edit().remove("at").apply();
@@ -51,7 +52,9 @@ public class AlarmService extends Service {
         oldVolume = am.getStreamVolume(AudioManager.STREAM_MUSIC);
         int max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
         int pct = Alarms.prefs(this).getInt("vol", 70);
-        am.setStreamVolume(AudioManager.STREAM_MUSIC, Math.max(1, max * pct / 100), 0);
+        raise = Alarms.prefs(this).getBoolean("raise", true);
+        volume = raise ? Math.max(1, max * pct / 100) : oldVolume;
+        am.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0);       // until the new song plays, see shuffle()
 
         uri = testUri != null ? testUri : loaded != null ? loaded : Playlists.random(this);
         fixed = testUri != null;
@@ -71,11 +74,10 @@ public class AlarmService extends Service {
                 if (!heard) {
                     heard = true;
                     Log.i(TAG, "Spotify audible after " + sec + "s, linked=" + linked);
-                    if (c != null) h.postDelayed(AlarmService.this::shuffle, 500);
+                    if (c != null) shuffle(c); else loud(null);
                     if (linked) h.postDelayed(AlarmService.this::bringBack, 800);
                 }
-                stopTone();
-                say(title(c));
+                if (loud) { stopTone(); say(title(c)); }
             } else {
                 silent++;
                 // Only a ":play" link really switches playlist; Spotify ignores playFromUri and resumes the old
@@ -89,7 +91,7 @@ public class AlarmService extends Service {
                         else if (tries == 32) { Log.i(TAG, sec + "s play"); c.getTransportControls().play(); }
                     }
                 }
-                if (tone == null && silent >= (heard ? SILENCE_LIMIT : FALLBACK_AFTER)) startTone();
+                if (tone == null && silent >= (heard ? SILENCE_LIMIT : Alarms.fallback(AlarmService.this))) startTone();
             }
             if (++sec > GIVE_UP) finish(); else h.postDelayed(this, 1000);
         }
@@ -115,12 +117,28 @@ public class AlarmService extends Service {
         }
     }
 
-    /** Shuffle on, then skip, so it is not always the first track. */
-    private void shuffle() {
-        MediaController c = spotify(AlarmService.this);
-        if (c == null) return;
+    /** Spotify always starts with the song it had last. Shuffle and skip while still muted, so only the new song is heard. */
+    private void shuffle(MediaController c) {
+        String old = title(c);
         shuffleOn(c);
-        h.postDelayed(() -> { if (ringing) c.getTransportControls().skipToNext(); }, 1200);
+        h.postDelayed(() -> {
+            c.getTransportControls().skipToNext();
+            waitForNew(c, old, 0);
+        }, 700);
+    }
+
+    private void waitForNew(MediaController c, String old, int n) {
+        // Four seconds at most: hearing the old song is better than hearing nothing.
+        if (n >= 27 || playing(this, c) && !old.equals(title(c))) loud(c);
+        else h.postDelayed(() -> waitForNew(c, old, n + 1), 150);
+    }
+
+    private void loud(MediaController c) {
+        loud = true;
+        stopTone();                          // it may have started before Spotify was ready
+        getSystemService(AudioManager.class).setStreamVolume(AudioManager.STREAM_MUSIC, volume, 0);
+        Log.i(TAG, "volume up on " + title(c).replace("\n", " - "));
+        say(title(c));
     }
 
     static void shuffleOn(MediaController c) {
@@ -179,7 +197,14 @@ public class AlarmService extends Service {
 
     private void startTone() {
         Log.w(TAG, "fallback tone");
-        say(Ui.tr("Spotify không phát được, dùng chuông mặc định", "Spotify did not start, using the default alarm"));
+        say(Net.offline(this) ? Ui.tr("Không có mạng, dùng chuông mặc định", "No internet, using the default alarm")
+                : Ui.tr("Spotify không phát được, dùng chuông mặc định", "Spotify did not start, using the default alarm"));
+        AudioManager am = getSystemService(AudioManager.class);
+        if (raise && oldAlarm < 0) {             // the tone has its own volume, which may well be at zero
+            oldAlarm = am.getStreamVolume(AudioManager.STREAM_ALARM);
+            am.setStreamVolume(AudioManager.STREAM_ALARM, Math.max(1, am.getStreamMaxVolume(AudioManager.STREAM_ALARM)
+                    * Alarms.prefs(this).getInt("vol", 70) / 100), 0);
+        }
         for (int type : new int[]{RingtoneManager.TYPE_ALARM, RingtoneManager.TYPE_RINGTONE}) {
             MediaPlayer p = new MediaPlayer();
             try {
@@ -212,6 +237,7 @@ public class AlarmService extends Service {
                 am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PAUSE));
             }
             if (oldVolume >= 0) am.setStreamVolume(AudioManager.STREAM_MUSIC, oldVolume, 0);
+            if (oldAlarm >= 0) am.setStreamVolume(AudioManager.STREAM_ALARM, oldAlarm, 0);
         }
         ringing = false;
         stopTone();

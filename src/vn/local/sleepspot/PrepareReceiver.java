@@ -8,6 +8,7 @@ import android.view.KeyEvent;
 public class PrepareReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent i) {
         Log.i(AlarmService.TAG, "waking Spotify");
+        if (Alarms.next(c) - System.currentTimeMillis() < 120_000) Net.wake(c);      // also used while the app is just open
         c.sendBroadcast(button());
     }
 

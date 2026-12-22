@@ -240,6 +240,11 @@ public class MainActivity extends Activity {
             list.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
             c.addView(list, wide(this, 14));
         }
+        if (Net.offline(this)) {
+            c.addView(text(this, Net.auto(this) ? tr("Máy đang không có mạng. Wi‑Fi sẽ tự bật trước khi báo thức reo.", "No internet. Wi‑Fi will turn on by itself before the alarm.")
+                    : tr("Máy đang không có mạng, báo thức sẽ dùng chuông mặc định.", "No internet, the default alarm sound will be used."), 14, Net.auto(this) ? DIM : bad(), BOLD), wide(this, 12));
+            c.addView(small(tr("Bật Wi‑Fi hoặc dữ liệu di động", "Turn on Wi‑Fi or mobile data"), v -> Net.panel(this)), wide(this, 10));
+        }
         page.addView(c, wide(this, 0));
     }
 

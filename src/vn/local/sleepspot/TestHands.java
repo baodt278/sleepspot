@@ -72,7 +72,7 @@ final class TestHands {
         if (q == null) { Log.w(AlarmService.TAG, "solve: no sum"); return; }
         String[] n = q.getText().toString().split("[^0-9]+");
         int answer = Integer.parseInt(n[0]) * Integer.parseInt(n[1]) + Integer.parseInt(n[2]);
-        ViewGroup row = (ViewGroup) ((ViewGroup) q.getParent()).getChildAt(1);
+        ViewGroup row = (ViewGroup) ((ViewGroup) q.getParent()).getChildAt(2);
         for (int i = 0; i < row.getChildCount(); i++) {
             TextView t = (TextView) row.getChildAt(i);
             if (t.getText().toString().equals("" + answer) == right) { Log.i(AlarmService.TAG, "solve " + q.getText() + " -> " + t.getText()); t.performClick(); return; }

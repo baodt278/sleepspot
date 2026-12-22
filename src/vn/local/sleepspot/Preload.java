@@ -35,6 +35,7 @@ final class Preload {
         if (!wanted(c) || uri != null || Tester.running != null || at - System.currentTimeMillis() < 60_000) return;
         MediaController s = AlarmService.spotify(c);
         if (s != null && AlarmService.playing(c, s)) { save(c, at, "", IN_USE); return; }      // never cut off what is being listened to
+        Net.wake(c);
         uri = Playlists.random(c);
         sec = tries = heard = 0;
         save(c, at, uri, BUSY);

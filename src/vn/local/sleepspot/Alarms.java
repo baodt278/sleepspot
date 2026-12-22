@@ -12,6 +12,8 @@ final class Alarms {
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("s", 0); }
     /** Snooze length in minutes, 0 = no snooze button. */
     static int snooze(Context c) { return prefs(c).getInt("snooze", 10); }
+    /** Seconds without music before the phone's own alarm sound takes over. */
+    static int fallback(Context c) { return prefs(c).getInt("fallback", 30); }
     static long next(Context c) { return prefs(c).getLong("at", 0); }
 
     static void set(Context c, long at) {
