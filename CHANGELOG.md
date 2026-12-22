@@ -1,9 +1,10 @@
 # Nhật ký thay đổi
 
-## 2.3 (chưa phát hành)
+## 2.3
 
 - Hỏi ngôn ngữ và ba lựa chọn khi mở lần đầu (R17).
 - Xếp lại các mục trong tab Báo thức, Giao diện và Cài đặt; chạm cả dòng để bật tắt.
+- Sửa lỗi: báo thức có thể phát playlist khác với playlist đã nạp sẵn (R07).
 - Bên trong: chia mã thành các lớp, gom thiết lập về một chỗ, thêm test tự động và tài liệu. Tính năng không đổi.
 
 ## 2.2.2

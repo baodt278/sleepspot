@@ -24,7 +24,7 @@ public class RingService extends Service {
     private MediaPlayer tone;
     private String uri;
     private int sec, silent, tries, oldVolume = -1, oldAlarm = -1, volume;
-    private boolean raise, loud, heard, linked, fixed;
+    private boolean raise, loud, heard, linked, fixed, ready;      // ready: Spotify already holds the playlist
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -56,7 +56,8 @@ public class RingService extends Service {
         am.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0);       // until the new song plays, see shuffle()
 
         uri = Ringing.testUri != null ? Ringing.testUri : loaded != null ? loaded : Playlists.random(this);
-        fixed = Ringing.testUri != null;
+        ready = Ringing.testUri == null && loaded != null;
+        fixed = Ringing.testUri != null || ready;                  // the app has promised this playlist
         Ringing.testUri = null;
         say(tr("Đang mở Spotify…", "Opening Spotify…"));
         try { startActivity(Parts.ringScreen(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
@@ -86,8 +87,8 @@ public class RingService extends Service {
                     else if (sec >= 1 && !linked || (c == null && sec == 40)) openLink();
                     else if (c != null) {
                         tries++;
-                        if (tries == 6 || tries == 15 || tries == 24) relink();
-                        else if (tries == 32) { Log.i(TAG, sec + "s play"); c.getTransportControls().play(); }
+                        if (tries == 6 && !ready || tries == 15 || tries == 24) relink();
+                        else if (tries == 6 || tries == 32) { Log.i(TAG, sec + "s play"); c.getTransportControls().play(); }
                     }
                 }
                 if (tone == null && silent >= (heard ? SILENCE_LIMIT : Prefs.FALLBACK.get(RingService.this))) startTone();
