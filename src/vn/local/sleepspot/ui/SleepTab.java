@@ -90,6 +90,7 @@ final class SleepTab {
             t.setPadding(dp(a, 8), 0, 0, 0);
             list.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
             c.addView(list, wide(a, 14));
+            if (Preload.again(a, at)) c.addView(pill(a, tr("preload.again"), 0x33FFFFFF, WHITE, v -> { Preload.start(a, true); a.render(); }), wide(a, 12));
         }
         a.page.addView(c, wide(a, 0));
         if (Net.offline(a)) {

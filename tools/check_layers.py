@@ -18,7 +18,7 @@ ALLOWED = {
     "": ["core", "data", "spotify", "alarm", "update", "weather", "ui.widget", "ui"],
 }
 # Android ties permissions, pending alarms and the home screen icon to these. Add to the list, never take away.
-PARTS = {"MainActivity", "RingActivity", "AlarmService", "MediaAccess", "PrepareReceiver", "BootReceiver", "UpdateJob", "ApkProvider", "TestReceiver"}
+PARTS = {"MainActivity", "RingActivity", "AlarmService", "MediaAccess", "PrepareReceiver", "BootReceiver", "UpdateJob", "ApkProvider", "ReportProvider", "TestReceiver"}
 
 errors = []
 for f in sorted(SRC.rglob("*.java")):

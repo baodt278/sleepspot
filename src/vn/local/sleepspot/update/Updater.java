@@ -7,7 +7,6 @@ import android.app.job.*;
 import android.content.*;
 import android.content.pm.*;
 import android.net.Uri;
-import android.util.Log;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
@@ -19,7 +18,7 @@ import vn.local.sleepspot.data.*;
 
 /** Looks for a newer release on GitHub, downloads and checks it, then hands it to the system installer. */
 public final class Updater {
-    static final String REPO = "baodt278/sleepspot";
+    public static final String REPO = "baodt278/sleepspot";
     private static final long MAX_BYTES = 50_000_000;
     private static final int JOB = 1, NOTE = 2;
     private static final long EVERY = 6 * 3600_000L;
@@ -69,7 +68,7 @@ public final class Updater {
         if (check(c, part) == null) { part.delete(); throw new IOException("not a newer build signed with the same key"); }
         if (!part.renameTo(file(c))) throw new IOException("cannot save");
         Prefs.UPDATE_NOTES.put(Prefs.UPDATE_NAME.put(Prefs.of(c).edit(), version), r.optString("body")).apply();
-        Log.i(Parts.TAG, "update " + version + " downloaded and checked");
+        Journal.note("update " + version + " downloaded and checked");
         return true;
     }
 

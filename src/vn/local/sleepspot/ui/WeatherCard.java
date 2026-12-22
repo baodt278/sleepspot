@@ -6,7 +6,6 @@ import static vn.local.sleepspot.ui.widget.Ui.*;
 import android.app.Dialog;
 import android.content.*;
 import android.provider.Settings;
-import android.util.Log;
 import android.view.*;
 import android.view.inputmethod.*;
 import android.widget.*;
@@ -69,7 +68,7 @@ final class WeatherCard {
     }
     /** No app may turn on the location itself, so this is as close as it gets. */
     private static void page(Screen a) {
-        try { a.startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)); } catch (ActivityNotFoundException e) { Log.w(Parts.TAG, "location settings", e); }
+        try { a.startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)); } catch (ActivityNotFoundException e) { Journal.warn("location settings", e); }
     }
     private static void redraw(Screen a) { if (!a.isDestroyed() && a.tab == Screen.LOOKS) a.render(); }
 
@@ -122,7 +121,7 @@ final class WeatherCard {
             String language = Lang.id();
             new Thread(() -> {
                 List<Forecast.Place> found = null;
-                try { found = Forecast.search(typed, language); } catch (Exception x) { Log.w(Parts.TAG, "place search: " + x.getClass().getSimpleName()); }
+                try { found = Forecast.search(typed, language); } catch (Exception x) { Journal.note("place search: " + x.getClass().getSimpleName()); }
                 List<Forecast.Place> l = found;
                 a.runOnUiThread(() -> {
                     busy[0] = false;

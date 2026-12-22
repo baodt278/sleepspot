@@ -25,6 +25,7 @@ final class SettingsTab {
         LanguageList.row(a);
         if (!missing) access(a);
         updates(a);
+        report(a);
     }
 
     private static void fallAsleep(Screen a) {
@@ -46,7 +47,7 @@ final class SettingsTab {
         a.fold("permissions", tr("settings.permissions"), missing(a) ? tr("settings.permissions_missing") : tr("settings.permissions_ok"), missing(a), c -> permissions(a, c));
     }
 
-    private static boolean notifications(Screen a) {
+    static boolean notifications(Screen a) {
         String l = Settings.Secure.getString(a.getContentResolver(), "enabled_notification_listeners");
         return l != null && l.contains(a.getPackageName() + "/");
     }
@@ -61,6 +62,12 @@ final class SettingsTab {
                 Prefs.AUTO_UPDATE.get(a), on -> { Prefs.AUTO_UPDATE.set(a, on); Updater.schedule(a); });
         if (UpdateSheet.ready()) c.addView(pill(a, tr("update.install"), GOLD, ON, v -> UpdateSheet.offer(a, true)), wide(a, 14));
         else c.addView(a.small(tr("settings.check_now"), v -> UpdateSheet.check(a, true)), wide(a, 14));
+    }
+
+    private static void report(Screen a) {
+        LinearLayout c = a.panel(R.drawable.ic_bug, tr("report.title"));
+        Tiles.tip(a, c, tr("report.about"), DIM);
+        c.addView(a.small(tr("report.open"), v -> ReportSheet.show(a)), wide(a, 12));
     }
 
     private static void permissions(Screen a, LinearLayout c) {

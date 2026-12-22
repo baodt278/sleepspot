@@ -31,6 +31,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 - **Hỏi vài câu khi mở lần đầu**: ngôn ngữ, tự kéo âm lượng, tự bật Wi‑Fi, nạp sẵn playlist. Đổi lại lúc nào cũng được.
 - **Tiếng Việt và tiếng Anh.** [Thêm ngôn ngữ khác](docs/TRANSLATING.md) chỉ cần một file.
 - **Tự động cập nhật** từ trang Releases của kho này.
+- **Báo lỗi**: xem các bước ứng dụng vừa chạy rồi tự gửi đi khi có gì trục trặc.
 
 ## Cài đặt
 
@@ -53,6 +54,8 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 ## Quyền riêng tư
 
 Ứng dụng không có tài khoản, quảng cáo hay theo dõi. Nó chỉ gọi mạng tới Spotify (kiểm tra link playlist), GitHub (tìm bản mới) và, chỉ khi bạn chọn nơi xem thời tiết, [Open-Meteo](https://open-meteo.com/). Open-Meteo nhận tên nơi bạn gõ và vị trí làm tròn khoảng 1 km, không gì khác. Dữ liệu thời tiết của Open-Meteo.com, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Nhật ký để báo lỗi chỉ nằm trên máy và không bao giờ tự gửi. Nó có tên máy, các cài đặt, link playlist và tên bài đã phát, không có lời chào bạn viết hay nơi bạn ở.
 
 ---
 
@@ -85,6 +88,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 - **A few questions on first launch**: language, automatic volume, Wi‑Fi and loading the playlist early. You can change them any time.
 - **Vietnamese and English.** [Adding another language](docs/TRANSLATING.md) takes one file.
 - **Automatic updates** from this repository's Releases.
+- **Problem reports**: look at what the app just did, then send it yourself.
 
 ### Install
 
@@ -96,6 +100,8 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 ### Updates and privacy
 
 The app asks GitHub whenever you open it and a few times a day in the background. It checks a new version's SHA-256, package name, version and signing key before offering it. Android always asks you to confirm the install. There are no accounts, ads or tracking; the only network calls go to Spotify (playlist links), GitHub (updates) and, only if you choose a place for the weather, [Open-Meteo](https://open-meteo.com/). Open-Meteo gets the place name you type and a position rounded to about 1 km, nothing else. Weather data by Open-Meteo.com, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The notes for a problem report stay on the phone and are never sent by themselves. They hold the phone model, settings, playlist links and songs played, but not the greeting you wrote or where you live.
 
 ### Build
 

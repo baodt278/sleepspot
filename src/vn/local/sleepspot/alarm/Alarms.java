@@ -12,6 +12,7 @@ public final class Alarms {
     public static long next(Context c) { return Prefs.AT.get(c); }
 
     public static void set(Context c, long at) {
+        Journal.note("alarm set for " + Journal.time(at));
         Prefs.AT.set(c, at);
         PendingIntent show = PendingIntent.getActivity(c, 1, Parts.main(c), 0);
         manager(c).setAlarmClock(new AlarmManager.AlarmClockInfo(at, show), ring(c));
@@ -19,6 +20,7 @@ public final class Alarms {
     }
 
     public static void cancel(Context c) {
+        Journal.note("alarm cancelled");
         Prefs.AT.set(c, 0L);
         manager(c).cancel(ring(c));
         manager(c).cancel(prepare(c));

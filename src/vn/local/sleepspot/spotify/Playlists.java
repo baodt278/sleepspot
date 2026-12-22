@@ -54,6 +54,13 @@ public final class Playlists {
         return true;
     }
 
+    /** One that is on, other than this one; this one when there is no other. */
+    public static String other(Context c, String uri) {
+        List<String> l = enabled(c);
+        l.remove(uri);
+        return l.isEmpty() ? uri : l.get(new Random().nextInt(l.size()));
+    }
+
     public static List<String> enabled(Context c) {
         List<String> out = new ArrayList<>();
         for (JSONObject o : all(c)) if (o.optBoolean("on")) out.add(o.optString("id"));

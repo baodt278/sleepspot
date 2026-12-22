@@ -5,10 +5,9 @@ import android.media.*;
 import android.media.session.*;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.KeyEvent;
-import vn.local.sleepspot.core.Lang;
-import vn.local.sleepspot.data.Parts;
+import vn.local.sleepspot.core.*;
+import vn.local.sleepspot.data.*;
 
 /**
  * The remote control for the Spotify app. Only a ":play" link really switches playlist: Spotify ignores playFromUri and
@@ -16,8 +15,6 @@ import vn.local.sleepspot.data.Parts;
  */
 public final class Spotify {
     static final String PACKAGE = "com.spotify.music";
-    /** A page to go to first: opening the page Spotify already shows does nothing. */
-    public static final String ELSEWHERE = "spotify:collection:tracks";
 
     private Spotify() {}
 
@@ -34,6 +31,13 @@ public final class Spotify {
         if (c == null) return x.getSystemService(AudioManager.class).isMusicActive();
         PlaybackState s = c.getPlaybackState();
         return s != null && s.getState() == PlaybackState.STATE_PLAYING;
+    }
+
+    /** What it is doing, see core/Loading. */
+    public static int state(Context x) {
+        MediaController c = session(x);
+        PlaybackState s = c == null ? null : c.getPlaybackState();
+        return s != null ? s.getState() : playing(x, c) ? Loading.PLAYING : Loading.ABSENT;
     }
 
     /** "title\nartist" */
@@ -53,12 +57,12 @@ public final class Spotify {
         return new Intent(Intent.ACTION_VIEW, Uri.parse(uri)).setPackage(PACKAGE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     }
     static void open(Context c, String uri) {
-        try { c.startActivity(link(uri)); } catch (Exception e) { Log.w(Parts.TAG, "open " + uri, e); }
+        try { c.startActivity(link(uri)); } catch (Exception e) { Journal.warn("open " + uri, e); }
     }
 
     /** Starts Spotify's process quietly. No key event is attached, so nothing plays. */
     public static void wake(Context c) {
-        Log.i(Parts.TAG, "waking Spotify");
+        Journal.note("waking Spotify");
         c.sendBroadcast(button());
     }
 

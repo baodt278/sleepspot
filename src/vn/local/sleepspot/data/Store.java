@@ -11,7 +11,7 @@ public final class Store {
         try {
             JSONArray a = new JSONArray(Prefs.of(c).getString(key, "[]"));
             for (int i = 0; i < a.length(); i++) out.add(a.getJSONObject(i));
-        } catch (JSONException broken) { android.util.Log.w(Parts.TAG, "bad " + key, broken); }
+        } catch (JSONException broken) { Journal.note("bad " + key); }
         return out;
     }
 

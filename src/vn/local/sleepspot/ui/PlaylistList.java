@@ -145,7 +145,7 @@ final class PlaylistList {
     }
 
     private static String state(JSONObject o) {
-        if (o.optString("id").equals(TrialPlay.running)) return tr("playlists.testing");
+        if (o.optString("id").equals(TrialPlay.running())) return tr("playlists.testing");
         switch (o.optString("state")) {
             case "played": return tr("playlists.plays", o.optString("info"));
             case "silent": return tr("playlists.did_not_play");

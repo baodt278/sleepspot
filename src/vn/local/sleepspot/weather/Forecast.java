@@ -3,7 +3,6 @@ package vn.local.sleepspot.weather;
 import android.content.Context;
 import android.net.Uri;
 import android.os.*;
-import android.util.Log;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
@@ -49,7 +48,7 @@ public final class Forecast {
             Weather w = null;
             for (int i = 0; i < 2 && w == null; i++) {
                 if (i > 0) SystemClock.sleep(AGAIN);
-                try { w = fetch(place); } catch (IOException | JSONException e) { Log.w(Parts.TAG, "weather: " + e.getClass().getSimpleName()); }
+                try { w = fetch(place); } catch (IOException | JSONException e) { Journal.note("weather: " + e.getClass().getSimpleName()); }
             }
             Weather got = w;
             new Handler(Looper.getMainLooper()).post(() -> {

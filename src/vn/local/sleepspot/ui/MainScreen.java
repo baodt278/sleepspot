@@ -77,16 +77,18 @@ public class MainScreen extends Screen {
         super.onResume();
         TestHands.front = this;
         if (Theme.of(this) != theme || !Lang.id().equals(Prefs.LANGUAGE.get(this))) { recreate(); return; }
+        Preload.back(this);
+        Preload.front = this::render;
+        TrialPlay.back();
         render();
         h.postDelayed(everyMinute, MIN - System.currentTimeMillis() % MIN + 50);
         showDemo();
         Updater.schedule(this);
-        Preload.restoreVolume(this);
         Preload.warm(this);
         if (welcome == null) UpdateSheet.onOpen(this);
         WeatherCard.onOpen(this);
     }
-    @Override protected void onPause() { TestHands.front = null; h.removeCallbacks(everyMinute); super.onPause(); }
+    @Override protected void onPause() { TestHands.front = null; Preload.front = null; h.removeCallbacks(everyMinute); super.onPause(); }
 
     @Override protected void onDestroy() { TestHands.sheet = null; super.onDestroy(); }
 
@@ -137,7 +139,7 @@ public class MainScreen extends Screen {
         int x = demo; demo = 0;
         if (x == 1) AlarmSheets.confirm(this, System.currentTimeMillis() + 464 * MIN, 0); else if (x == 2) sleep.choose(); else if (x == 3) AlarmSheets.pick(this, System.currentTimeMillis() + 74 * MIN, 0);
         else if (x == 4) PlaylistList.add(this); else if (x == 5) PlaylistList.edit(this, Playlists.all(this).get(0));
-        else if (x == 7) PlaylistList.checkAll(this); else if (x == 8) LanguageList.sheet(this); else if (x == 9) GreetingCard.write(this); else if (x == 10) WeatherCard.where(this, true);
+        else if (x == 7) PlaylistList.checkAll(this); else if (x == 8) LanguageList.sheet(this); else if (x == 9) GreetingCard.write(this); else if (x == 11) ReportSheet.show(this); else if (x == 10) WeatherCard.where(this, true);
         else if (x == 6) SoundList.edit(this, Clicks.all(this).get(0));
     }
     @Override int[] cardColors() { return sleep.wakeMode ? theme.wake : theme.sleep; }

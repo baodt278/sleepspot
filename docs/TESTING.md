@@ -10,6 +10,7 @@
 | `TimeEntryTest` | R18 |
 | `GaugeTest` | R20 |
 | `DealTest` | R27 |
+| `LoadingTest` | R28 |
 | `LangTest` | R15 |
 | `GreetingTest` | R21 |
 | `WeatherTest` | R23, R24 |
@@ -52,6 +53,9 @@ Phần dính tới Spotify, màn hình khóa và âm lượng chỉ thử đư�
 | T24 | Bấm "Đổi hình ngẫu nhiên"; mở "Sửa playlist", chọn một hình rồi "Thôi", chọn lại rồi "Lưu" | Mọi hình đổi; Thôi thì giữ hình cũ, Lưu thì hiện hình mới | R27 |
 | T25 | Vuốt chéo khoảng 45 độ bắt đầu từ một dải và từ thanh kéo; vuốt gần ngang | Vuốt chéo thì chỉ trang cuộn, dải đứng yên; gần ngang thì chỉ dải trượt | R25 |
 | T26 | Bật tắt vài playlist liên tiếp, cuộn hết tab Giao diện khi mọi mục đang mở (`GLIDE`), xem `gfxinfo framestats` | Không hình nào trễ quá 50 ms, trang không nhảy chỗ | R26 |
+| T27 | Đặt báo thức trên máy có khóa: khi mất mạng; khi có mạng; ngay sau khi buộc dừng Spotify; khi Spotify đang giữ đúng playlist đó và tạm dừng (chỉ bật một playlist). Theo dõi bằng `adb logcat -s SleepSpot` | Không mở trang nào ngoài playlist đã khai báo; mất mạng thì sang Spotify một lần rồi về, thẻ báo thức có nút "Nạp playlist"; các trường hợp khác nạp xong trong 45 giây; âm lượng trở về như cũ | R28, R07 |
+| T28 | Đang nạp thì quay lại ứng dụng; hủy rồi đặt lại ngay; đổi giờ khi đang nạp | Không bị kéo sang Spotify nữa; chỉ một lượt nạp chạy; âm lượng trở về như cũ | R28 |
+| T29 | Cài đặt › Báo lỗi: gõ mô tả, cuộn xem, chép, gửi file, đăng lên GitHub; làm ứng dụng dừng đột ngột rồi mở lại xem | File có mô tả, thông tin máy và nhật ký, có dòng `CRASH`; không có lời chào tự viết hay tọa độ | R29 |
 
 Máy MIUI chặn `adb shell input`, nên có `TestReceiver` để bấm hộ. Chỉ adb gọi được nó:
 

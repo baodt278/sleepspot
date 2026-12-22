@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2.8
+
+- Sửa lỗi nhảy qua lại không dứt giữa playlist và Bài hát đã thích khi đặt báo thức lúc mất mạng hoặc mạng chậm. Ứng dụng giờ chỉ mở playlist bạn đã khai báo (R28).
+- Chưa nạp được playlist thì thẻ báo thức nói rõ lý do và có nút "Nạp playlist" (R28).
+- "Thử phát" không còn báo nhầm "Không phát được" khi mất mạng, hoặc khi Spotify đang tạm dừng ở chính playlist đó (R28).
+- Thêm "Báo lỗi" trong Cài đặt: xem các bước ứng dụng vừa chạy rồi tự gửi đi (R29).
+
 ## 2.7
 
 - Mọi thẻ đều chuyển động: 17 hình động cho thẻ, thay cho họa tiết đứng yên; chọn một hình hoặc cho đổi theo thời tiết (R13, R26).

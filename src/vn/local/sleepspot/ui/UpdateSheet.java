@@ -6,7 +6,6 @@ import static vn.local.sleepspot.ui.widget.Ui.*;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.SystemClock;
-import android.util.Log;
 import android.widget.*;
 import vn.local.sleepspot.R;
 import vn.local.sleepspot.core.*;
@@ -73,7 +72,7 @@ final class UpdateSheet {
         new Thread(() -> {
             int m;
             try { m = Updater.fetch(app, version -> a.runOnUiThread(() -> { found = version; redraw(a); })) ? READY : LATEST; }
-            catch (Exception e) { Log.w(Parts.TAG, "update", e); m = Updater.ready(app) != null ? READY : FAILED; }     // offline, but it was downloaded before
+            catch (Exception e) { Journal.warn("update", e); m = Updater.ready(app) != null ? READY : FAILED; }     // offline, but it was downloaded before
             int done = m;
             a.runOnUiThread(() -> {
                 busy = false;

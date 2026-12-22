@@ -113,7 +113,7 @@ public final class Clicks {
                 for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
             }
         } catch (Exception e) {
-            android.util.Log.w(Parts.TAG, "add sound", e);
+            Journal.warn("add sound", e);
             f.delete();
             return tr("sounds.unreadable");
         } finally { try { m.release(); } catch (IOException ignored) { /* nothing left to free */ } }

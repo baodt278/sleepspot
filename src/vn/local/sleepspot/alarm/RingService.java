@@ -1,14 +1,12 @@
 package vn.local.sleepspot.alarm;
 
 import static vn.local.sleepspot.core.Lang.tr;
-import static vn.local.sleepspot.data.Parts.TAG;
 
 import android.app.*;
 import android.content.*;
 import android.media.*;
 import android.media.session.MediaController;
 import android.os.*;
-import android.util.Log;
 import android.view.KeyEvent;
 import java.util.*;
 import vn.local.sleepspot.R;
@@ -25,7 +23,7 @@ public class RingService extends Service {
     private PowerManager.WakeLock wake;
     private MediaPlayer tone;
     private String uri;
-    private int sec, silent, tries, oldVolume = -1, oldAlarm = -1, volume;
+    private int last = -2, sec, silent, tries, oldVolume = -1, oldAlarm = -1, volume;
     private boolean raise, loud, heard, linked, fixed, ready;      // ready: Spotify already holds the playlist
 
     @Override public IBinder onBind(Intent i) { return null; }
@@ -47,7 +45,9 @@ public class RingService extends Service {
             Ringing.greeting = Greeting.random(new Random(), Calendar.getInstance().get(Calendar.HOUR_OF_DAY), Prefs.HELLO_LAST.get(this));
             Prefs.HELLO_LAST.set(this, Ringing.greeting);
         }
+        Journal.note("ring, network " + Net.kind(this) + ", locked=" + locked());
         Net.wake(this);
+        TrialPlay.stop();
         Preload.stop(this);                  // gives the volume back before it is remembered below
         String loaded = Preload.ready(this, Alarms.next(this));
         Prefs.AT.set(this, 0L);
@@ -67,7 +67,7 @@ public class RingService extends Service {
         Ringing.testUri = null;
         say(tr("ring.opening_spotify"));
         try { startActivity(Parts.ringScreen(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
-        catch (Exception e) { Log.w(TAG, "ring screen", e); }
+        catch (Exception e) { Journal.warn("ring screen", e); }
         h.post(tick);
         // The saved forecast is on the screen already; this only makes it newer, and never holds up the alarm
         Forecast.refresh(this, 30 * 60_000L, () -> { if (Ringing.screen != null) Ringing.screen.refresh(); });
@@ -77,11 +77,14 @@ public class RingService extends Service {
         @Override public void run() {
             MediaController c = Spotify.session(RingService.this);
             boolean on = Spotify.playing(RingService.this, c);
+            int state = Spotify.state(RingService.this);
+            if (state != last) Journal.note(sec + "s Spotify state " + state + ", network " + Net.kind(RingService.this));
+            last = state;
             if (on) {
                 silent = 0;
                 if (!heard) {
                     heard = true;
-                    Log.i(TAG, "Spotify audible after " + sec + "s, linked=" + linked);
+                    Journal.note("Spotify audible after " + sec + "s, linked=" + linked);
                     if (c != null) shuffle(c); else loud(null);
                     if (linked) h.postDelayed(RingService.this::bringBack, 800);
                 }
@@ -93,10 +96,10 @@ public class RingService extends Service {
                 if (!heard) {
                     if (locked()) resume(c);
                     else if (sec >= 1 && !linked || (c == null && sec == 40)) openLink();
-                    else if (c != null) {
-                        tries++;
-                        if (tries == 6 && !ready || tries == 15 || tries == 24) relink();
-                        else if (tries == 6 || tries == 32) { Log.i(TAG, sec + "s play"); c.getTransportControls().play(); }
+                    else if (c != null && !Loading.busy(state) && !Net.offline(RingService.this)) {
+                        tries++;             // seconds in which it did nothing at all
+                        if (tries == 6 && ready) { Journal.note(sec + "s play"); c.getTransportControls().play(); }
+                        else if (tries == 6 || tries == 15 || tries == 24) relink(c, state);
                     }
                 }
                 if (tone == null && silent >= (heard ? SILENCE_LIMIT : Prefs.FALLBACK.get(RingService.this))) startTone();
@@ -118,9 +121,9 @@ public class RingService extends Service {
      */
     private void resume(MediaController c) {
         if (c == null) {
-            if (sec % 8 == 1) { Log.i(TAG, sec + "s locked, play button"); Spotify.playButton(this); }
+            if (sec % 8 == 1) { Journal.note(sec + "s locked, play button"); Spotify.playButton(this); }
         } else if (tries++ % 3 == 0) {
-            Log.i(TAG, sec + "s locked, play");
+            Journal.note(sec + "s locked, play");
             c.getTransportControls().play();
         }
     }
@@ -145,20 +148,21 @@ public class RingService extends Service {
         loud = true;
         stopTone();                          // it may have started before Spotify was ready
         getSystemService(AudioManager.class).setStreamVolume(AudioManager.STREAM_MUSIC, volume, 0);
-        Log.i(TAG, "volume up on " + Spotify.title(c).replace("\n", " - "));
+        Journal.note("volume up on " + Spotify.title(c).replace("\n", " - "));
         say(Spotify.title(c));
     }
 
-    /** Reopening the page Spotify already shows does nothing, so leave it first. */
-    private void relink() {
-        if (tries > 6 && !fixed) uri = Playlists.random(this);   // maybe this playlist is the problem
-        view(Spotify.ELSEWHERE);
-        h.postDelayed(() -> { if (Ringing.on && !heard) openLink(); }, 1500);
+    /** Spotify ignores the link of the playlist it already holds paused; another one may also just be gone. */
+    private void relink(MediaController c, int state) {
+        String other = tries > 6 && !fixed ? Playlists.other(this, uri) : uri;
+        if (tries > 6 && other.equals(uri) && state == Loading.PAUSED) { Journal.note(sec + "s play"); c.getTransportControls().play(); return; }
+        uri = other;
+        openLink();
     }
 
     private void openLink() {
         linked = true;
-        Log.i(TAG, sec + "s open " + uri);
+        Journal.note(sec + "s open " + uri);
         view(uri + ":play");
     }
 
@@ -166,17 +170,17 @@ public class RingService extends Service {
         if (locked()) return;
         Intent i = Spotify.link(link);
         try { if (Ringing.screen != null) Ringing.screen.startActivity(i); else startActivity(i); }
-        catch (Exception e) { Log.w(TAG, "open link", e); }
+        catch (Exception e) { Journal.warn("open link", e); }
     }
 
     private void bringBack() {
         try { startActivity(Parts.ringScreen(this).addFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)); }
-        catch (Exception e) { Log.w(TAG, "bring back", e); }
+        catch (Exception e) { Journal.warn("bring back", e); }
     }
 
     private void startTone() {
-        Log.w(TAG, "fallback tone");
+        Journal.note("fallback tone");
         say(Net.offline(this) ? tr("ring.offline")
                 : tr("ring.no_spotify"));
         AudioManager am = getSystemService(AudioManager.class);
@@ -195,7 +199,7 @@ public class RingService extends Service {
                 p.start();
                 tone = p;
                 return;
-            } catch (Exception e) { Log.w(TAG, "tone " + type, e); p.release(); }
+            } catch (Exception e) { Journal.warn("tone " + type, e); p.release(); }
         }
     }
 
@@ -207,6 +211,7 @@ public class RingService extends Service {
     }
 
     private void finish() {
+        Journal.note("ring ends after " + sec + "s");
         h.removeCallbacksAndMessages(null);
         if (Ringing.on) {
             MediaController c = Spotify.session(RingService.this);

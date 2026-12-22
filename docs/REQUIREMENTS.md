@@ -33,6 +33,8 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | R25 | Phần có hơn 4 lựa chọn xếp thành dải trượt ngang, mở ra là thấy ngay ô đang chọn; có thanh kéo và nút xem tất cả trong bảng cuộn dọc. Vuốt chéo luôn cuộn trang. Gợi ý giờ ở tab Ngủ vẫn xếp dọc | 2.7 |
 | R26 | Thẻ và đồng hồ chuyển động 60 hình mỗi giây, giờ trên thẻ luôn dễ đọc; phần khuất khỏi màn hình thì không dựng và không vẽ, máy tắt hiệu ứng thì đứng yên | 2.7 |
 | R27 | Mỗi playlist có một hình động: chia ngẫu nhiên, 12 playlist liền nhau không trùng hình, giữ nguyên khi thêm playlist mới; đổi được cả loạt hoặc chọn riêng từng cái | 2.7 |
+| R28 | Nạp playlist, thử phát và lúc reo chỉ mở những playlist người dùng đã khai báo, không ghé trang nào khác. Mỗi lần nạp mở Spotify tối đa 3 lần và luôn dừng trong khoảng 45 giây; mất mạng thì chỉ mở một lần. Người dùng quay lại ứng dụng thì không kéo họ đi nữa. Chưa nạp được thì nói rõ và có nút nạp lại | 2.8 |
+| R29 | Có nhật ký các bước vừa chạy và lỗi làm ứng dụng dừng, chỉ lưu trên máy. Người dùng xem trọn nội dung rồi tự gửi file, chép hoặc đăng lên GitHub. Không ghi lời chào tự viết, nơi ở; không bao giờ tự gửi | 2.8 |
 
 ## Ràng buộc
 
