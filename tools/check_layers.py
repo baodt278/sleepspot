@@ -10,11 +10,12 @@ ALLOWED = {
     "core": [],
     "data": ["core"],
     "spotify": ["core", "data"],
-    "alarm": ["core", "data", "spotify"],
+    "weather": ["core", "data"],
+    "alarm": ["core", "data", "spotify", "weather"],
     "update": ["core", "data"],
     "ui.widget": ["core", "data"],
-    "ui": ["core", "data", "spotify", "alarm", "update", "ui.widget"],
-    "": ["core", "data", "spotify", "alarm", "update", "ui.widget", "ui"],
+    "ui": ["core", "data", "spotify", "alarm", "update", "weather", "ui.widget"],
+    "": ["core", "data", "spotify", "alarm", "update", "weather", "ui.widget", "ui"],
 }
 # Android ties permissions, pending alarms and the home screen icon to these. Add to the list, never take away.
 PARTS = {"MainActivity", "RingActivity", "AlarmService", "MediaAccess", "PrepareReceiver", "BootReceiver", "UpdateJob", "ApkProvider", "TestReceiver"}

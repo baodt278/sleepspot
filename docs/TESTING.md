@@ -11,6 +11,7 @@
 | `GaugeTest` | R20 |
 | `LangTest` | R15 |
 | `GreetingTest` | R21 |
+| `WeatherTest` | R23, R24 |
 | `SpotifyLinkTest` | R05 |
 | `SumTest` | R12 |
 | `ReleaseTest` | R16, C03 |
@@ -39,6 +40,12 @@ Phần dính tới Spotify, màn hình khóa và âm lượng chỉ thử đư�
 | T13 | Thêm tạm một file ngôn ngữ chỉ có vài câu | Hiện trong danh sách, câu thiếu là tiếng Anh | R15 |
 | T14 | Cài một bản có số phiên bản thấp hơn bản mới nhất trên GitHub rồi mở | Thẻ báo bản mới hiện trong vài giây, còn nguyên sau khi bấm "Thôi", kể cả khi mất mạng | R16 |
 | T15 | Chọn lời chào ngẫu nhiên, cho reo hai lần | Hai câu khác nhau, hợp với giờ | R21 |
+| T16 | Chạm "Tự viết", gõ rồi bấm "Thôi"; mở lại, gõ rồi bấm "Lưu"; mở lại, xóa hết rồi lưu | Thôi thì không đổi gì; Lưu thì hiện câu vừa viết; để trống thì về câu thường dùng | R21 |
+| T17 | Trong Giao diện và Báo thức, đổi hiệu ứng nút, âm thanh khi chọn, cách tắt | Ô nào cũng cho thấy trước nó làm gì; nút và âm thanh đổi ngay | R14, R22 |
+| T18 | Chọn từng hình nền động rồi bấm "Xem trước"; tắt hiệu ứng của máy và xem lại | Hình chạy mượt, chữ vẫn dễ đọc; máy tắt hiệu ứng thì hình đứng yên | R23 |
+| T19 | Bật thời tiết, gõ một nơi có thật, một nơi không có, rồi gõ khi mất mạng | Hiện nơi để chọn; báo không thấy; báo không có mạng | R24 |
+| T20 | Chạm "Dùng vị trí hiện tại" khi chưa cho phép, khi máy tắt vị trí, khi đã bật | Hỏi quyền; mở trang bật vị trí, bật xong quay lại thì tự tìm tiếp; tìm được thì bảng đóng lại | R24 |
+| T21 | Bật thời tiết rồi cho reo khi có mạng và khi mất mạng | Reo đúng giờ như thường; mất mạng thì hiện dữ liệu đã lưu, chưa có thì để trống | R24 |
 
 Máy MIUI chặn `adb shell input`, nên có `TestReceiver` để bấm hộ. Chỉ adb gọi được nó:
 

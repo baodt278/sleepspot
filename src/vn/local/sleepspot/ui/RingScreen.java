@@ -10,13 +10,17 @@ import android.text.TextUtils;
 import android.view.*;
 import android.widget.*;
 import vn.local.sleepspot.R;
+import vn.local.sleepspot.core.Weather;
 import vn.local.sleepspot.data.*;
 import vn.local.sleepspot.spotify.Spotify;
 import vn.local.sleepspot.ui.widget.*;
+import vn.local.sleepspot.weather.Forecast;
 
 /** What is on the screen while the alarm rings. */
 public class RingScreen extends Activity implements Ringing.Screen {
     private TextView song, artist;
+    private FrameLayout weather;
+    private Motion motion;
     private boolean preview;
 
     /** Shows the screen without ringing; any button closes it. */
@@ -36,11 +40,9 @@ public class RingScreen extends Activity implements Ringing.Screen {
         LinearLayout l = box(this, true);
         l.setGravity(Gravity.CENTER_HORIZONTAL);
         l.setPadding(dp(this, 28), dp(this, 60), dp(this, 28), dp(this, 48));
-        l.setBackground(RingLook.background(this, t));
         // The buttons always keep their place; the clock shrinks when the rest needs room.
         LinearLayout top = box(this, true);
-        top.setGravity(Gravity.CENTER_HORIZONTAL);
-        if (Prefs.RING_MOON.get(this)) top.addView(icon(this, R.drawable.ic_moon, WHITE, 48));
+        top.setGravity(Gravity.CENTER);
         int style = Prefs.RING_CLOCK.get(this);
         if (style < 0) style = Prefs.CLOCK.get(this);
         ClockFace face = new ClockFace(this, style, 0, WHITE, 0xB3FFFFFF, WHITE, 0x33000000);
@@ -62,6 +64,10 @@ public class RingScreen extends Activity implements Ringing.Screen {
             mp.topMargin = dp(this, 6);
             top.addView(more, mp);
         }
+        weather = new FrameLayout(this);
+        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(-2, -2);
+        wp.topMargin = dp(this, 18);
+        top.addView(weather, wp);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(-1, 0, 1);
         tp.bottomMargin = dp(this, 20);
         l.addView(top, tp);
@@ -90,7 +96,12 @@ public class RingScreen extends Activity implements Ringing.Screen {
         getWindow().setStatusBarColor(bg[0]);
         getWindow().setNavigationBarColor(bg[2]);
         getWindow().getDecorView().setSystemUiVisibility(0);
-        setContentView(l);
+        FrameLayout all = new FrameLayout(this);
+        all.setBackground(RingLook.background(this, t));
+        String scene = RingLook.scene(this, null);
+        if (!scene.isEmpty()) all.addView(motion = new Motion(this, scene, 0));
+        all.addView(l);
+        setContentView(all);
         refresh();
     }
 
@@ -112,6 +123,12 @@ public class RingScreen extends Activity implements Ringing.Screen {
         song.setText(s[0]);
         artist.setText(s.length > 1 ? s[1] : "");
         artist.setVisibility(s.length > 1 ? View.VISIBLE : View.GONE);
+
+        Weather.Now now = Forecast.at(this, System.currentTimeMillis());
+        if (motion != null) motion.scene(RingLook.scene(this, now));
+        weather.removeAllViews();
+        if (now != null && Prefs.WEATHER.get(this)) weather.addView(WeatherCard.row(this, now));
+        weather.setVisibility(weather.getChildCount() > 0 ? View.VISIBLE : View.GONE);
     }
     @Override public void onBackPressed() { if (preview) finishAndRemoveTask(); /* a real alarm needs snooze or stop */ }
     @Override protected void onDestroy() { if (Ringing.screen == this) Ringing.screen = null; super.onDestroy(); }

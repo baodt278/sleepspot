@@ -21,6 +21,7 @@ public class TestReceiver extends BroadcastReceiver {
                 + Clicks.add(c, android.net.Uri.fromFile(new java.io.File(c.getExternalFilesDir(null), i.getStringExtra("file")))) + " chosen=" + Clicks.chosen(c));
         else if ("UNSOUND".equals(i.getAction())) { Clicks.remove(c, Clicks.all(c).get(0).optString("id")); Prefs.of(c).edit().remove("sound").commit(); }
         else if ("TAP".equals(i.getAction())) TestHands.tap(i.getStringExtra("text"));
+        else if ("TYPE".equals(i.getAction())) TestHands.type(i.getStringExtra("hint"), i.getStringExtra("text"));
         else if ("TOUCH".equals(i.getAction())) TestHands.stopButton(i.getIntExtra("from", 0) / 100f, i.getIntExtra("to", 100) / 100f, i.getIntExtra("ms", 500));
         else if ("FINGER".equals(i.getAction())) TestHands.touch(i.getStringExtra("on"), i.getIntExtra("x", 50), i.getIntExtra("y", 50),
                 i.getIntExtra("toX", i.getIntExtra("x", 50)), i.getIntExtra("toY", i.getIntExtra("y", 50)), i.getIntExtra("hold", 0));

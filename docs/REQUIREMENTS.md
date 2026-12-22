@@ -26,8 +26,10 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | R18 | Năm cách chọn giờ: bánh răng, cuộn phẳng, mặt đồng hồ, nút cộng trừ, bàn phím số; có hình minh họa và nút mở thử | 2.4 |
 | R19 | Bảng xác nhận nói rõ ngày reo, ngủ được mấy chu kỳ, còn bao lâu, phát gì, âm lượng nào, có đang mất mạng không | 2.4 |
 | R20 | Âm lượng chỉnh bằng dãy vạch, thời gian chìm vào giấc ngủ chỉnh bằng cung tròn, kèm ví dụ giờ và nút chọn nhanh | 2.4 |
-| R21 | Màn hình báo thức có lời chào và lời nhắn: ngẫu nhiên mỗi lần reo (không lặp câu vừa hiện, không chào buổi sáng lúc chiều tối), chọn câu có sẵn, hoặc tự viết | 2.5 |
+| R21 | Màn hình báo thức có lời chào và lời nhắn: ngẫu nhiên mỗi lần reo (không lặp câu vừa hiện, không chào buổi sáng lúc chiều tối), chọn câu có sẵn, hoặc tự viết trong bảng bật lên có xem trước | 2.5, bảng tự viết từ 2.6 |
 | R22 | Mỗi lựa chọn trong cài đặt cho thấy nó làm gì: cách tắt, hiệu ứng nút, âm thanh, cỡ đồng hồ đều có hình hoặc chạy thử tại chỗ | 2.5 |
+| R23 | Hình nền động cho màn hình báo thức, chọn từ các ô chạy thử tại chỗ, hoặc đổi theo thời tiết; đứng yên khi máy tắt hiệu ứng | 2.6 |
+| R24 | Màn hình báo thức hiện thời tiết lúc reo, nhiệt độ 12 giờ tới và một lời nhắc; mặc định tắt. Chọn nơi bằng cách gõ tên hoặc dùng vị trí của máy; có lựa chọn mở sẵn trang bật vị trí. Dữ liệu được lưu sẵn cho lúc mất mạng và không bao giờ làm chậm báo thức | 2.6 |
 
 ## Ràng buộc
 
@@ -36,10 +38,11 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | C01 | Cập nhật không được làm mất thiết lập, quyền đã cấp hay báo thức đang chờ |
 | C02 | Mọi bản phát hành ký bằng cùng một khóa; khóa không bao giờ nằm trong kho mã |
 | C03 | Bản cập nhật tải về phải đúng mã SHA‑256, tên gói, khóa ký và số phiên bản cao hơn |
-| C04 | Ứng dụng chỉ gọi mạng tới Spotify và GitHub, không theo dõi người dùng |
+| C04 | Ứng dụng chỉ gọi mạng tới Spotify, GitHub và, khi người dùng chọn nơi xem thời tiết, Open‑Meteo; Open‑Meteo chỉ nhận tên nơi đã gõ và vị trí làm tròn khoảng 1 km. Không theo dõi người dùng |
 | C05 | Android 10 trở lên; `targetSdkVersion` giữ ở 28 vì Android chỉ cho tự bật Wi‑Fi đến mức đó |
 
 ## Giới hạn đã biết
 
 - Android không cho ứng dụng nào tự bật dữ liệu di động.
+- Android cũng không cho ứng dụng tự bật vị trí (GPS). Ứng dụng chỉ mở được đúng trang để người dùng gạt.
 - Khi máy khóa, Spotify không cho đổi playlist. Nếu nghe nhạc khác sau khi đặt báo thức, báo thức phát từ danh sách nghe sau cùng.

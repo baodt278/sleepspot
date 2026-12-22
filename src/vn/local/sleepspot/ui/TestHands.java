@@ -99,6 +99,17 @@ public final class TestHands {
         return null;
     }
 
+    /** Writes into the text box with this hint. */
+    public static void type(String hint, String text) {
+        EditText e = root() == null ? null : box(root(), hint);
+        if (e == null) Log.w(Parts.TAG, "type: no box " + hint); else e.setText(text);
+    }
+    private static EditText box(View v, String hint) {
+        if (v instanceof EditText && String.valueOf(((EditText) v).getHint()).startsWith(hint)) return (EditText) v;
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) { EditText b = box(((ViewGroup) v).getChildAt(i), hint); if (b != null) return b; }
+        return null;
+    }
+
     private static View find(View v, String text) {
         if (v.getVisibility() != View.VISIBLE) return null;
         if (v instanceof TextView && ((TextView) v).getText().toString().startsWith(text)) return v;

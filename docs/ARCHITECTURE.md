@@ -9,6 +9,9 @@ flowchart TD
     ui --> alarm["alarm<br/>đặt giờ, reo"]
     ui --> update["update<br/>tìm và tải bản mới"]
     ui --> spotify
+    ui --> weather["weather<br/>thời tiết, tìm nơi ở"]
+    alarm --> weather
+    weather --> data
     alarm --> spotify["spotify<br/>điều khiển Spotify, playlist, mạng"]
     spotify --> data["data<br/>thiết lập, danh sách đã lưu"]
     update --> data
@@ -20,13 +23,14 @@ Mọi lớp đều dùng được `core` và `data`.
 
 | Lớp | Việc | File chính |
 |---|---|---|
-| `core` | Chu kỳ ngủ, đọc link Spotify, so phiên bản, phép toán để tắt báo thức, ngôn ngữ. Chạy được không cần điện thoại nên có test | `SleepPlan`, `TimeEntry`, `Gauge`, `SpotifyLink`, `Release`, `Sum`, `Greeting`, `Lang` |
+| `core` | Chu kỳ ngủ, đọc link Spotify, so phiên bản, phép toán để tắt báo thức, ngôn ngữ. Chạy được không cần điện thoại nên có test | `SleepPlan`, `TimeEntry`, `Gauge`, `SpotifyLink`, `Release`, `Sum`, `Greeting`, `Weather`, `Lang` |
 | `data` | Nơi duy nhất đọc và ghi thiết lập, kèm giá trị mặc định; nạp file ngôn ngữ | `Prefs`, `Languages`, `Store`, `Ringing`, `Parts` |
 | `spotify` | Mở playlist, phát, trộn bài, nạp sẵn, thử phát, bật Wi‑Fi | `Spotify`, `Playlists`, `Preload`, `TrialPlay`, `Net` |
+| `weather` | Lấy và lưu dự báo từ Open‑Meteo; tìm nơi theo tên hoặc theo vị trí của máy | `Forecast`, `Here` |
 | `alarm` | Hẹn giờ với Android; dịch vụ reo và chuông dự phòng | `Alarms`, `RingService` |
 | `update` | Tải bản mới, kiểm tra rồi giao cho Android cài | `Updater` |
-| `ui.widget` | Các mảnh giao diện không biết gì về màn hình chứa chúng | `Ui`, `Theme`, `ClockFace`, `TimeInput`, `Level`, `StopView`, `Clicks` |
-| `ui` | Bốn tab, bảng chọn giờ, màn hình báo thức, câu hỏi lần đầu | `Screen`, `Tiles`, `MainScreen`, `SleepTab`, `AlarmTab`, `LooksTab`, `SettingsTab`, `RingScreen` |
+| `ui.widget` | Các mảnh giao diện không biết gì về màn hình chứa chúng | `Ui`, `Theme`, `ClockFace`, `TimeInput`, `Level`, `StopView`, `Motion`, `Clicks` |
+| `ui` | Bốn tab, bảng chọn giờ, màn hình báo thức, câu hỏi lần đầu | `Screen`, `Tiles`, `MainScreen`, `SleepTab`, `AlarmTab`, `LooksTab`, `WeatherCard`, `SettingsTab`, `RingScreen` |
 | gốc | Vỏ mỏng mang tên đã khai trong `AndroidManifest.xml` | `MainActivity`, `AlarmService`, `MediaAccess`… |
 
 ## Quy tắc

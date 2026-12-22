@@ -9,7 +9,8 @@ BASE = "en"                 # as Lang.BASE
 FULL = {"en", "vi"}         # these must have every text; others may lack some and show English there
 # Keys put together while the app runs: the start of the key, and where the rest comes from.
 BUILT = {"theme.": ("ui/widget/Theme.java", r'new Theme\("(\w+)"'), "sound.": ("ui/widget/Clicks.java", r'BUILT_IN = \{(.*?)\}'),
-         "hello.": ("core/Greeting.java", r'IDS = \{(.*?)\}')}
+         "hello.": ("core/Greeting.java", r'IDS = \{(.*?)\}'), "motion.": ("ui/widget/Motion.java", r'IDS = \{(.*?)\}'),
+         "sky.": ("core/Weather.java", r'SKIES = \{(.*?)\}'), "advice.": ("core/Weather.java", r'ADVICE = \{(.*?)\}')}
 HEAD = {"language", "hello"}      # a language about itself, read by data/Languages
 # Names of playlists are data, not texts.
 NOT_TEXT = {"Playlists.java"}
@@ -42,7 +43,7 @@ for f in sorted(SRC.rglob("*.java")):
             used.setdefault(key, f"{f.name}:{n}")
         if f.name not in NOT_TEXT:
             for s in re.findall(r'"((?:\\.|[^"\\])*)"', line):
-                if re.search(r"[À-ÖØ-öø-ỹ]", s):
+                if re.search(r"[À-ÖØ-öø-ỹ]", s) and not s.startswith("(?"):     # a pattern is looked for, not shown
                     errors.append(f"{f.name}:{n}: put this text in assets/lang: {s[:40]}")
 
 for start, (name, pattern) in BUILT.items():

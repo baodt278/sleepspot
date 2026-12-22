@@ -21,6 +21,7 @@ Mọi màn hình ghép từ cùng một bộ mảnh. Thêm phần mới thì dù
 | Thước kéo | Một con số theo nấc | `Screen.ruler` |
 | Nút chọn nhanh | Các giá trị hay dùng, ngay dưới thước | `Tiles.quick` |
 | Công tắc | Bật hoặc tắt; biểu tượng sáng lên khi bật | `Screen.toggle` |
+| Hình động | Nền chuyển động nhạt màu, nằm sau chữ trắng; ô chọn cũng chạy thật | `Motion` |
 | Lời nhắc | Điều nên biết, không bấm được | `Tiles.tip` |
 | Thẻ chuyển màu | Mốc giờ và báo thức; thanh vạch cho biết số chu kỳ | `Ui.card`, `CycleBar` |
 

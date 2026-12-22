@@ -15,6 +15,7 @@ import vn.local.sleepspot.data.*;
 import vn.local.sleepspot.spotify.*;
 import vn.local.sleepspot.ui.widget.*;
 import vn.local.sleepspot.update.Updater;
+import vn.local.sleepspot.weather.Here;
 
 /** The main window: the four tabs, the bar to switch between them, and the first-run questions on top. */
 public class MainScreen extends Screen {
@@ -82,6 +83,7 @@ public class MainScreen extends Screen {
         Preload.restoreVolume(this);
         Preload.warm(this);
         if (welcome == null) UpdateSheet.onOpen(this);
+        WeatherCard.onOpen(this);
     }
     @Override protected void onPause() { TestHands.front = null; h.removeCallbacks(everyMinute); super.onPause(); }
 
@@ -111,6 +113,10 @@ public class MainScreen extends Screen {
         old.animate().alpha(0).setStartDelay(40).setDuration(380).withEndAction(() -> frame.removeView(old)).start();
     }
 
+    @Override public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        if (code == WeatherCard.ASK) WeatherCard.answered(Here.allowed(this));
+    }
+
     @Override protected void onActivityResult(int code, int result, Intent data) {
         if (code != SoundList.PICK || result != RESULT_OK || data == null || data.getData() == null) return;
         String error = Clicks.add(this, data.getData());
@@ -123,7 +129,7 @@ public class MainScreen extends Screen {
         int x = demo; demo = 0;
         if (x == 1) AlarmSheets.confirm(this, System.currentTimeMillis() + 464 * MIN, 0); else if (x == 2) sleep.choose(); else if (x == 3) AlarmSheets.pick(this, System.currentTimeMillis() + 74 * MIN, 0);
         else if (x == 4) PlaylistList.add(this); else if (x == 5) PlaylistList.edit(this, Playlists.all(this).get(0));
-        else if (x == 7) PlaylistList.checkAll(this); else if (x == 8) LanguageList.sheet(this);
+        else if (x == 7) PlaylistList.checkAll(this); else if (x == 8) LanguageList.sheet(this); else if (x == 9) GreetingCard.write(this); else if (x == 10) WeatherCard.where(this, true);
         else if (x == 6) SoundList.edit(this, Clicks.all(this).get(0));
     }
     @Override int[] cardColors() { return sleep.wakeMode ? theme.wake : theme.sleep; }

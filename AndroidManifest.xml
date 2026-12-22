@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="vn.local.sleepspot"
-    android:versionCode="18" android:versionName="2.5">
+    android:versionCode="20" android:versionName="2.6">
   <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="28"/>
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
   <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
@@ -12,6 +12,10 @@
   <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
   <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <!-- Only for the weather, only after the user taps "Use my location", and only while the app is open -->
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
   <application android:label="SleepSpot" android:icon="@mipmap/ic_launcher"
       android:allowBackup="false" android:theme="@style/Night">
     <activity android:name=".MainActivity" android:launchMode="singleTop" android:exported="true" android:screenOrientation="portrait">

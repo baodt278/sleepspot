@@ -33,17 +33,27 @@ public final class Prefs {
     public static final Key<Boolean> CLICKS = flag("clicks", true);
     public static final Key<String> SOUND = text("sound", "gear");
 
-    // The alarm screen
+    // The alarm screen. "ringMoon" was a switch up to 2.5: do not use that name again.
     public static final Key<Integer> RING_BACK = number("ringBack", 0);
     public static final Key<Integer> RING_PATTERN = number("ringPattern", 0);
+    public static final Key<String> RING_MOTION = text("ringMotion", "");     // a moving background instead of RING_PATTERN, see ui/widget/Motion
     public static final Key<Integer> RING_CLOCK = number("ringClock", -1);    // -1 = same as CLOCK
     public static final Key<Integer> RING_SIZE = number("ringSize", 125);     // percent
     public static final Key<String> RING_HELLO = text("ringHello", "");       // see core/Greeting; "" = the user's own words below
     public static final Key<String> RING_TEXT = text("ringText", "");
     public static final Key<String> RING_NOTE = text("ringNote", "");
     public static final Key<String> HELLO_LAST = text("helloLast", "");       // so the next random one differs
-    public static final Key<Boolean> RING_MOON = flag("ringMoon", true);
     public static final Key<Boolean> RING_SONG = flag("ringSong", true);
+
+    // The weather
+    public static final Key<Boolean> WEATHER = flag("weather", false);        // show it on the alarm screen
+    public static final Key<String> PLACE = text("place", "");                // "21.03,105.80", about a kilometre exact; "" = never asked
+    public static final Key<String> PLACE_NAME = text("placeName", "");
+    public static final Key<Boolean> PLACE_GPS = flag("placeGps", false);     // follows the phone
+    public static final Key<Long> PLACE_LOOKED = number("placeLooked", 0L);   // when the phone's place was last looked for on its own
+    public static final Key<Boolean> PLACE_PAGE = flag("placePage", false);   // open the page with the location switch when it is off
+    public static final Key<String> WEATHER_DATA = text("weatherData", "");   // see core/Weather.save
+    public static final Key<Long> WEATHER_AT = number("weatherAt", 0L);       // when that was fetched
 
     // Updates
     public static final Key<Boolean> AUTO_UPDATE = flag("autoUpdate", true);

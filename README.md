@@ -23,7 +23,8 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 - **Tự bật Wi‑Fi** trước báo thức nếu máy không có mạng (tùy chọn, mặc định tắt).
 - **Năm cách chọn giờ**: bánh răng, cuộn phẳng, mặt đồng hồ, nút cộng trừ hoặc bàn phím số.
 - **Giao diện**: 20 bộ màu, 8 kiểu đồng hồ, 14 họa tiết.
-- **Màn hình báo thức tùy chỉnh được**: màu nền, họa tiết, kiểu và cỡ đồng hồ. Lời chào ngẫu nhiên mỗi lần reo, chọn câu có sẵn hoặc tự viết. Có nút xem trước.
+- **Màn hình báo thức tùy chỉnh được**: màu nền, họa tiết hoặc hình nền động, kiểu và cỡ đồng hồ. Lời chào ngẫu nhiên mỗi lần reo, chọn câu có sẵn hoặc tự viết. Có nút xem trước.
+- **Thời tiết khi thức dậy** (tùy chọn): nhiệt độ, có cần mang ô không, hình nền đổi theo trời. Gõ nơi bạn ở hoặc dùng vị trí của máy.
 - **Nhiều cách tắt báo thức**: chạm, vuốt, giữ 2 giây, chạm 10 lần hoặc giải toán.
 - **Hiệu ứng khi bấm nút**: lún xuống, nảy, lắc, mờ đi, hoặc tắt hẳn.
 - **Âm thanh khi chọn giờ và kéo thanh trượt**, thêm được âm thanh của riêng bạn.
@@ -51,7 +52,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 
 ## Quyền riêng tư
 
-Ứng dụng không có tài khoản, quảng cáo hay theo dõi. Nó chỉ gọi mạng tới Spotify (kiểm tra link playlist) và GitHub (tìm bản mới).
+Ứng dụng không có tài khoản, quảng cáo hay theo dõi. Nó chỉ gọi mạng tới Spotify (kiểm tra link playlist), GitHub (tìm bản mới) và, chỉ khi bạn chọn nơi xem thời tiết, [Open-Meteo](https://open-meteo.com/). Open-Meteo nhận tên nơi bạn gõ và vị trí làm tròn khoảng 1 km, không gì khác. Dữ liệu thời tiết của Open-Meteo.com, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ---
 
@@ -76,7 +77,8 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 - **Turns on Wi‑Fi** before the alarm if there is no internet (optional, off by default).
 - **Five ways to pick a time**: gears, flat list, clock dial, plus and minus, or a number pad.
 - **Looks**: 20 themes, 8 clock faces, 14 card patterns.
-- **Customisable alarm screen**: background, pattern, clock style and size, with a preview. The greeting can be random, ready-made or your own.
+- **Customisable alarm screen**: background, still pattern or moving picture, clock style and size, with a preview. The greeting can be random, ready-made or your own.
+- **Weather when you wake up** (optional): how warm it is, whether to take an umbrella, and a background that matches the sky. Type your place or use the phone's location.
 - **Several ways to stop the alarm**: tap, slide, hold for 2 seconds, tap 10 times or solve sums.
 - **Button effects**: sink, bounce, shake, fade, or none.
 - **Click sounds** for the time wheels and sliders, including your own files.
@@ -93,7 +95,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 
 ### Updates and privacy
 
-The app asks GitHub whenever you open it and a few times a day in the background. It checks a new version's SHA-256, package name, version and signing key before offering it. Android always asks you to confirm the install. There are no accounts, ads or tracking; the only network calls go to Spotify (playlist links) and GitHub (updates).
+The app asks GitHub whenever you open it and a few times a day in the background. It checks a new version's SHA-256, package name, version and signing key before offering it. Android always asks you to confirm the install. There are no accounts, ads or tracking; the only network calls go to Spotify (playlist links), GitHub (updates) and, only if you choose a place for the weather, [Open-Meteo](https://open-meteo.com/). Open-Meteo gets the place name you type and a position rounded to about 1 km, nothing else. Weather data by Open-Meteo.com, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Build
 

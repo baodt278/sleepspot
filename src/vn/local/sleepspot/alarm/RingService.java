@@ -15,6 +15,7 @@ import vn.local.sleepspot.R;
 import vn.local.sleepspot.core.*;
 import vn.local.sleepspot.data.*;
 import vn.local.sleepspot.spotify.*;
+import vn.local.sleepspot.weather.Forecast;
 
 /** Rings: starts Spotify, watches that it is really audible, and falls back to the system alarm tone. */
 public class RingService extends Service {
@@ -68,6 +69,8 @@ public class RingService extends Service {
         try { startActivity(Parts.ringScreen(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
         catch (Exception e) { Log.w(TAG, "ring screen", e); }
         h.post(tick);
+        // The saved forecast is on the screen already; this only makes it newer, and never holds up the alarm
+        Forecast.refresh(this, 30 * 60_000L, () -> { if (Ringing.screen != null) Ringing.screen.refresh(); });
     }
 
     private final Runnable tick = new Runnable() {

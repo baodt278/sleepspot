@@ -139,7 +139,7 @@ final class Tiles {
         Object[] l = {"playlists", R.drawable.ic_music, "volume", R.drawable.ic_volume, "fallback", R.drawable.ic_bell, "stop", R.drawable.ic_touch, "snooze", R.drawable.ic_alarm,
                 "connect", R.drawable.ic_wifi, "dark", R.drawable.ic_moon, "light", R.drawable.ic_sun, "clock", R.drawable.ic_clock, "pattern", R.drawable.ic_grid, "picker", R.drawable.ic_alarm,
                 "press", R.drawable.ic_touch, "sounds", R.drawable.ic_volume, "ringBack", R.drawable.ic_palette, "ringPattern", R.drawable.ic_grid, "ringClock", R.drawable.ic_clock,
-                "ringText", R.drawable.ic_edit, "permissions", R.drawable.ic_lock};
+                "ringText", R.drawable.ic_edit, "permissions", R.drawable.ic_lock, "weather", R.drawable.ic_cloud};
         for (int i = 0; i < l.length; i += 2) ICONS.put((String) l[i], (Integer) l[i + 1]);
     }
 }

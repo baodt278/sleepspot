@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 2.6
+
+- Hình nền động cho màn hình báo thức: 9 kiểu, hoặc đổi theo thời tiết (R23).
+- Màn hình báo thức cho biết thời tiết và có cần mang ô không. Chọn nơi ở bằng cách gõ tên hoặc dùng vị trí của máy (R24).
+- Khi máy tắt vị trí, ứng dụng mở sẵn trang bật vị trí nếu bạn cho phép (R24).
+- Bỏ hình mặt trăng trên màn hình báo thức; đồng hồ và lời chào nằm giữa (R13).
+- Tự viết lời chào trong một bảng bật lên, xem trước ngay khi gõ, bấm Lưu mới đổi (R21).
+
 ## 2.5
 
 - Mở ứng dụng là thấy bản mới: kiểm tra mỗi lần mở thay vì 6 giờ một lần, có thẻ báo ở đầu trang cho đến khi cài (R16).
