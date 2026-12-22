@@ -1,0 +1,143 @@
+<resources>
+  <color name="card">#1A2145</color>
+  <style name="Night" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFF6C453</item><item name="android:windowBackground">@color/bgNight</item>
+    <item name="android:statusBarColor">#FF0B1026</item><item name="android:navigationBarColor">#FF1A2145</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgNight">#FF0B1026</color>
+  <style name="Dawn" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFFFB37A</item><item name="android:windowBackground">@color/bgDawn</item>
+    <item name="android:statusBarColor">#FF24121F</item><item name="android:navigationBarColor">#FF3D2033</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgDawn">#FF24121F</color>
+  <style name="Ocean" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FF5FE0D0</item><item name="android:windowBackground">@color/bgOcean</item>
+    <item name="android:statusBarColor">#FF061A24</item><item name="android:navigationBarColor">#FF0E2E3D</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgOcean">#FF061A24</color>
+  <style name="Forest" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFC9E265</item><item name="android:windowBackground">@color/bgForest</item>
+    <item name="android:statusBarColor">#FF0C1A14</item><item name="android:navigationBarColor">#FF183026</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgForest">#FF0C1A14</color>
+  <style name="Violet" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFFF9EDB</item><item name="android:windowBackground">@color/bgViolet</item>
+    <item name="android:statusBarColor">#FF170D2B</item><item name="android:navigationBarColor">#FF2A1A4A</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgViolet">#FF170D2B</color>
+  <style name="Coffee" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFE8B98A</item><item name="android:windowBackground">@color/bgCoffee</item>
+    <item name="android:statusBarColor">#FF1B1310</item><item name="android:navigationBarColor">#FF30231D</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgCoffee">#FF1B1310</color>
+  <style name="Neon" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FF2CF5C4</item><item name="android:windowBackground">@color/bgNeon</item>
+    <item name="android:statusBarColor">#FF0A0A14</item><item name="android:navigationBarColor">#FF191A2E</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgNeon">#FF0A0A14</color>
+  <style name="Black" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFFFFFFF</item><item name="android:windowBackground">@color/bgBlack</item>
+    <item name="android:statusBarColor">#FF000000</item><item name="android:navigationBarColor">#FF151515</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgBlack">#FF000000</color>
+  <style name="Sunset" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFFF8A5C</item><item name="android:windowBackground">@color/bgSunset</item>
+    <item name="android:statusBarColor">#FF1D1026</item><item name="android:navigationBarColor">#FF33203F</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgSunset">#FF1D1026</color>
+  <style name="Wine" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFE9A6A6</item><item name="android:windowBackground">@color/bgWine</item>
+    <item name="android:statusBarColor">#FF1C0A10</item><item name="android:navigationBarColor">#FF35141F</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgWine">#FF1C0A10</color>
+  <style name="Gold" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFE6C35C</item><item name="android:windowBackground">@color/bgGold</item>
+    <item name="android:statusBarColor">#FF12110B</item><item name="android:navigationBarColor">#FF25231A</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgGold">#FF12110B</color>
+  <style name="Ice" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFA8DCFF</item><item name="android:windowBackground">@color/bgIce</item>
+    <item name="android:statusBarColor">#FF0D1822</item><item name="android:navigationBarColor">#FF1A2B3A</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgIce">#FF0D1822</color>
+  <style name="Aurora" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FF7CF2A8</item><item name="android:windowBackground">@color/bgAurora</item>
+    <item name="android:statusBarColor">#FF08151C</item><item name="android:navigationBarColor">#FF122932</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgAurora">#FF08151C</color>
+  <style name="Candy" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FFFF8FC4</item><item name="android:windowBackground">@color/bgCandy</item>
+    <item name="android:statusBarColor">#FF22101E</item><item name="android:navigationBarColor">#FF3B1F35</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgCandy">#FF22101E</color>
+  <style name="Slate" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:colorAccent">#FF8FB4FF</item><item name="android:windowBackground">@color/bgSlate</item>
+    <item name="android:statusBarColor">#FF15181D</item><item name="android:navigationBarColor">#FF23282F</item>
+    <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgSlate">#FF15181D</color>
+  <style name="Sakura" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+    <item name="android:colorAccent">#FFC2386B</item><item name="android:windowBackground">@color/bgSakura</item>
+    <item name="android:statusBarColor">#FFFFF3F6</item><item name="android:navigationBarColor">#FFFFFFFF</item>
+    <item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgSakura">#FFFFF3F6</color>
+  <style name="Sky" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+    <item name="android:colorAccent">#FF1F5FD0</item><item name="android:windowBackground">@color/bgSky</item>
+    <item name="android:statusBarColor">#FFF1F6FF</item><item name="android:navigationBarColor">#FFFFFFFF</item>
+    <item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgSky">#FFF1F6FF</color>
+  <style name="Mint" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+    <item name="android:colorAccent">#FF0F7A5A</item><item name="android:windowBackground">@color/bgMint</item>
+    <item name="android:statusBarColor">#FFEFFAF5</item><item name="android:navigationBarColor">#FFFFFFFF</item>
+    <item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgMint">#FFEFFAF5</color>
+  <style name="Cream" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+    <item name="android:colorAccent">#FF9A5A1C</item><item name="android:windowBackground">@color/bgCream</item>
+    <item name="android:statusBarColor">#FFFBF5EA</item><item name="android:navigationBarColor">#FFFFFFFF</item>
+    <item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgCream">#FFFBF5EA</color>
+  <style name="Lavender" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+    <item name="android:colorAccent">#FF6A46C0</item><item name="android:windowBackground">@color/bgLavender</item>
+    <item name="android:statusBarColor">#FFF6F2FF</item><item name="android:navigationBarColor">#FFFFFFFF</item>
+    <item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item>
+    <item name="android:forceDarkAllowed">false</item>
+  </style>
+  <color name="bgLavender">#FFF6F2FF</color>
+</resources>

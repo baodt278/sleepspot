@@ -1,0 +1,91 @@
+# SleepSpot
+
+Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng một bài ngẫu nhiên trên Spotify.
+
+*[English below](#english)*
+
+<p>
+<img src="docs/vi_sleep.png" width="19%" alt="Tab Ngủ">
+<img src="docs/vi_confirm.png" width="19%" alt="Xác nhận báo thức">
+<img src="docs/vi_wheel.png" width="19%" alt="Chọn giờ">
+<img src="docs/vi_music.png" width="19%" alt="Danh sách playlist">
+<img src="docs/vi_ring.png" width="19%" alt="Màn hình báo thức">
+</p>
+
+## Tính năng
+
+- **Giờ dậy theo chu kỳ 90 phút**, tính cả thời gian để chìm vào giấc ngủ. Có chợp mắt 15 và 30 phút, hoặc tự chọn giờ bất kỳ.
+- **Nhạc chuông là bài ngẫu nhiên** từ các playlist bạn bật. Thêm, sửa, xóa playlist, kiểm tra link và thử phát ngay trong ứng dụng.
+- **Có chuông dự phòng**: nếu Spotify không lên tiếng sau 60 giây, ứng dụng dùng chuông báo thức của máy.
+- **Giao diện**: 20 bộ màu, 8 kiểu đồng hồ, 14 họa tiết.
+- **Màn hình báo thức tùy chỉnh được**: màu nền, họa tiết, kiểu và cỡ đồng hồ, lời chào, thời gian báo lại. Có nút xem trước.
+- **Âm thanh khi chọn giờ và kéo thanh trượt**, thêm được âm thanh của riêng bạn.
+- **Tiếng Việt và tiếng Anh.**
+- **Tự động cập nhật** từ trang Releases của kho này.
+
+## Cài đặt
+
+1. Cần Android 10 trở lên và đã cài Spotify.
+2. Tải `SleepSpot-….apk` ở [bản phát hành mới nhất](../../releases/latest) rồi mở để cài.
+3. Mở **Cài đặt › Quyền cần cấp** và cấp:
+   - **Truy cập thông báo**: để điều khiển Spotify.
+   - **Hiển thị trên ứng dụng khác**: để mở Spotify khi màn hình đang tắt.
+   - Trên MIUI: cho phép hiện trên màn hình khóa, mở cửa sổ khi chạy nền, tự khởi chạy, và bỏ hạn chế pin.
+4. Vào tab **Nhạc**, chạm **Thử báo thức sau 15 giây** trước khi dùng thật.
+
+## Cập nhật hoạt động thế nào
+
+Ứng dụng hỏi GitHub khi bạn mở nó (tối đa 6 giờ một lần) và mỗi ngày một lần ở chế độ nền. Bản mới được tải về và kiểm tra mã SHA-256, tên gói, số phiên bản, khóa ký. Android luôn bắt người dùng xác nhận, nên bạn cần chạm **Cài**. Tắt được trong **Cài đặt › Cập nhật**.
+
+## Quyền riêng tư
+
+Ứng dụng không có tài khoản, quảng cáo hay theo dõi. Nó chỉ gọi mạng tới Spotify (kiểm tra link playlist) và GitHub (tìm bản mới).
+
+---
+
+## English
+
+A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
+
+<p>
+<img src="docs/en_sleep.png" width="24%" alt="Sleep tab, light theme">
+<img src="docs/en_patterns.png" width="24%" alt="Card patterns">
+<img src="docs/en_ringback.png" width="24%" alt="Alarm screen options">
+<img src="docs/en_ring.png" width="24%" alt="Alarm screen">
+</p>
+
+### Features
+
+- **Wake-up times in 90-minute cycles**, including the time you need to fall asleep. 15 and 30-minute naps, or any time you like.
+- **A random song** from the playlists you turn on. Add, edit, delete, check and test playlists in the app.
+- **Fallback tone**: if Spotify stays silent for 60 seconds, the phone's own alarm sound plays.
+- **Looks**: 20 themes, 8 clock faces, 14 card patterns.
+- **Customisable alarm screen**: background, pattern, clock style and size, greeting, snooze length, with a preview.
+- **Click sounds** for the time wheels and sliders, including your own files.
+- **Vietnamese and English.**
+- **Automatic updates** from this repository's Releases.
+
+### Install
+
+1. You need Android 10 or later, with Spotify installed.
+2. Download `SleepSpot-….apk` from the [latest release](../../releases/latest) and open it.
+3. In **Settings › Permissions**, allow **Notification access** (controls Spotify) and **Display over other apps** (opens Spotify while the screen is off). On MIUI, also allow showing on the lock screen, pop-ups from the background and autostart, and remove battery limits.
+4. In the **Music** tab, tap **Test the alarm in 15 seconds** before you rely on it.
+
+### Updates and privacy
+
+The app asks GitHub when you open it (at most every 6 hours) and once a day in the background. It checks a new version's SHA-256, package name, version and signing key before offering it. Android always asks you to confirm the install. There are no accounts, ads or tracking; the only network calls go to Spotify (playlist links) and GitHub (updates).
+
+### Build
+
+No Gradle: plain Java and the Android command-line tools. You need JDK 17 or later, the Android 14 platform and build-tools 34.
+
+```bash
+./build.sh "$ANDROID_HOME/platforms/android-34" "$ANDROID_HOME/build-tools/34.0.0"
+```
+
+The first build creates a local `debug.keystore`, which is ignored by Git. A build signed with your own key cannot install over an official release. `tools/` holds the scripts that generate the click sounds and theme styles.
+
+---
+
+SleepSpot is an independent project, not affiliated with or endorsed by Spotify.

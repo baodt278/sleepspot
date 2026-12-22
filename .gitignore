@@ -1,0 +1,8 @@
+# Signing key: never publish it
+*.keystore
+*.jks
+out/
+dist/
+sdk/
+*.apk
+*.idsig
