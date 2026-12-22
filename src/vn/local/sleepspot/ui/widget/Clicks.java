@@ -14,8 +14,7 @@ import vn.local.sleepspot.data.*;
 public final class Clicks {
     public static final String KEY = "sounds";
     private static final int MAX_MS = 3000;
-    private static final String[][] BUILT_IN = {{"gear", "Bánh răng", "Gear"}, {"clock", "Đồng hồ cơ", "Clockwork"}, {"wood", "Gõ gỗ", "Wood"},
-            {"drop", "Giọt nước", "Water drop"}, {"safe", "Két sắt", "Safe dial"}, {"type", "Máy đánh chữ", "Typewriter"}};
+    private static final String[] BUILT_IN = {"gear", "clock", "wood", "drop", "safe", "type"};
     private static SoundPool pool;
     private static int tick, lock;
     private static String loaded;
@@ -28,18 +27,18 @@ public final class Clicks {
     }
     public static void restore(Context c) {
         List<JSONObject> l = Store.load(c, KEY);
-        for (String[] b : BUILT_IN) if (Store.find(l, b[0]) == null) l.add(Store.item("id", b[0], "name", ""));
+        for (String b : BUILT_IN) if (Store.find(l, b) == null) l.add(Store.item("id", b, "name", ""));
         Store.save(c, KEY, l);
     }
     public static boolean complete(Context c) {
         List<JSONObject> l = all(c);
-        for (String[] b : BUILT_IN) if (Store.find(l, b[0]) == null) return false;
+        for (String b : BUILT_IN) if (Store.find(l, b) == null) return false;
         return true;
     }
 
     public static String name(JSONObject o) {
         String n = o.optString("name");
-        for (String[] b : BUILT_IN) if (n.isEmpty() && b[0].equals(o.optString("id"))) return tr(b[1], b[2]);
+        for (String b : BUILT_IN) if (n.isEmpty() && b.equals(o.optString("id"))) return tr("sound." + b);
         return n;
     }
 
@@ -98,7 +97,7 @@ public final class Clicks {
 
     /** Copies a picked file in. Returns an error to show, or null. */
     public static String add(Context c, Uri from) {
-        String id = "file_" + System.currentTimeMillis(), name = tr("Âm thanh mới", "New sound");
+        String id = "file_" + System.currentTimeMillis(), name = tr("sounds.new_sound");
         File f = file(c, id);
         try (android.database.Cursor q = c.getContentResolver().query(from, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
             if (q != null && q.moveToFirst() && q.getString(0) != null) name = q.getString(0).replaceFirst("\\.[A-Za-z0-9]{2,4}$", "");
@@ -107,8 +106,8 @@ public final class Clicks {
         try {
             m.setDataSource(c, from);                 // check before copying, so a long song is not copied for nothing
             String ms = m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
-            if (ms == null) return tr("File này không phải âm thanh đọc được", "This is not a readable audio file");
-            if (Long.parseLong(ms) > MAX_MS) return tr("File dài quá, hãy chọn tiếng ngắn dưới 3 giây", "Too long. Pick a sound under 3 seconds");
+            if (ms == null) return tr("sounds.not_audio");
+            if (Long.parseLong(ms) > MAX_MS) return tr("sounds.too_long");
             try (InputStream in = c.getContentResolver().openInputStream(from); OutputStream out = new FileOutputStream(f)) {
                 byte[] b = new byte[8192];
                 for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
@@ -116,7 +115,7 @@ public final class Clicks {
         } catch (Exception e) {
             android.util.Log.w(Parts.TAG, "add sound", e);
             f.delete();
-            return tr("Không đọc được file này", "Could not read this file");
+            return tr("sounds.unreadable");
         } finally { try { m.release(); } catch (IOException ignored) { /* nothing left to free */ } }
         List<JSONObject> l = all(c);
         l.add(0, Store.item("id", id, "name", name));

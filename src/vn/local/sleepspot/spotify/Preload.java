@@ -103,10 +103,10 @@ public final class Preload {
         JSONObject o = Store.find(Playlists.all(c), Prefs.LOAD_URI.get(c));
         String name = o == null ? "" : o.optString("name");
         switch (Prefs.LOAD_STATE.get(c)) {
-            case BUSY: return uri == null ? "" : tr("Đang nạp playlist ", "Loading ") + name + "…";
-            case DONE: return tr("Sẽ phát từ ", "Will play from ") + name;
-            case FAILED: return tr("Chưa nạp được playlist, sẽ phát danh sách nghe gần nhất", "Playlist not loaded, will play what you had last");
-            default: return tr("Spotify đang phát nên giữ nguyên danh sách đó", "Spotify is playing, so that list stays");
+            case BUSY: return uri == null ? "" : tr("preload.loading", name);
+            case DONE: return tr("preload.done", name);
+            case FAILED: return tr("preload.failed");
+            default: return tr("preload.kept");
         }
     }
 }

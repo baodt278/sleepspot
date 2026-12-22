@@ -28,6 +28,7 @@ public final class Prefs {
     public static final Key<String> THEME = text("theme", "night");
     public static final Key<Integer> CLOCK = number("clock", 0);
     public static final Key<Integer> PATTERN = number("pattern", 1);
+    public static final Key<Integer> PICKER = number("picker", 0);            // how a time is entered
     public static final Key<Integer> PRESS = number("press", 0);
     public static final Key<Boolean> CLICKS = flag("clicks", true);
     public static final Key<String> SOUND = text("sound", "gear");
@@ -62,8 +63,6 @@ public final class Prefs {
 
     private Prefs() {}
     public static SharedPreferences of(Context c) { return c.getSharedPreferences("s", 0); }
-    /** Makes Lang speak the saved language. */
-    public static void language(Context c) { Lang.EN = "en".equals(LANGUAGE.get(c)); }
 
     /** One setting. */
     public abstract static class Key<T> {

@@ -13,8 +13,8 @@ public final class RingLook {
             {0xFF04263B, 0xFF07506B, 0xFF0B7D86}, {0xFF0A2A1E, 0xFF14543A, 0xFF3C7A3B}, {0xFF0B1A3A, 0xFF0E5A5E, 0xFF5A3A93}, {0xFF5B1E4F, 0xFFA83268, 0xFFB5487F}};
 
     public static String[] names() {
-        return new String[]{tr("Theo màu ứng dụng", "Match the app"), tr("Đen tuyền", "Pure black"), tr("Hoàng hôn", "Sunset"), tr("Bình minh", "Sunrise"),
-                tr("Biển sâu", "Deep sea"), tr("Rừng", "Forest"), tr("Cực quang", "Aurora"), tr("Hồng", "Rose")};
+        return new String[]{tr("ringback.match_the_app"), tr("ringback.pure_black"), tr("ringback.sunset"), tr("ringback.sunrise"),
+                tr("ringback.deep_sea"), tr("ringback.forest"), tr("ringback.aurora"), tr("ringback.rose")};
     }
 
     public static int[] colors(Theme t, int n) { return n == 0 ? t.ring : BACKS[n - 1]; }
@@ -24,5 +24,5 @@ public final class RingLook {
         return new LayerDrawable(new Drawable[]{new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, colors(t, n)), new Pattern(pattern, Ui.dp(c, 1), 0)});
     }
 
-    public static String hello() { return tr("Đến giờ dậy rồi", "Time to wake up"); }
+    public static String hello() { return tr("ring.hello"); }
 }

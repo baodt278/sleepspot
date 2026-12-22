@@ -20,10 +20,10 @@ public final class Release {
         return s.isEmpty() || s.length() > 8 ? 0 : Integer.parseInt(s);
     }
 
-    /** Release notes hold Vietnamese, then a line with ---, then English. Markdown marks are taken out. */
-    public static String notes(String body, boolean english) {
+    /** Release notes hold Vietnamese, then a line with ---, then English, which every other language gets. Markdown marks are taken out. */
+    public static String notes(String body, String language) {
         String[] s = body.replace("\r", "").split("\n---+\n");
-        return s[english && s.length > 1 ? 1 : 0].replaceAll("(?m)^#+ *", "").replaceAll("(?m)^[-*] ", "• ").replaceAll("\\*\\*|`", "").trim();
+        return s[!language.equals("vi") && s.length > 1 ? 1 : 0].replaceAll("(?m)^#+ *", "").replaceAll("(?m)^[-*] ", "• ").replaceAll("\\*\\*|`", "").trim();
     }
 
     /** GitHub's "sha256:…" digest against the bytes that arrived. Releases without a digest pass; the signing key is checked anyway. */

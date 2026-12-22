@@ -55,20 +55,39 @@ public final class SleepPlan {
 
     /** "Chợp mắt 15 phút", "5 chu kỳ · 7 giờ 30 phút" */
     public static String length(int min) {
-        if (min < CYCLE) return tr("Chợp mắt " + min + " phút", min + "-minute nap");
+        if (min < CYCLE) return tr("plan.nap", min);
         int n = min / CYCLE;
-        return n + tr(" chu kỳ · ", n == 1 ? " cycle · " : " cycles · ") + span(min);
+        return tr("plan.cycles", n, span(min));
     }
 
     /** "45 phút", "7 giờ", "7 giờ 30 phút" */
     public static String span(long min) {
-        String m = min % 60 + tr(" phút", " min");
-        return min < 60 ? m : min / 60 + tr(" giờ", " h") + (min % 60 == 0 ? "" : " " + m);
+        long h = min / 60, m = min % 60;
+        return h == 0 ? tr("plan.minutes", m) : m == 0 ? tr("plan.hours", h) : tr("plan.hours_minutes", h, m);
+    }
+
+    /** Minutes of real sleep between going to bed and the alarm. */
+    public static int asleep(long bed, int fallAsleep, long alarm) { return (int) Math.max(0, (alarm - bed + MIN / 2) / MIN - fallAsleep); }
+
+    /** What that much sleep means: a nap, whole cycles (give or take 10 minutes), or waking up inside one. */
+    public static String verdict(int asleep) {
+        if (asleep <= 0) return tr("plan.no_sleep");
+        if (asleep < CYCLE - 10) return tr("plan.nap", asleep);
+        int whole = Math.round(asleep / (float) CYCLE);
+        if (Math.abs(asleep - whole * CYCLE) <= 10) return tr("plan.full_cycles", whole);
+        return tr("plan.inside_cycle", asleep / CYCLE + 1);
+    }
+
+    /** "Hôm nay", "Ngày mai" */
+    public static String day(long at, long now) {
+        Calendar a = Calendar.getInstance(), n = Calendar.getInstance();
+        a.setTimeInMillis(at); n.setTimeInMillis(now);
+        return a.get(Calendar.DAY_OF_YEAR) == n.get(Calendar.DAY_OF_YEAR) ? tr("plan.today") : tr("plan.tomorrow");
     }
 
     /** Time from now until then, rounded to the nearest minute. */
     public static String left(long at, long now) {
         long m = Math.max(0, at - now + MIN / 2) / MIN;
-        return m < 1 ? tr("chưa đầy 1 phút", "less than a minute") : span(m);
+        return m < 1 ? tr("plan.less_than_a_minute") : span(m);
     }
 }

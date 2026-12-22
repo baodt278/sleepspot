@@ -11,9 +11,34 @@ import vn.local.sleepspot.ui.widget.*;
 /** Taps and drags inside our own window for TestReceiver, for phones that block "adb shell input". */
 public final class TestHands {
     public static Activity front;
+    static android.app.Dialog sheet;         // the last one opened
+
+    private static View root() { return sheet != null && sheet.isShowing() ? sheet.getWindow().getDecorView() : front == null ? null : front.getWindow().getDecorView(); }
+
+    /** A finger pulled from one place to another, in percent of the first view of the class with this name. The page may take it as a scroll.
+     *  It rests for hold milliseconds before it moves. */
+    public static void touch(String type, int x, int y, int toX, int toY, int hold) {
+        View v = root() == null ? null : ofType(root(), type);
+        if (v == null) { Log.w(Parts.TAG, "touch: no " + type); return; }
+        int[] at = new int[2];
+        v.getLocationInWindow(at);
+        long t = SystemClock.uptimeMillis();
+        for (int i = 0, last = 12; i <= last; i++) {
+            int action = i == 0 ? MotionEvent.ACTION_DOWN : i == last ? MotionEvent.ACTION_UP : MotionEvent.ACTION_MOVE;
+            float px = x + (toX - x) * i / (float) last, py = y + (toY - y) * i / (float) last;
+            MotionEvent e = MotionEvent.obtain(t, t + 16 * i, action, at[0] + px / 100 * v.getWidth(), at[1] + py / 100 * v.getHeight(), 0);
+            if (i == 0 || hold == 0) { root().dispatchTouchEvent(e); e.recycle(); }
+            else v.postDelayed(() -> { root().dispatchTouchEvent(e); e.recycle(); }, hold);
+        }
+    }
+    private static View ofType(View v, String type) {
+        if (v.getClass().getSimpleName().equals(type)) return v;
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) { View b = ofType(((ViewGroup) v).getChildAt(i), type); if (b != null) return b; }
+        return null;
+    }
 
     public static void tap(String text) {
-        View v = front == null ? null : find(front.getWindow().getDecorView(), text);
+        View v = root() == null ? null : find(root(), text);
         for (View x = v; x != null; x = x.getParent() instanceof View ? (View) x.getParent() : null)
             if (x.hasOnClickListeners() || x instanceof CompoundButton) { Log.i(Parts.TAG, "tap " + text + " " + x.performClick()); return; }
         Log.w(Parts.TAG, "tap: not found " + text);

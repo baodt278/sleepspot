@@ -22,8 +22,8 @@ final class UpdateSheet {
 
     /** One line for the Settings tab. */
     static String state(Context c) {
-        return tr("Phiên bản ", "Version ") + Updater.installed(c).versionName + (busy ? tr(" · Đang kiểm tra…", " · Checking…") : result == 0 ? "" : " · " + (result == 1 ? tr("Đây là bản mới nhất", "Up to date")
-                : result == 2 ? tr("Có bản mới", "Update ready") : tr("Không kiểm tra được, thử lại sau", "Could not check, try again later")));
+        return tr("update.version", Updater.installed(c).versionName) + (busy ? " · " + tr("app.checking") : result == 0 ? "" : " · " + (result == 1 ? tr("update.up_to_date")
+                : result == 2 ? tr("update.ready") : tr("update.failed")));
     }
 
     /** Called whenever the app comes to the front. */
@@ -62,13 +62,13 @@ final class UpdateSheet {
         Updater.quiet(a);
         LinearLayout c = box(a, true);
         Dialog d = a.sheet(c);
-        c.addView(text(a, tr("Có bản mới ", "New version ") + version, 20, TEXT, BOLD));
-        c.addView(text(a, tr("Đã tải xong. Cài đè lên, giữ nguyên cài đặt của bạn.", "Downloaded. It installs over this one and keeps your settings."), 14, DIM, BOLD), wide(a, 6));
+        c.addView(text(a, tr("update.new_version", version), 20, TEXT, BOLD));
+        c.addView(text(a, tr("update.new_version_note"), 14, DIM, BOLD), wide(a, 6));
         ScrollView s = new ScrollView(a);
-        s.addView(text(a, Release.notes(Prefs.UPDATE_NOTES.get(a), Lang.EN), 14, TEXT, android.graphics.Typeface.DEFAULT));
+        s.addView(text(a, Release.notes(Prefs.UPDATE_NOTES.get(a), Lang.id()), 14, TEXT, android.graphics.Typeface.DEFAULT));
         c.addView(s, new LinearLayout.LayoutParams(-1, dp(a, 200)));
         ((LinearLayout.LayoutParams) s.getLayoutParams()).topMargin = dp(a, 14);
-        a.buttons(c, d, tr("Cài bản mới", "Install"), true, () -> Updater.install(a));
+        a.buttons(c, d, tr("update.install"), true, () -> Updater.install(a));
         d.show();
     }
 }

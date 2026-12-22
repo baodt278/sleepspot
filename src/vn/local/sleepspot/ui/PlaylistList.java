@@ -22,15 +22,15 @@ final class PlaylistList {
     /** count runs after a playlist is switched on or off. */
     static void draw(Screen a, Runnable count) {
         int on = Playlists.enabled(a).size(), all = Playlists.all(a).size();
-        a.fold("playlists", "Playlist", tr("Đang bật " + on + " trên " + all, on + " of " + all + " on"), c -> {
+        a.fold("playlists", "Playlist", tr("playlists.now", on, all), c -> {
             LinearLayout top = box(a, false);
-            TextView add = pill(a, tr("+ Thêm", "+ Add"), GOLD, ON, v -> add(a));
+            TextView add = pill(a, tr("playlists.add_button"), GOLD, ON, v -> add(a));
             add.setTextSize(14);
             add.setPadding(dp(a, 4), dp(a, 11), dp(a, 4), dp(a, 11));
             top.addView(add, new LinearLayout.LayoutParams(0, -2, 1));
             LinearLayout.LayoutParams right = new LinearLayout.LayoutParams(0, -2, 1);
             right.leftMargin = dp(a, 8);
-            top.addView(a.small(checking ? tr("Đang kiểm tra…", "Checking…") : tr("Kiểm tra link", "Check links"), v -> checkAll(a)), right);
+            top.addView(a.small(checking ? tr("app.checking") : tr("playlists.check_links"), v -> checkAll(a)), right);
             c.addView(top, wide(a, 12));
 
             for (JSONObject o : Playlists.all(a)) {
@@ -46,19 +46,19 @@ final class PlaylistList {
                 r.setOnClickListener(v -> edit(a, o));
                 c.addView(r);
             }
-            if (!Playlists.complete(a)) c.addView(a.small(tr("Khôi phục playlist gốc", "Restore built-in playlists"),
+            if (!Playlists.complete(a)) c.addView(a.small(tr("playlists.restore"),
                     v -> { Playlists.restore(a); a.render(); }), wide(a, 8));
         });
     }
 
     private static String state(JSONObject o) {
-        if (o.optString("id").equals(TrialPlay.running)) return tr("Đang thử phát…", "Testing…");
+        if (o.optString("id").equals(TrialPlay.running)) return tr("playlists.testing");
         switch (o.optString("state")) {
-            case "played": return tr("Phát được: ", "Plays: ") + o.optString("info");
-            case "silent": return tr("Không phát được", "Did not play");
-            case "link": return tr("Link hoạt động", "Link works");
-            case "dead": return tr("Link không tồn tại", "Link not found");
-            default: return tr("Chạm để sửa hoặc thử", "Tap to edit or test");
+            case "played": return tr("playlists.plays", o.optString("info"));
+            case "silent": return tr("playlists.did_not_play");
+            case "link": return tr("playlists.link_works");
+            case "dead": return tr("playlists.link_not_found");
+            default: return tr("playlists.untested");
         }
     }
     private static int color(Screen a, JSONObject o) {
@@ -69,24 +69,24 @@ final class PlaylistList {
     static void add(Screen a) {
         LinearLayout c = box(a, true);
         Dialog d = a.sheet(c);
-        c.addView(text(a, tr("Thêm playlist", "Add a playlist"), 20, TEXT, BOLD));
-        c.addView(text(a, tr("Trong Spotify: mở playlist › Chia sẻ › Sao chép liên kết", "In Spotify: open a playlist › Share › Copy link"), 14, DIM, BOLD), wide(a, 6));
-        EditText link = a.field(tr("Dán link Spotify", "Paste a Spotify link"), ""), name = a.field(tr("Tên (để trống sẽ tự lấy)", "Name (blank = use Spotify's)"), "");
+        c.addView(text(a, tr("playlists.add_title"), 20, TEXT, BOLD));
+        c.addView(text(a, tr("playlists.add_how"), 14, DIM, BOLD), wide(a, 6));
+        EditText link = a.field(tr("playlists.link"), ""), name = a.field(tr("playlists.name_hint"), "");
         c.addView(link, wide(a, 14));
         c.addView(name, wide(a, 10));
         TextView note = text(a, "", 14, a.bad(), BOLD);
         c.addView(note, wide(a, 8));
         boolean[] busy = {false};
-        a.buttons(c, d, tr("Thêm", "Add"), false, () -> {
+        a.buttons(c, d, tr("playlists.add"), false, () -> {
             if (busy[0]) return;
             List<String> found = SpotifyLink.find(link.getText().toString());
-            if (found.isEmpty()) { note.setText(tr("Chưa thấy link playlist hợp lệ", "That is not a playlist link")); return; }
+            if (found.isEmpty()) { note.setText(tr("playlists.not_a_link")); return; }
             String uri = found.get(0);
             JSONObject same = Store.find(Playlists.all(a), uri);
-            if (same != null) { note.setText(tr("Đã có rồi: ", "Already in the list: ") + same.optString("name")); return; }
+            if (same != null) { note.setText(tr("playlists.already", same.optString("name"))); return; }
             busy[0] = true;
             note.setTextColor(DIM);
-            note.setText(tr("Đang kiểm tra…", "Checking…"));
+            note.setText(tr("app.checking"));
             new Thread(() -> {
                 String title = null, state = "link";
                 try { title = Playlists.lookup(uri); if (title == null) state = "dead"; }
@@ -97,11 +97,11 @@ final class PlaylistList {
                     if (!d.isShowing()) return;              // cancelled while we were asking
                     if (st.equals("dead")) {
                         note.setTextColor(a.bad());
-                        note.setText(tr("Spotify không tìm thấy link này", "Spotify cannot find this link"));
+                        note.setText(tr("playlists.not_found"));
                         return;
                     }
                     String n = name.getText().toString().trim();
-                    if (n.isEmpty()) n = t != null && !t.isEmpty() ? t : tr("Playlist của tôi", "My playlist");
+                    if (n.isEmpty()) n = t != null && !t.isEmpty() ? t : tr("playlists.my_playlist");
                     List<JSONObject> l = Playlists.all(a);
                     l.add(0, Store.item("id", uri, "name", n, "on", true, "state", st));
                     Store.save(a, Playlists.KEY, l);
@@ -117,23 +117,23 @@ final class PlaylistList {
         String id = o.optString("id");
         LinearLayout c = box(a, true);
         Dialog d = a.sheet(c);
-        c.addView(text(a, tr("Sửa playlist", "Edit playlist"), 20, TEXT, BOLD));
+        c.addView(text(a, tr("playlists.edit_title"), 20, TEXT, BOLD));
         TextView s = text(a, state(o), 14, color(a, o), BOLD);
         c.addView(s, wide(a, 6));
-        EditText name = a.field(tr("Tên", "Name"), o.optString("name"));
+        EditText name = a.field(tr("app.name"), o.optString("name"));
         c.addView(name, wide(a, 14));
         Runnable save = () -> {
             String n = name.getText().toString().trim();
             if (!n.isEmpty()) Store.set(a, Playlists.KEY, id, "name", n);
         };
         LinearLayout r = box(a, false);
-        r.addView(a.small(tr("Thử phát", "Test play"), v -> { save.run(); d.dismiss(); TrialPlay.start(a, id); a.render(); }), new LinearLayout.LayoutParams(0, -2, 1));
+        r.addView(a.small(tr("playlists.test_play"), v -> { save.run(); d.dismiss(); TrialPlay.start(a, id); a.render(); }), new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1);
         p.leftMargin = dp(a, 8);
         r.addView(a.delete(() -> { Store.remove(a, Playlists.KEY, id); d.dismiss(); a.render(); }), p);
         c.addView(r, wide(a, 12));
-        c.addView(text(a, tr("Thử phát sẽ mở Spotify, phát vài giây rồi tự quay lại.", "Test play opens Spotify for a few seconds, then comes back."), 13, DIM, BOLD), wide(a, 10));
-        a.buttons(c, d, tr("Lưu", "Save"), true, () -> { save.run(); a.render(); });
+        c.addView(text(a, tr("playlists.test_play_note"), 13, DIM, BOLD), wide(a, 10));
+        a.buttons(c, d, tr("app.save"), true, () -> { save.run(); a.render(); });
         d.show();
     }
 
@@ -154,7 +154,7 @@ final class PlaylistList {
             boolean off = offline;
             a.runOnUiThread(() -> {
                 checking = false;
-                if (off) Toast.makeText(app, tr("Không kết nối được Spotify", "Could not reach Spotify"), Toast.LENGTH_LONG).show();
+                if (off) Toast.makeText(app, tr("playlists.offline"), Toast.LENGTH_LONG).show();
                 if (!a.isDestroyed() && a.tab == Screen.ALARM) a.render();
             });
         }).start();

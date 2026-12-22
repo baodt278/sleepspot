@@ -7,7 +7,7 @@ import android.view.*;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.*;
 import vn.local.sleepspot.R;
-import vn.local.sleepspot.data.Prefs;
+import vn.local.sleepspot.data.*;
 
 /** Asked once, on a fresh install: the language, then three yes/no choices. All of them can be changed later. */
 final class Welcome {
@@ -21,7 +21,11 @@ final class Welcome {
 
     /** Call before anything is written to the settings: an empty file is what tells a new install from an update. */
     static void check(Screen a) {
-        if (Prefs.of(a).getAll().isEmpty()) Prefs.WELCOME.save(a, true);
+        if (Prefs.of(a).getAll().isEmpty()) {
+            Prefs.LANGUAGE.save(a, Languages.fromPhone(a));
+            Languages.use(a);
+            Prefs.WELCOME.save(a, true);
+        }
     }
     static boolean due(Screen a) { return Prefs.WELCOME.get(a); }
 
@@ -58,15 +62,14 @@ final class Welcome {
             dots.addView(d, p);
         }
         l.addView(dots, new LinearLayout.LayoutParams(-2, -2));
-        l.addView(new Space(a), new LinearLayout.LayoutParams(1, 0, 1));
+        l.addView(new Space(a), step == 0 ? new LinearLayout.LayoutParams(1, dp(a, 36)) : new LinearLayout.LayoutParams(1, 0, 1));
         if (step == 0) language(l);
-        else if (step == 1) ask(l, R.drawable.ic_volume, Prefs.RAISE, tr("Tự kéo âm lượng khi báo thức reo?", "Set the volume by itself when the alarm rings?"),
-                tr("Báo thức vẫn kêu dù máy đang tắt tiếng. Tắt báo thức xong, âm lượng trở về như cũ.", "The alarm rings even if your phone is muted. The volume goes back once you stop it."));
-        else if (step == 2) ask(l, R.drawable.ic_wifi, Prefs.WIFI, tr("Tự bật Wi‑Fi trước báo thức?", "Turn on Wi‑Fi before the alarm?"),
-                tr("Nếu máy không có mạng, ứng dụng bật Wi‑Fi trước giờ reo khoảng 90 giây để Spotify phát được. Sau đó Wi‑Fi vẫn bật.", "If there is no internet, Wi‑Fi is turned on about 90 seconds before the alarm so Spotify can play. It stays on afterwards."));
-        else ask(l, R.drawable.ic_music, Prefs.PRELOAD, tr("Nạp sẵn playlist khi đặt báo thức?", "Load the playlist when you set an alarm?"),
-                tr("Cần cho máy khóa bằng vân tay, mã PIN hoặc hình vẽ, để báo thức phát đúng playlist bạn chọn. Spotify sẽ hiện lên khoảng 10 giây, không có tiếng.",
-                        "Needed on phones locked with a fingerprint, PIN or pattern, so the alarm plays the playlists you chose. Spotify shows for about 10 seconds, muted."));
+        else if (step == 1) ask(l, R.drawable.ic_volume, Prefs.RAISE, tr("welcome.volume"),
+                tr("welcome.volume_why"));
+        else if (step == 2) ask(l, R.drawable.ic_wifi, Prefs.WIFI, tr("welcome.wifi"),
+                tr("welcome.wifi_why"));
+        else ask(l, R.drawable.ic_music, Prefs.PRELOAD, tr("welcome.preload"),
+                tr("welcome.preload_why"));
         cover.addView(l, new FrameLayout.LayoutParams(-1, -1));
         l.setAlpha(0);
         l.setTranslationX(dp(a, 40) * from);
@@ -75,26 +78,37 @@ final class Welcome {
 
     private void language(LinearLayout l) {
         badge(l, R.drawable.ic_moon);
-        words(l, "SleepSpot", "Chọn ngôn ngữ của bạn\nChoose your language");
-        l.addView(new Space(a), new LinearLayout.LayoutParams(1, 0, 1));
-        l.addView(answer("Tiếng Việt", true, () -> speak("vi")), wide(a, 0));
-        l.addView(answer("English", true, () -> speak("en")), wide(a, 12));
+        words(l, "SleepSpot", tr("welcome.language"));
+        ScrollView s = new ScrollView(a);
+        LinearLayout list = box(a, true);
+        LanguageList.fill(a, list, CARD, BG, this::speak);
+        s.addView(list);
+        LinearLayout.LayoutParams p = wide(a, 24);
+        p.height = 0; p.weight = 1;         // all the room there is; it scrolls when there are many
+        l.addView(s, p);
+        s.post(() -> {                      // the chosen one in sight
+            for (int i = 0; i < list.getChildCount(); i++) {
+                View r = list.getChildAt(i);
+                if (r.isSelected()) s.scrollTo(0, r.getTop() - (s.getHeight() - r.getHeight()) / 2);
+            }
+        });
+        l.addView(answer(tr("welcome.next"), true, this::next), wide(a, 20));
     }
 
     private void speak(String id) {
         Prefs.LANGUAGE.save(a, id);
-        Prefs.language(a);
+        Languages.use(a);
         a.render();
-        next();
+        draw(0);
     }
 
     private void ask(LinearLayout l, int icon, Prefs.Key<Boolean> key, String question, String why) {
         badge(l, icon);
         words(l, question, why);
         l.addView(new Space(a), new LinearLayout.LayoutParams(1, 0, 1));
-        l.addView(answer(tr("Có", "Yes"), true, () -> { key.save(a, true); next(); }), wide(a, 0));
-        l.addView(answer(tr("Không", "No"), false, () -> { key.save(a, false); next(); }), wide(a, 12));
-        TextView later = text(a, tr("Đổi lại lúc nào cũng được trong tab Báo thức", "You can change this any time in the Alarm tab"), 13, DIM, BOLD);
+        l.addView(answer(tr("welcome.yes"), true, () -> { key.save(a, true); next(); }), wide(a, 0));
+        l.addView(answer(tr("welcome.no"), false, () -> { key.save(a, false); next(); }), wide(a, 12));
+        TextView later = text(a, tr("welcome.change_later"), 13, DIM, BOLD);
         later.setGravity(Gravity.CENTER);
         l.addView(later, wide(a, 16));
     }

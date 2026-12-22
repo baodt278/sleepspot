@@ -9,9 +9,10 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.animation.DecelerateInterpolator;
 import java.util.Locale;
 
-/** An endless number drum that clicks and buzzes like a ratchet, once per number. */
+/** An endless number drum that clicks and buzzes like a ratchet, once per number. Flat, it is a plain list of numbers. */
 public final class GearWheel extends View {
     private static final float STEP = 24;         // degrees between two numbers on the drum
+    private final boolean flat;
     private final int count;
     private final float dp, pitch;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), text = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -21,8 +22,9 @@ public final class GearWheel extends View {
     private VelocityTracker speed;
     private ValueAnimator spin;
 
-    public GearWheel(Context c, int count, int value, float pitch, String name) {
+    public GearWheel(Context c, int count, int value, float pitch, String name, boolean flat) {
         super(c);
+        this.flat = flat;
         this.count = count; this.pitch = pitch; pos = value;
         dp = getResources().getDisplayMetrics().density;
         text.setTextAlign(Paint.Align.CENTER);
@@ -114,7 +116,32 @@ public final class GearWheel extends View {
 
     @Override protected void onDraw(Canvas c) {
         float w = getWidth(), h = getHeight(), r = radius();
-        // drum: dark at the top and bottom, lit in the middle
+        if (flat) {
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(Ui.GOLD);
+            float line = notch() * .62f;
+            c.drawRect(w * .14f, r - line - dp, w * .86f, r - line + dp, p);
+            c.drawRect(w * .14f, r + line - dp, w * .86f, r + line + dp, p);
+        } else drum(c, w, h, r);
+
+        for (int i = Math.round(pos) - 3; i <= Math.round(pos) + 3; i++) {
+            double a = Math.toRadians((i - pos) * STEP);
+            float cos = (float) Math.cos(a);
+            if (Math.abs(a) >= Math.PI / 2) continue;
+            float near = Math.max(0, 1 - Math.abs(i - pos));
+            text.setTextSize((25 + 13 * near) * dp);
+            text.setColor(mix(Ui.DIM, flat ? Ui.GOLD : Ui.TEXT, near));
+            text.setAlpha((int) (255 * Math.pow(cos, 1.6)));
+            c.save();
+            c.translate(w / 2, r + r * (float) Math.sin(a));
+            if (!flat) c.scale(1, cos);
+            c.drawText(String.format(Locale.US, "%02d", Math.floorMod(i, count)), 0, -(text.ascent() + text.descent()) / 2, text);
+            c.restore();
+        }
+    }
+
+    private void drum(Canvas c, float w, float h, float r) {
+        // dark at the top and bottom, lit in the middle
         box.set(0, 0, w, h);
         int edge = mix(Ui.BG, Color.BLACK, .25f), lit = mix(Ui.CARD, Ui.GOLD, .16f);
         p.setStyle(Paint.Style.FILL);
@@ -130,21 +157,6 @@ public final class GearWheel extends View {
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.6f * dp); p.setAlpha(210);
         c.drawRoundRect(box, 10 * dp, 10 * dp, p);
         p.setStyle(Paint.Style.FILL); p.setAlpha(255);
-
-        for (int i = Math.round(pos) - 3; i <= Math.round(pos) + 3; i++) {
-            double a = Math.toRadians((i - pos) * STEP);
-            float cos = (float) Math.cos(a);
-            if (Math.abs(a) >= Math.PI / 2) continue;
-            float near = Math.max(0, 1 - Math.abs(i - pos));
-            text.setTextSize((25 + 13 * near) * dp);
-            text.setColor(mix(Ui.DIM, Ui.TEXT, near));
-            text.setAlpha((int) (255 * Math.pow(cos, 1.6)));
-            c.save();
-            c.translate(w / 2, r + r * (float) Math.sin(a));
-            c.scale(1, cos);
-            c.drawText(String.format(Locale.US, "%02d", Math.floorMod(i, count)), 0, -(text.ascent() + text.descent()) / 2, text);
-            c.restore();
-        }
     }
 
     private static int mix(int a, int b, float t) {

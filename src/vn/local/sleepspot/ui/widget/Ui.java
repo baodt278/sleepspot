@@ -16,15 +16,15 @@ public final class Ui {
     public static final int WHITE = 0xFFFFFFFF;
 
     public static String[] patterns() {
-        return new String[]{tr("Trơn", "Plain"), tr("Sao đêm", "Stars"), tr("Sóng", "Waves"), tr("Chấm bi", "Dots"), tr("Mây", "Clouds"),
-                tr("Trăng khuyết", "Moons"), tr("Mưa", "Rain"), tr("Bong bóng", "Bubbles"), tr("Zíc zắc", "Zigzag"), tr("Tam giác", "Triangles"),
-                tr("Ô lưới", "Grid"), tr("Trái tim", "Hearts"), tr("Sao băng", "Shooting stars"), tr("Dãy núi", "Mountains")};
+        return new String[]{tr("pattern.plain"), tr("pattern.stars"), tr("pattern.waves"), tr("pattern.dots"), tr("pattern.clouds"),
+                tr("pattern.moons"), tr("pattern.rain"), tr("pattern.bubbles"), tr("pattern.zigzag"), tr("pattern.triangles"),
+                tr("pattern.grid"), tr("pattern.hearts"), tr("pattern.shooting_stars"), tr("pattern.mountains")};
     }
 
     /** Call before super.onCreate. */
     public static Theme apply(android.app.Activity a) {
         Theme t = Theme.of(a);
-        Prefs.language(a);
+        Languages.use(a);
         a.setTheme(t.style);
         BG = t.bg; CARD = t.card; GOLD = t.accent; ON = t.onAccent; TEXT = t.text; DIM = t.dim;
         return t;

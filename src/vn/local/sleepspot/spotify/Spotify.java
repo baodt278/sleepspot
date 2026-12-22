@@ -39,7 +39,7 @@ public final class Spotify {
     /** "title\nartist" */
     public static String title(MediaController c) {
         MediaMetadata m = c == null ? null : c.getMetadata();
-        if (m == null) return Lang.tr("Đang phát từ Spotify", "Playing from Spotify");
+        if (m == null) return Lang.tr("ring.playing_from_spotify");
         return m.getString(MediaMetadata.METADATA_KEY_TITLE) + "\n" + m.getString(MediaMetadata.METADATA_KEY_ARTIST);
     }
 

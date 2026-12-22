@@ -1,6 +1,6 @@
 package vn.local.sleepspot.ui;
 
-import static vn.local.sleepspot.core.Lang.*;
+import static vn.local.sleepspot.core.Lang.tr;
 import static vn.local.sleepspot.ui.widget.Ui.*;
 
 import android.content.Intent;
@@ -10,8 +10,8 @@ import android.os.*;
 import android.view.*;
 import android.widget.*;
 import vn.local.sleepspot.R;
-import vn.local.sleepspot.core.SleepPlan;
-import vn.local.sleepspot.data.Prefs;
+import vn.local.sleepspot.core.*;
+import vn.local.sleepspot.data.*;
 import vn.local.sleepspot.spotify.*;
 import vn.local.sleepspot.ui.widget.*;
 import vn.local.sleepspot.update.Updater;
@@ -74,7 +74,7 @@ public class MainScreen extends Screen {
     @Override protected void onResume() {
         super.onResume();
         TestHands.front = this;
-        if (Theme.of(this) != theme || EN != "en".equals(Prefs.LANGUAGE.get(this))) { recreate(); return; }
+        if (Theme.of(this) != theme || !Lang.id().equals(Prefs.LANGUAGE.get(this))) { recreate(); return; }
         render();
         h.postDelayed(everyMinute, MIN - System.currentTimeMillis() % MIN + 50);
         showDemo();
@@ -85,12 +85,14 @@ public class MainScreen extends Screen {
     }
     @Override protected void onPause() { TestHands.front = null; h.removeCallbacks(everyMinute); super.onPause(); }
 
+    @Override protected void onDestroy() { TestHands.sheet = null; super.onDestroy(); }
+
     /** Changes the look or the language with a cross-fade instead of a flash. */
     @Override void swap() {
         Bitmap before = Bitmap.createBitmap(frame.getWidth(), frame.getHeight(), Bitmap.Config.ARGB_8888);
         frame.draw(new Canvas(before));
         int y = scroll.getScrollY();
-        if (Theme.of(this) == theme) Prefs.language(this);
+        if (Theme.of(this) == theme) Languages.use(this);
         else {
             theme = apply(this);
             Window w = getWindow();
@@ -112,14 +114,14 @@ public class MainScreen extends Screen {
     @Override protected void onActivityResult(int code, int result, Intent data) {
         if (code != SoundList.PICK || result != RESULT_OK || data == null || data.getData() == null) return;
         String error = Clicks.add(this, data.getData());
-        Toast.makeText(this, error == null ? tr("Đã thêm âm thanh", "Sound added") : error, Toast.LENGTH_LONG).show();
+        Toast.makeText(this, error == null ? tr("sounds.added") : error, Toast.LENGTH_LONG).show();
         render();
     }
 
     public static int demo;     // set only by TestReceiver, to look at the sheets without touching the phone
     private void showDemo() {
         int x = demo; demo = 0;
-        if (x == 1) AlarmSheets.confirm(this, System.currentTimeMillis() + 464 * MIN); else if (x == 2) sleep.choose(); else if (x == 3) AlarmSheets.pick(this, System.currentTimeMillis() + 74 * MIN);
+        if (x == 1) AlarmSheets.confirm(this, System.currentTimeMillis() + 464 * MIN, 0); else if (x == 2) sleep.choose(); else if (x == 3) AlarmSheets.pick(this, System.currentTimeMillis() + 74 * MIN, 0);
         else if (x == 4) PlaylistList.add(this); else if (x == 5) PlaylistList.edit(this, Playlists.all(this).get(0));
         else if (x == 7) PlaylistList.checkAll(this);
         else if (x == 6) SoundList.edit(this, Clicks.all(this).get(0));
@@ -131,7 +133,7 @@ public class MainScreen extends Screen {
 
     @Override void render() {
         nav.removeAllViews();
-        String[] names = {tr("Ngủ", "Sleep"), tr("Báo thức", "Alarm"), tr("Giao diện", "Look"), tr("Cài đặt", "Settings")};
+        String[] names = {tr("app.tab_sleep"), tr("app.tab_alarm"), tr("app.tab_look"), tr("app.tab_settings")};
         for (int i = 0; i < ICONS.length; i++) {
             int n = i, color = i == tab ? GOLD : DIM;
             LinearLayout item = box(this, true);

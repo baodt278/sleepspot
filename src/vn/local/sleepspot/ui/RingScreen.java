@@ -73,7 +73,7 @@ public class RingScreen extends Activity implements Ringing.Screen {
         now.addView(names, new LinearLayout.LayoutParams(0, -2, 1));
         if (Prefs.RING_SONG.get(this)) l.addView(now, wide(this, 0));
         int snooze = Prefs.SNOOZE.get(this);
-        if (snooze > 0) l.addView(pill(this, tr("Báo lại sau " + snooze + " phút", "Snooze " + snooze + " min"), 0x33FFFFFF, WHITE, v -> send("SNOOZE")), wide(this, 20));
+        if (snooze > 0) l.addView(pill(this, tr("ring.snooze_notice", snooze), 0x33FFFFFF, WHITE, v -> send("SNOOZE")), wide(this, 20));
         l.addView(StopView.make(this, Prefs.STOP.get(this), () -> send("STOP")), wide(this, 12));
         int[] bg = RingLook.colors(t, Prefs.RING_BACK.get(this));
         getWindow().setStatusBarColor(bg[0]);
@@ -92,7 +92,7 @@ public class RingScreen extends Activity implements Ringing.Screen {
     /** The song Spotify has now, so the preview looks like the real thing. */
     private String sample() {
         android.media.session.MediaController c = Spotify.session(this);
-        return c != null && c.getMetadata() != null ? Spotify.title(c) : tr("Tên bài hát\nCa sĩ", "Song name\nArtist");
+        return c != null && c.getMetadata() != null ? Spotify.title(c) : tr("ring.sample_song");
     }
     @Override public void close() { finishAndRemoveTask(); }
     @Override public void refresh() {

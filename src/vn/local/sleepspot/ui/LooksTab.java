@@ -16,31 +16,42 @@ import vn.local.sleepspot.ui.widget.*;
 /** The third tab: how the app and the alarm screen look and feel. */
 final class LooksTab {
     static void draw(Screen a) {
-        a.title(tr("Giao diện", "Look"));
+        a.title(tr("app.tab_look"));
 
-        a.head(tr("Ứng dụng", "App"));
+        a.head(tr("look.app"));
         String[] faces = ClockFace.names(), pats = patterns();
         int clock = Prefs.CLOCK.get(a), pattern = Prefs.PATTERN.get(a);
         for (boolean light : new boolean[]{false, true}) {
             List<Theme> l = new ArrayList<>();
             for (Theme t : Theme.ALL) if (t.light == light) l.add(t);
-            String now = a.theme.light == light ? a.theme.name() : tr(l.size() + " màu", l.size() + " themes");
-            a.fold(light ? "light" : "dark", light ? tr("Màu sáng", "Light themes") : tr("Màu tối", "Dark themes"), now, c ->
+            String now = a.theme.light == light ? a.theme.name() : tr("look.theme_count", l.size());
+            a.fold(light ? "light" : "dark", light ? tr("look.light_themes") : tr("look.dark_themes"), now, c ->
                     grid(a, c, l.size(), i -> {
                         Theme t = l.get(i);
                         return tile(a, t.name(), t.bg, t.text, t == a.theme, sample(a, t.sleep, pattern),
                                 v -> { Prefs.THEME.set(a, t.id); a.swap(); });
                     }));
         }
-        a.fold("clock", tr("Đồng hồ", "Clock"), faces[clock], c -> clocks(a, c, 0, clock, i -> { Prefs.CLOCK.set(a, i); a.render(); }));
-        a.fold("pattern", tr("Họa tiết trên thẻ", "Card pattern"), pats[pattern], c ->
+        a.fold("clock", tr("look.clock"), faces[clock], c -> clocks(a, c, 0, clock, i -> { Prefs.CLOCK.set(a, i); a.render(); }));
+        a.fold("pattern", tr("look.card_pattern"), pats[pattern], c ->
                 grid(a, c, pats.length, i -> tile(a, pats[i], BG, TEXT, i == pattern, sample(a, a.theme.sleep, i),
                         v -> { Prefs.PATTERN.set(a, i); a.render(); })));
 
-        a.head(tr("Khi chạm", "Touch"));
+        int picker = Prefs.PICKER.get(a);
+        String[] pickers = TimeInput.names();
+        a.fold("picker", tr("look.time_picker"), pickers[picker], c -> {
+            grid(a, c, pickers.length, i -> {
+                PickerSample s = new PickerSample(a, i);
+                s.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(a, 92)));
+                return tile(a, pickers[i], BG, TEXT, i == picker, s, v -> { Prefs.PICKER.set(a, i); a.render(); });
+            });
+            c.addView(a.small(tr("look.try_it"), v -> AlarmSheets.time(a, pickers[picker], 6, 30, null, (hour, min) -> {})), wide(a, 14));
+        });
+
+        a.head(tr("look.touch"));
         int press = Prefs.PRESS.get(a);
         String[] effects = Press.names();
-        a.fold("press", tr("Hiệu ứng nút bấm", "Button effect"), effects[press], c -> {
+        a.fold("press", tr("look.button_effect"), effects[press], c -> {
             for (int n = 0; n < effects.length; n++) {
                 int i = n;
                 a.choice(c, effects[i], "", i == press, () -> { Prefs.PRESS.set(a, i); a.render(); });
@@ -48,25 +59,25 @@ final class LooksTab {
         });
         SoundList.draw(a);
 
-        a.head(tr("Màn hình báo thức", "Alarm screen"));
-        a.page.addView(pill(a, tr("Xem trước", "Preview"), GOLD, ON, v -> RingScreen.preview(a)), wide(a, 12));
+        a.head(tr("look.alarm_screen"));
+        a.page.addView(pill(a, tr("look.preview"), GOLD, ON, v -> RingScreen.preview(a)), wide(a, 12));
         int back = Prefs.RING_BACK.get(a), pat = Prefs.RING_PATTERN.get(a), face = Prefs.RING_CLOCK.get(a);
         String[] backs = RingLook.names();
-        a.fold("ringBack", tr("Màu nền", "Background"), backs[back], c -> grid(a, c, backs.length, i -> {
+        a.fold("ringBack", tr("look.background"), backs[back], c -> grid(a, c, backs.length, i -> {
             View v = new View(a);
             v.setBackground(round(a, 14, RingLook.colors(a.theme, i)));
             v.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(a, 72)));
             return tile(a, backs[i], BG, TEXT, i == back, v, x -> { Prefs.RING_BACK.set(a, i); a.render(); });
         }));
-        a.fold("ringPattern", tr("Họa tiết nền", "Background pattern"), pats[pat], c ->
+        a.fold("ringPattern", tr("look.background_pattern"), pats[pat], c ->
                 grid(a, c, pats.length, i -> tile(a, pats[i], BG, TEXT, i == pat, sample(a, RingLook.colors(a.theme, back), i),
                         v -> { Prefs.RING_PATTERN.set(a, i); a.render(); })));
-        a.fold("ringClock", tr("Kiểu và cỡ đồng hồ", "Clock style and size"), face < 0 ? tr("Giống trong ứng dụng", "Same as the app") : faces[face], c -> {
-            a.slider(c, 80, 150, Prefs.RING_SIZE.get(a), n -> tr("Cỡ ", "Size ") + n + "%", false, n -> Prefs.RING_SIZE.set(a, n));
+        a.fold("ringClock", tr("look.ring_clock"), face < 0 ? tr("look.ring_clock_same") : faces[face], c -> {
+            a.slider(c, 80, 150, Prefs.RING_SIZE.get(a), n -> tr("look.size", n), n -> Prefs.RING_SIZE.set(a, n));
             clocks(a, c, -1, face, i -> { Prefs.RING_CLOCK.set(a, i); a.render(); });
         });
         String hello = Prefs.RING_TEXT.get(a);
-        a.fold("ringText", tr("Lời chào và nội dung", "Greeting and contents"), hello.isEmpty() ? RingLook.hello() : hello, c -> {
+        a.fold("ringText", tr("look.ring_text"), hello.isEmpty() ? RingLook.hello() : hello, c -> {
             EditText e = a.field(RingLook.hello(), hello);
             e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(80)});
             e.addTextChangedListener(new TextWatcher() {
@@ -75,8 +86,8 @@ final class LooksTab {
                 public void afterTextChanged(Editable x) { Prefs.RING_TEXT.set(a, x.toString().trim()); }
             });
             c.addView(e, wide(a, 4));
-            a.toggle(c, tr("Hình mặt trăng", "Moon picture"), "", Prefs.RING_MOON.get(a), on -> Prefs.RING_MOON.set(a, on));
-            a.toggle(c, tr("Tên bài hát", "Song name"), "", Prefs.RING_SONG.get(a), on -> Prefs.RING_SONG.set(a, on));
+            a.toggle(c, tr("look.moon_picture"), "", Prefs.RING_MOON.get(a), on -> Prefs.RING_MOON.set(a, on));
+            a.toggle(c, tr("look.song_name"), "", Prefs.RING_SONG.get(a), on -> Prefs.RING_SONG.set(a, on));
         });
     }
 
@@ -88,7 +99,7 @@ final class LooksTab {
             int i = n + from;
             ClockFace f = new ClockFace(a, i < 0 ? app : i, SleepPlan.next(10, 9, System.currentTimeMillis()), TEXT, DIM, GOLD, CARD);
             f.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(a, 104)));
-            return tile(a, i < 0 ? tr("Giống ứng dụng", "Same as app") : faces[i], BG, TEXT, i == chosen, f, v -> pick.accept(i));
+            return tile(a, i < 0 ? tr("look.ring_clock_same_tile") : faces[i], BG, TEXT, i == chosen, f, v -> pick.accept(i));
         });
     }
 

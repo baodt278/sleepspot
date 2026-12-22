@@ -21,9 +21,9 @@ public class ReleaseTest {
     }
     public void notesInTheRightLanguageWithoutMarkdown() {
         String body = "## Mới\r\n- Một **điều** `mới`\r\n\r\n---\r\n\r\n## New\r\n- One thing\r\n";
-        same("Mới\n• Một điều mới", Release.notes(body, false));
-        same("New\n• One thing", Release.notes(body, true));
-        same("Chỉ một thứ tiếng", Release.notes("Chỉ một thứ tiếng", true));
+        same("Mới\n• Một điều mới", Release.notes(body, "vi"));
+        same("New\n• One thing", Release.notes(body, "en")); same("New\n• One thing", Release.notes(body, "fr"));
+        same("Chỉ một thứ tiếng", Release.notes("Chỉ một thứ tiếng", "en"));
     }
     public void damagedDownloadsAreCaught() {
         byte[] abc = "abc".getBytes(StandardCharsets.US_ASCII);

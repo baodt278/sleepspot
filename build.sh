@@ -6,7 +6,7 @@ cd "$(dirname "$(realpath "$0")")"
 ./check.sh "$(dirname "$JAR")"
 rm -rf out && mkdir -p out/classes
 "$BT/aapt2" compile --dir res -o out/res.zip
-"$BT/aapt2" link -o out/base.apk --java out/gen -I "$JAR" --manifest AndroidManifest.xml out/res.zip
+"$BT/aapt2" link -o out/base.apk --java out/gen -I "$JAR" --manifest AndroidManifest.xml -A assets out/res.zip
 javac -nowarn -parameters --release 11 -cp "$JAR" -d out/classes -Xmaxerrs 500 $(find src -name "*.java") out/gen/vn/local/sleepspot/R.java
 "$BT/d8" --min-api 29 --lib "$JAR" --output out $(find out/classes -name '*.class')
 (cd out && zip -q base.apk classes.dex)

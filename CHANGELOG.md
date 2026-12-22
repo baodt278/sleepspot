@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2.4
+
+- Năm cách chọn giờ (R18), bảng xác nhận báo thức mới (R19).
+- Âm lượng và thời gian chìm vào giấc ngủ có giao diện riêng (R20).
+- Chọn ngôn ngữ từ danh sách; lần mở đầu tiên chọn sẵn ngôn ngữ của máy (R15, R17).
+- Bên trong: chữ của mỗi ngôn ngữ nằm trong một file riêng, có bước kiểm tra tự động.
+
 ## 2.3
 
 - Hỏi ngôn ngữ và ba lựa chọn khi mở lần đầu (R17).

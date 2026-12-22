@@ -107,12 +107,12 @@ public final class Updater {
 
     /** From the daily job: a quiet notification that opens the app. */
     public static void announce(Context c) {
-        Prefs.language(c);
+        Languages.use(c);
         NotificationManager n = c.getSystemService(NotificationManager.class);
-        n.createNotificationChannel(new NotificationChannel("update", tr("Bản cập nhật", "Updates"), NotificationManager.IMPORTANCE_LOW));
+        n.createNotificationChannel(new NotificationChannel("update", tr("update.channel"), NotificationManager.IMPORTANCE_LOW));
         n.notify(NOTE, new Notification.Builder(c, "update").setSmallIcon(R.drawable.ic_moon).setAutoCancel(true)
-                .setContentTitle(tr("SleepSpot có bản mới ", "SleepSpot update ") + Prefs.UPDATE_NAME.get(c))
-                .setContentText(tr("Đã tải xong, chạm để cài", "Downloaded, tap to install"))
+                .setContentTitle(tr("update.notice", Prefs.UPDATE_NAME.get(c)))
+                .setContentText(tr("update.notice_note"))
                 .setContentIntent(PendingIntent.getActivity(c, 7, Parts.main(c), 0)).build());
     }
 }

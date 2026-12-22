@@ -11,7 +11,7 @@ import vn.local.sleepspot.data.*;
 /** What a button does while it is pressed; the user picks one. */
 public final class Press {
     public static final int SINK = 0, BOUNCE = 1, SHAKE = 2, FADE = 3, NONE = 4;
-    public static String[] names() { return new String[]{tr("Lún xuống", "Sink"), tr("Nảy", "Bounce"), tr("Lắc", "Shake"), tr("Mờ đi", "Fade"), tr("Không có", "None")}; }
+    public static String[] names() { return new String[]{tr("press.sink"), tr("press.bounce"), tr("press.shake"), tr("press.fade"), tr("press.none")}; }
 
     /** Plays by itself on every press, and never when a scroll starts on the button. */
     public static <T extends View> T on(T v) {

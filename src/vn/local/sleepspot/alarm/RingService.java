@@ -37,7 +37,7 @@ public class RingService extends Service {
     }
 
     private void ring() {
-        Prefs.language(this);
+        Languages.use(this);
         startForeground(1, notification());
         if (Ringing.on) return;
         Ringing.on = true;
@@ -59,7 +59,7 @@ public class RingService extends Service {
         ready = Ringing.testUri == null && loaded != null;
         fixed = Ringing.testUri != null || ready;                  // the app has promised this playlist
         Ringing.testUri = null;
-        say(tr("Đang mở Spotify…", "Opening Spotify…"));
+        say(tr("ring.opening_spotify"));
         try { startActivity(Parts.ringScreen(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
         catch (Exception e) { Log.w(TAG, "ring screen", e); }
         h.post(tick);
@@ -169,8 +169,8 @@ public class RingService extends Service {
 
     private void startTone() {
         Log.w(TAG, "fallback tone");
-        say(Net.offline(this) ? tr("Không có mạng, dùng chuông mặc định", "No internet, using the default alarm")
-                : tr("Spotify không phát được, dùng chuông mặc định", "Spotify did not start, using the default alarm"));
+        say(Net.offline(this) ? tr("ring.offline")
+                : tr("ring.no_spotify"));
         AudioManager am = getSystemService(AudioManager.class);
         if (raise && oldAlarm < 0) {             // the tone has its own volume, which may well be at zero
             oldAlarm = am.getStreamVolume(AudioManager.STREAM_ALARM);
@@ -220,7 +220,7 @@ public class RingService extends Service {
     }
 
     private Notification notification() {
-        NotificationChannel ch = new NotificationChannel("ring", tr("Báo thức", "Alarm"), NotificationManager.IMPORTANCE_HIGH);
+        NotificationChannel ch = new NotificationChannel("ring", tr("app.tab_alarm"), NotificationManager.IMPORTANCE_HIGH);
         ch.setSound(null, null);
         ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         getSystemService(NotificationManager.class).createNotificationChannel(ch);
@@ -228,12 +228,12 @@ public class RingService extends Service {
         int snooze = Prefs.SNOOZE.get(this);
         Notification.Builder n = new Notification.Builder(this, "ring")
                 .setSmallIcon(R.drawable.ic_alarm)
-                .setContentTitle(tr("Đến giờ dậy", "Time to wake up")).setContentText(tr("Chạm để mở báo thức", "Tap to open the alarm"))
+                .setContentTitle(tr("ring.notice")).setContentText(tr("ring.notice_note"))
                 .setCategory(Notification.CATEGORY_ALARM).setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOngoing(true).setContentIntent(full).setFullScreenIntent(full, true);
-        if (snooze > 0) n.addAction(action(tr("Báo lại " + snooze + " phút", "Snooze " + snooze + " min"), "SNOOZE", 4));
+        if (snooze > 0) n.addAction(action(tr("ring.snooze", snooze), "SNOOZE", 4));
         // A one-tap stop here would get around a harder way to stop; tapping the notification opens the alarm screen.
-        if (Prefs.STOP.get(this) == StopWay.TAP) n.addAction(action(tr("Tắt", "Stop"), "STOP", 5));
+        if (Prefs.STOP.get(this) == StopWay.TAP) n.addAction(action(tr("ring.stop"), "STOP", 5));
         return n.build();
     }
 

@@ -19,22 +19,22 @@ public final class StopView extends View {
     private static final int HOLD_MS = 2000, TAPS = 10, SUMS = 3;
     public static final int DARK = 0xFF1A1A2E;
 
-    public static String[] names() { return new String[]{tr("Chạm", "Tap"), tr("Vuốt", "Slide"), tr("Giữ 2 giây", "Hold for 2 seconds"), tr("Chạm 10 lần", "Tap 10 times"), tr("Giải toán", "Solve sums")}; }
+    public static String[] names() { return new String[]{tr("stop.tap"), tr("stop.slide"), tr("stop.hold"), tr("stop.many"), tr("stop.sums")}; }
     public static String[] notes() {
-        return new String[]{tr("Nhanh nhất", "The quickest"), tr("Kéo nút sang hết bên phải", "Drag the knob all the way right"), tr("Thả sớm thì phải giữ lại", "Letting go early starts over"),
-                tr("Tỉnh tay một chút", "Gets your hands moving"), tr("Đúng 3 phép tính mới tắt", "Three right answers to stop")};
+        return new String[]{tr("stop.tap_note"), tr("stop.slide_note"), tr("stop.hold_note"),
+                tr("stop.many_note"), tr("stop.sums_note")};
     }
 
     public static View make(Context c, int mode, Runnable stop) {
         if (mode == SLIDE || mode == HOLD) return new StopView(c, mode, stop);
         if (mode == MATH) return sums(c, stop);
-        TextView t = pill(c, mode == MANY ? tr("Chạm " + TAPS + " lần để tắt", "Tap " + TAPS + " times to stop") : tr("Tắt báo thức", "Stop alarm"), WHITE, DARK, null);
+        TextView t = pill(c, mode == MANY ? tr("stop.many_start", TAPS) : tr("stop.stop_alarm"), WHITE, DARK, null);
         t.setTextSize(19);
         int[] left = {mode == MANY ? TAPS : 1};
         t.setOnClickListener(v -> {
             if (--left[0] == 0) { stop.run(); return; }
             if (left[0] < 0) return;
-            t.setText(tr("Còn " + left[0] + " lần", left[0] + " more"));
+            t.setText(tr("stop.many_left", left[0]));
             v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
         });
         return t;
@@ -56,7 +56,7 @@ public final class StopView extends View {
         next[0] = () -> {
             Sum sum = new Sum(r);
             q.setText(sum.question);
-            step.setText(tr("Giải để tắt báo thức · Câu " + (done[0] + 1) + " trên " + SUMS, "Solve to stop the alarm · " + (done[0] + 1) + " of " + SUMS));
+            step.setText(tr("stop.sums_step", done[0] + 1, SUMS));
             row.removeAllViews();
             for (int n : sum.choices) {
                 TextView t = pill(c, "" + n, WHITE, DARK, v -> {
@@ -65,7 +65,7 @@ public final class StopView extends View {
                     next[0].run();
                     if (n != sum.answer) {
                         Press.shake(q).start();
-                        step.setText(tr("Chưa đúng, thử câu khác · Câu " + (done[0] + 1) + " trên " + SUMS, "Not quite, try another · " + (done[0] + 1) + " of " + SUMS));
+                        step.setText(tr("stop.sums_wrong", done[0] + 1, SUMS));
                     }
                 });
                 t.setPadding(0, dp(c, 14), 0, dp(c, 14));
@@ -96,7 +96,7 @@ public final class StopView extends View {
         dp = getResources().getDisplayMetrics().density;
         icon = c.getDrawable(R.drawable.ic_alarm).mutate();
         icon.setTint(DARK);
-        setContentDescription(tr("Tắt báo thức", "Stop alarm"));
+        setContentDescription(tr("stop.stop_alarm"));
         setOnClickListener(v -> finish());       // only screen readers get here, touches are handled below
     }
 
@@ -160,7 +160,7 @@ public final class StopView extends View {
             p.setColor(WHITE);
             p.setAlpha(Math.round(255 * Math.max(0, 1 - at * 2)));
             p.setShader(new LinearGradient(shine - 60 * dp, 0, shine + 60 * dp, 0, new int[]{0xB3FFFFFF, 0xFFFFFFFF, 0xB3FFFFFF}, null, Shader.TileMode.CLAMP));
-            c.drawText(tr("Vuốt để tắt  ›››", "Slide to stop  ›››"), h + (w - h) / 2, base, p);
+            c.drawText(tr("stop.slide_to_stop"), h + (w - h) / 2, base, p);
             p.setShader(null);
             p.setColor(WHITE);
             c.drawCircle(x + h / 2, h / 2, h / 2 - (held ? 2 : 5) * dp, p);
@@ -169,7 +169,7 @@ public final class StopView extends View {
             icon.draw(c);
             if (!held && !done) postInvalidateOnAnimation();
         } else {
-            String s = held ? tr("Giữ tiếp…", "Keep holding…") : tr("Giữ để tắt", "Hold to stop");
+            String s = held ? tr("stop.keep_holding") : tr("stop.hold_to_stop");
             p.setColor(WHITE);
             c.drawText(s, w / 2, base, p);
             c.save();                               // the filled part is white with dark words

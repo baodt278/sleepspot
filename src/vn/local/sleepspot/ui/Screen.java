@@ -66,12 +66,12 @@ abstract class Screen extends Activity {
         body.setPadding(dp(this, 18), 0, dp(this, 18), dp(this, 18));
         body.setVisibility(open[0] ? View.VISIBLE : View.GONE);
         if (open[0]) fill.accept(body);
-        head.setContentDescription(name + ", " + now + ", " + (open[0] ? tr("đang mở", "expanded") : tr("đang đóng", "collapsed")));
+        head.setContentDescription(name + ", " + now + ", " + (open[0] ? tr("app.expanded") : tr("app.collapsed")));
         head.setOnClickListener(v -> {
             open[0] = !open[0];
             saved.set(this, open[0]);
             if (open[0] && body.getChildCount() == 0) fill.accept(body);
-            head.setContentDescription(name + ", " + now + ", " + (open[0] ? tr("đang mở", "expanded") : tr("đang đóng", "collapsed")));
+            head.setContentDescription(name + ", " + now + ", " + (open[0] ? tr("app.expanded") : tr("app.collapsed")));
             TransitionManager.beginDelayedTransition(page, new TransitionSet().addTransition(new ChangeBounds())
                     .addTransition(new Fade()).setDuration(240));
             body.setVisibility(open[0] ? View.VISIBLE : View.GONE);
@@ -113,8 +113,8 @@ abstract class Screen extends Activity {
         c.addView(r, wide(this, 10));
     }
 
-    /** Clicks on every step, higher to the right. With loudness, the click is as loud as the value. */
-    void slider(LinearLayout c, int min, int max, int value, IntFunction<String> show, boolean loudness, IntConsumer save) {
+    /** Clicks on every step, higher to the right. */
+    void slider(LinearLayout c, int min, int max, int value, IntFunction<String> show, IntConsumer save) {
         TextView v = text(this, show.apply(value), 28, GOLD, LIGHT);
         c.addView(v, wide(this, 6));
         SeekBar s = new SeekBar(this);
@@ -125,7 +125,7 @@ abstract class Screen extends Activity {
                 save.accept(n);
                 if (!user) return;
                 if (n == min || n == max) Clicks.lock(Screen.this);
-                else Clicks.tick(Screen.this, 0.8f + 0.45f * (n - min) / (max - min), loudness ? 0.1f + 0.9f * n / 100 : .8f);
+                else Clicks.tick(Screen.this, 0.8f + 0.45f * (n - min) / (max - min), .8f);
                 b.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
             }
             public void onStartTrackingTouch(SeekBar b) {}
@@ -156,13 +156,13 @@ abstract class Screen extends Activity {
 
     /** Delete button that needs a second tap. */
     TextView delete(Runnable act) {
-        TextView t = small(tr("Xóa", "Delete"), null);
+        TextView t = small(tr("app.delete"), null);
         t.setTextColor(bad());
         boolean[] armed = {false};
         t.setOnClickListener(v -> {
             if (armed[0]) { act.run(); return; }
             armed[0] = true;
-            t.setText(tr("Chạm lần nữa để xóa", "Tap again to delete"));
+            t.setText(tr("app.delete_again"));
         });
         return t;
     }
@@ -185,6 +185,7 @@ abstract class Screen extends Activity {
         bg.setColor(CARD); bg.setCornerRadius(dp(this, 28));
         content.setBackground(bg);
         Dialog d = new Dialog(this);
+        TestHands.sheet = d;
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         d.setContentView(content);
         Window w = d.getWindow();
@@ -201,7 +202,7 @@ abstract class Screen extends Activity {
     /** Cancel on the left, the main button on the right. With close, the main button closes the sheet too. */
     void buttons(LinearLayout c, Dialog d, String yes, boolean close, Runnable act) {
         LinearLayout r = box(this, false);
-        r.addView(pill(this, tr("Thôi", "Cancel"), BG, TEXT, v -> d.dismiss()), new LinearLayout.LayoutParams(0, -2, 2));
+        r.addView(pill(this, tr("app.cancel"), BG, TEXT, v -> d.dismiss()), new LinearLayout.LayoutParams(0, -2, 2));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 3);
         p.leftMargin = dp(this, 10);
         r.addView(pill(this, yes, GOLD, ON, v -> { if (close) d.dismiss(); act.run(); }), p);

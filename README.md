@@ -5,11 +5,12 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 *[English below](#english)*
 
 <p>
-<img src="docs/vi_sleep.png" width="19%" alt="Tab Ngủ">
-<img src="docs/vi_confirm.png" width="19%" alt="Xác nhận báo thức">
-<img src="docs/vi_wheel.png" width="19%" alt="Chọn giờ">
-<img src="docs/vi_music.png" width="19%" alt="Tab Báo thức">
-<img src="docs/vi_ring.png" width="19%" alt="Màn hình báo thức">
+<img src="docs/vi_sleep.png" width="16%" alt="Tab Ngủ">
+<img src="docs/vi_confirm.png" width="16%" alt="Xác nhận báo thức">
+<img src="docs/vi_wheel.png" width="16%" alt="Chọn giờ">
+<img src="docs/vi_look.png" width="16%" alt="Năm cách chọn giờ">
+<img src="docs/vi_music.png" width="16%" alt="Tab Báo thức">
+<img src="docs/vi_ring.png" width="16%" alt="Màn hình báo thức">
 </p>
 
 ## Tính năng
@@ -20,13 +21,14 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 - **Có chuông dự phòng**: nếu Spotify không lên tiếng sau 30 giây (chỉnh được từ 10 đến 120 giây), ứng dụng dùng chuông báo thức của máy.
 - **Tự kéo âm lượng** khi reo dù máy đang tắt tiếng, xong trả lại như cũ. Tắt được.
 - **Tự bật Wi‑Fi** trước báo thức nếu máy không có mạng (tùy chọn, mặc định tắt).
+- **Năm cách chọn giờ**: bánh răng, cuộn phẳng, mặt đồng hồ, nút cộng trừ hoặc bàn phím số.
 - **Giao diện**: 20 bộ màu, 8 kiểu đồng hồ, 14 họa tiết.
 - **Màn hình báo thức tùy chỉnh được**: màu nền, họa tiết, kiểu và cỡ đồng hồ, lời chào, thời gian báo lại. Có nút xem trước.
 - **Nhiều cách tắt báo thức**: chạm, vuốt, giữ 2 giây, chạm 10 lần hoặc giải toán.
 - **Hiệu ứng khi bấm nút**: lún xuống, nảy, lắc, mờ đi, hoặc tắt hẳn.
 - **Âm thanh khi chọn giờ và kéo thanh trượt**, thêm được âm thanh của riêng bạn.
 - **Hỏi vài câu khi mở lần đầu**: ngôn ngữ, tự kéo âm lượng, tự bật Wi‑Fi, nạp sẵn playlist. Đổi lại lúc nào cũng được.
-- **Tiếng Việt và tiếng Anh.**
+- **Tiếng Việt và tiếng Anh.** [Thêm ngôn ngữ khác](docs/TRANSLATING.md) chỉ cần một file.
 - **Tự động cập nhật** từ trang Releases của kho này.
 
 ## Cài đặt
@@ -72,13 +74,14 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 - **Fallback tone**: if Spotify stays silent for 30 seconds (adjustable from 10 to 120), the phone's own alarm sound plays.
 - **Sets the volume by itself** while ringing, even on a muted phone, then puts it back. Can be turned off.
 - **Turns on Wi‑Fi** before the alarm if there is no internet (optional, off by default).
+- **Five ways to pick a time**: gears, flat list, clock dial, plus and minus, or a number pad.
 - **Looks**: 20 themes, 8 clock faces, 14 card patterns.
 - **Customisable alarm screen**: background, pattern, clock style and size, greeting, snooze length, with a preview.
 - **Several ways to stop the alarm**: tap, slide, hold for 2 seconds, tap 10 times or solve sums.
 - **Button effects**: sink, bounce, shake, fade, or none.
 - **Click sounds** for the time wheels and sliders, including your own files.
 - **A few questions on first launch**: language, automatic volume, Wi‑Fi and loading the playlist early. You can change them any time.
-- **Vietnamese and English.**
+- **Vietnamese and English.** [Adding another language](docs/TRANSLATING.md) takes one file.
 - **Automatic updates** from this repository's Releases.
 
 ### Install
@@ -100,7 +103,7 @@ No Gradle: plain Java and the Android command-line tools. You need JDK 17 or lat
 ./build.sh "$ANDROID_HOME/platforms/android-34" "$ANDROID_HOME/build-tools/34.0.0"
 ```
 
-The build first checks the rules between the code's layers and runs the unit tests; `./check.sh <platform dir>` does only that.
+The build first checks the rules between the code's layers and the language files, then runs the unit tests; `./check.sh <platform dir>` does only that.
 
 The first build creates a local `debug.keystore`, which is ignored by Git. A build signed with your own key cannot install over an official release. `tools/` holds the scripts that generate the click sounds and theme styles.
 

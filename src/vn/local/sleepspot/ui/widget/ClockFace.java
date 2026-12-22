@@ -11,9 +11,9 @@ import java.util.*;
 public final class ClockFace extends View {
     public static final int THIN = 0, BOLD = 1, LED = 2, FLIP = 3, CLASSIC = 4, MINIMAL = 5, ROMAN = 6, ORBIT = 7;
     public static String[] names() {
-        return new String[]{tr("Số mảnh", "Thin digits"), tr("Số đậm", "Bold digits"), tr("Điện tử LED", "LED"),
-                tr("Lật số", "Flip clock"), tr("Kim cổ điển", "Classic dial"), tr("Kim tối giản", "Minimal dial"),
-                tr("Số La Mã", "Roman dial"), tr("Vòng 24 giờ", "24-hour ring")};
+        return new String[]{tr("clock.thin_digits"), tr("clock.bold_digits"), tr("clock.led"),
+                tr("clock.flip_clock"), tr("clock.classic_dial"), tr("clock.minimal_dial"),
+                tr("clock.roman_dial"), tr("clock.24_hour_ring")};
     }
     public static float height(int style) { return style >= CLASSIC ? 224 : style == FLIP ? 112 : style == LED ? 96 : 84; }
 

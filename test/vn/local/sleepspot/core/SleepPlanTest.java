@@ -43,14 +43,38 @@ public class SleepPlanTest {
         same(at(23, 22, 0), SleepPlan.next(22, 0, at(22, 22, 0)));
         same(at(23, 22, 0), SleepPlan.next(22, 0, at(22, 22, 0) + 30_000));
     }
-    public void lengthsInWords() {
+    public void lengthsInWords() throws java.io.IOException {
         same("Chợp mắt 15 phút", SleepPlan.length(15));
         same("1 chu kỳ · 1 giờ 30 phút", SleepPlan.length(90));
         same("6 chu kỳ · 9 giờ", SleepPlan.length(540));
-        Lang.EN = true;
+        speak("en");
         same("30-minute nap", SleepPlan.length(30));
         same("1 cycle · 1 h 30 min", SleepPlan.length(90));
         same("2 cycles · 3 h", SleepPlan.length(180));
+    }
+    public void sleepIsCountedWithoutFallingAsleep() {
+        same(450, SleepPlan.asleep(at(22, 22, 0), 15, at(23, 5, 45)));
+        same(0, SleepPlan.asleep(at(22, 22, 0), 15, at(22, 22, 10)));
+    }
+    public void everySuggestionIsWholeCyclesOrANap() {
+        long bed = at(22, 22, 0) + 42_000;
+        for (SleepPlan.Choice c : SleepPlan.wakeTimes(bed, 15)) {
+            String v = SleepPlan.verdict(SleepPlan.asleep(bed, 15, c.at));
+            yes(v.startsWith(c.nap() ? "Chợp mắt" : "Ngủ tròn " + c.minutes / 90 + " chu kỳ"));
+        }
+    }
+    public void verdicts() {
+        same("Chưa kịp ngủ", SleepPlan.verdict(0));
+        same("Chợp mắt 79 phút", SleepPlan.verdict(79));
+        same("Ngủ tròn 1 chu kỳ", SleepPlan.verdict(80));
+        same("Ngủ tròn 5 chu kỳ", SleepPlan.verdict(460));
+        same("Dậy giữa chu kỳ thứ 6", SleepPlan.verdict(461));
+        same("Dậy giữa chu kỳ thứ 5", SleepPlan.verdict(439));
+    }
+    public void todayOrTomorrow() {
+        same("Hôm nay", SleepPlan.day(at(22, 23, 59), at(22, 20, 0)));
+        same("Ngày mai", SleepPlan.day(at(23, 0, 0), at(22, 23, 59)));
+        same("Ngày mai", SleepPlan.day(new GregorianCalendar(2027, Calendar.JANUARY, 1, 6, 0).getTimeInMillis(), at(31, 23, 0)));
     }
     public void timeLeftIsRounded() {
         same("chưa đầy 1 phút", SleepPlan.left(29_000, 0));

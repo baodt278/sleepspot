@@ -22,6 +22,8 @@ public class TestReceiver extends BroadcastReceiver {
         else if ("UNSOUND".equals(i.getAction())) { Clicks.remove(c, Clicks.all(c).get(0).optString("id")); Prefs.of(c).edit().remove("sound").commit(); }
         else if ("TAP".equals(i.getAction())) TestHands.tap(i.getStringExtra("text"));
         else if ("TOUCH".equals(i.getAction())) TestHands.stopButton(i.getIntExtra("from", 0) / 100f, i.getIntExtra("to", 100) / 100f, i.getIntExtra("ms", 500));
+        else if ("FINGER".equals(i.getAction())) TestHands.touch(i.getStringExtra("on"), i.getIntExtra("x", 50), i.getIntExtra("y", 50),
+                i.getIntExtra("toX", i.getIntExtra("x", 50)), i.getIntExtra("toY", i.getIntExtra("y", 50)), i.getIntExtra("hold", 0));
         else if ("SOLVE".equals(i.getAction())) TestHands.solve(i.getBooleanExtra("right", true));
         else if ("PRESS".equals(i.getAction())) TestHands.press(i.getStringExtra("text"));
         else if ("BACK".equals(i.getAction())) { if (TestHands.front != null) TestHands.front.onBackPressed(); }
