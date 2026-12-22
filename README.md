@@ -16,6 +16,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 
 - **Giờ dậy theo chu kỳ 90 phút**, tính cả thời gian để chìm vào giấc ngủ. Có chợp mắt 15 và 30 phút, hoặc tự chọn giờ bất kỳ.
 - **Nhạc chuông là bài ngẫu nhiên** từ các playlist bạn bật. Thêm, sửa, xóa playlist, kiểm tra link và thử phát ngay trong ứng dụng.
+- **Chạy cả khi máy khóa** bằng vân tay, mã PIN hoặc hình vẽ. Lúc đó Spotify không cho đổi playlist, nên ứng dụng nạp sẵn một playlist ngay khi bạn đặt báo thức (tắt được trong tab Nhạc).
 - **Có chuông dự phòng**: nếu Spotify không lên tiếng sau 60 giây, ứng dụng dùng chuông báo thức của máy.
 - **Giao diện**: 20 bộ màu, 8 kiểu đồng hồ, 14 họa tiết.
 - **Màn hình báo thức tùy chỉnh được**: màu nền, họa tiết, kiểu và cỡ đồng hồ, lời chào, thời gian báo lại. Có nút xem trước.
@@ -60,6 +61,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 
 - **Wake-up times in 90-minute cycles**, including the time you need to fall asleep. 15 and 30-minute naps, or any time you like.
 - **A random song** from the playlists you turn on. Add, edit, delete, check and test playlists in the app.
+- **Works on a locked phone** (fingerprint, PIN or pattern). Spotify cannot switch playlists then, so the app loads one when you set the alarm (can be turned off in the Music tab).
 - **Fallback tone**: if Spotify stays silent for 60 seconds, the phone's own alarm sound plays.
 - **Looks**: 20 themes, 8 clock faces, 14 card patterns.
 - **Customisable alarm screen**: background, pattern, clock style and size, greeting, snooze length, with a preview.

@@ -7,6 +7,7 @@ public class TestReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent i) {
         if ("SET".equals(i.getAction())) AlarmService.testUri = i.getStringExtra("uri");
         if ("SET".equals(i.getAction())) Alarms.set(c, System.currentTimeMillis() + i.getIntExtra("sec", 15) * 1000L);
+        else if ("PRELOAD".equals(i.getAction())) { Alarms.set(c, System.currentTimeMillis() + i.getIntExtra("sec", 90) * 1000L); Preload.start(c); }
         else if ("TRY".equals(i.getAction())) Tester.start(c, Playlists.all(c).get(i.getIntExtra("n", 0)).optString("id"));
         else if ("CLOCK".equals(i.getAction())) Alarms.prefs(c).edit().putInt("clock", i.getIntExtra("n", 0)).commit();
         else if ("LANG".equals(i.getAction())) Alarms.prefs(c).edit().putString("lang", i.getStringExtra("id")).commit();

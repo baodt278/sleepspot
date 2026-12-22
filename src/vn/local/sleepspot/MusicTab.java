@@ -24,6 +24,14 @@ final class MusicTab {
                     : tr("Mỗi lần reo chọn ngẫu nhiên trong " + n + " playlist đang bật", "Each alarm picks at random from " + n + " enabled playlist" + (n == 1 ? "" : "s")));
         };
         count.run();
+        if (Preload.secure(a)) {        // a locked phone cannot switch playlists, see Preload
+            LinearLayout lock = a.panel(tr("Khi máy khóa bảo mật", "On a locked phone"));
+            a.toggle(lock, tr("Nạp sẵn playlist", "Load the playlist early"), tr("Lúc đặt báo thức, Spotify hiện lên vài giây", "Spotify shows for a few seconds"),
+                    p.getBoolean("preload", true), on -> { p.edit().putBoolean("preload", on).apply(); a.render(); });
+            lock.addView(text(a, p.getBoolean("preload", true)
+                    ? tr("Nếu sau đó bạn nghe nhạc khác, báo thức sẽ phát ngẫu nhiên từ danh sách nghe sau cùng.", "If you play something else afterwards, the alarm shuffles that instead.")
+                    : tr("Báo thức sẽ phát ngẫu nhiên từ danh sách bạn nghe gần nhất.", "The alarm shuffles whatever you played last."), 13, DIM, BOLD), wide(a, 8));
+        }
 
         int[] on0 = {Playlists.enabled(a).size(), Playlists.all(a).size()};
         a.fold("playlists", "Playlist", tr("Đang bật " + on0[0] + " trên " + on0[1], on0[0] + " of " + on0[1] + " on"), true, c -> {

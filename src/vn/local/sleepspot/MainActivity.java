@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("tab", tab); b.putInt("y", scroll.getScrollY()); }
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); tab = i.getIntExtra("tab", tab); if (i.hasExtra("y")) scroll.postDelayed(() -> scroll.scrollTo(0, i.getIntExtra("y", 0)), 400); }
-    @Override protected void onResume() { super.onResume(); TestHands.front = this; if (Theme.of(this) != theme || EN != "en".equals(Alarms.prefs(this).getString("lang", "vi"))) { recreate(); return; } render(); h.postDelayed(everyMinute, MIN - System.currentTimeMillis() % MIN + 50); showDemo(); Updater.schedule(this); Updater.onOpen(this); }
+    @Override protected void onResume() { super.onResume(); TestHands.front = this; if (Theme.of(this) != theme || EN != "en".equals(Alarms.prefs(this).getString("lang", "vi"))) { recreate(); return; } render(); h.postDelayed(everyMinute, MIN - System.currentTimeMillis() % MIN + 50); showDemo(); Updater.schedule(this); Preload.restoreVolume(this); Preload.warm(this); Updater.onOpen(this); }
     @Override protected void onPause() { TestHands.front = null; h.removeCallbacks(everyMinute); super.onPause(); }
 
     /** Changes the look or the language with a cross-fade instead of a flash. */
@@ -229,8 +229,17 @@ public class MainActivity extends Activity {
         left.addView(text(this, hm(at), 52, TEXT, LIGHT));
         left.addView(text(this, tr("Còn ", "In ") + left(at), 14, DIM, BOLD));
         row.addView(left, new LinearLayout.LayoutParams(0, -2, 1));
-        row.addView(pill(this, tr("Hủy", "Cancel"), BG, TEXT, v -> { Alarms.cancel(this); render(); }));
+        row.addView(pill(this, tr("Hủy", "Cancel"), BG, TEXT, v -> { Alarms.cancel(this); Preload.stop(this); render(); }));
         c.addView(row);
+        String from = Preload.note(this, at);
+        if (!from.isEmpty()) {
+            LinearLayout list = box(this, false);
+            list.addView(icon(this, R.drawable.ic_music, DIM, 18));
+            TextView t = text(this, from, 14, DIM, BOLD);
+            t.setPadding(dp(this, 8), 0, 0, 0);
+            list.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+            c.addView(list, wide(this, 14));
+        }
         page.addView(c, wide(this, 0));
     }
 
@@ -350,7 +359,7 @@ public class MainActivity extends Activity {
         t.setPadding(dp(this, 8), 0, 0, 0);
         song.addView(t, wrap);
         c.addView(song, wide(this, 18));
-        buttons(c, d, tr("Đặt báo thức", "Set alarm"), () -> { Alarms.set(this, at[0]); go(0); });
+        buttons(c, d, tr("Đặt báo thức", "Set alarm"), () -> { Alarms.set(this, at[0]); go(0); Preload.start(this); render(); });
         d.show();
     }
 

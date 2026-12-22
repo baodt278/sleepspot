@@ -41,6 +41,8 @@ public class AlarmService extends Service {
         startForeground(1, notification());
         if (ringing) return;
         ringing = true;
+        Preload.stop(this);                  // gives the volume back before it is remembered below
+        String loaded = Preload.ready(this, Alarms.next(this));
         Alarms.prefs(this).edit().remove("at").apply();
         wake = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sleepspot:ring");
         wake.acquire((GIVE_UP + 60) * 1000L);
@@ -51,7 +53,7 @@ public class AlarmService extends Service {
         int pct = Alarms.prefs(this).getInt("vol", 70);
         am.setStreamVolume(AudioManager.STREAM_MUSIC, Math.max(1, max * pct / 100), 0);
 
-        uri = testUri != null ? testUri : Playlists.random(this);
+        uri = testUri != null ? testUri : loaded != null ? loaded : Playlists.random(this);
         fixed = testUri != null;
         testUri = null;
         say(Ui.tr("Đang mở Spotify…", "Opening Spotify…"));
@@ -79,7 +81,8 @@ public class AlarmService extends Service {
                 // Only a ":play" link really switches playlist; Spotify ignores playFromUri and resumes the old
                 // queue on play(). A freshly started Spotify also drops the first link, hence the retries.
                 if (!heard) {
-                    if (sec == 1 || (c == null && sec == 40)) openLink();
+                    if (locked()) resume(c);
+                    else if (sec >= 1 && !linked || (c == null && sec == 40)) openLink();
                     else if (c != null) {
                         tries++;
                         if (tries == 6 || tries == 15 || tries == 24) relink();
@@ -92,14 +95,38 @@ public class AlarmService extends Service {
         }
     };
 
+    /** A PIN, pattern or fingerprint lock is on the screen right now. */
+    private boolean locked() {
+        KeyguardManager k = getSystemService(KeyguardManager.class);
+        return k.isKeyguardSecure() && k.isKeyguardLocked();
+    }
+
+    /**
+     * Behind a secure lock Spotify's screen cannot open: trying only hides the alarm screen under the lock, and the
+     * link never plays. Spotify also ignores every remote command that names a playlist. It does obey play, shuffle
+     * and next, so the song comes from whatever it had last.
+     */
+    private void resume(MediaController c) {
+        if (c == null) {
+            if (sec % 8 == 1) { Log.i(TAG, sec + "s locked, play button"); PrepareReceiver.play(this); }
+        } else if (tries++ % 3 == 0) {
+            Log.i(TAG, sec + "s locked, play");
+            c.getTransportControls().play();
+        }
+    }
+
     /** Shuffle on, then skip, so it is not always the first track. */
     private void shuffle() {
         MediaController c = spotify(AlarmService.this);
         if (c == null) return;
+        shuffleOn(c);
+        h.postDelayed(() -> { if (ringing) c.getTransportControls().skipToNext(); }, 1200);
+    }
+
+    static void shuffleOn(MediaController c) {
         Bundle b = new Bundle();
         b.putInt("android.support.v4.media.session.action.ARGUMENT_SHUFFLE_MODE", 1);
         c.getTransportControls().sendCustomAction("android.support.v4.media.session.action.SET_SHUFFLE_MODE", b);
-        h.postDelayed(() -> { if (ringing) c.getTransportControls().skipToNext(); }, 1200);
     }
 
     /** Reopening the page Spotify already shows does nothing, so leave it first. */
@@ -116,6 +143,7 @@ public class AlarmService extends Service {
     }
 
     private void view(String link) {
+        if (locked()) return;
         Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(link)).setPackage(SPOTIFY)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try { (RingActivity.current != null ? RingActivity.current : this).startActivity(i); }
