@@ -14,6 +14,9 @@ public class TestReceiver extends BroadcastReceiver {
                 + Clicks.add(c, android.net.Uri.fromFile(new java.io.File(c.getExternalFilesDir(null), i.getStringExtra("file")))) + " chosen=" + Clicks.chosen(c));
         else if ("UNSOUND".equals(i.getAction())) { Clicks.remove(c, Clicks.all(c).get(0).optString("id")); Alarms.prefs(c).edit().remove("sound").commit(); }
         else if ("TAP".equals(i.getAction())) TestHands.tap(i.getStringExtra("text"));
+        else if ("TOUCH".equals(i.getAction())) TestHands.stopButton(i.getIntExtra("from", 0) / 100f, i.getIntExtra("to", 100) / 100f, i.getIntExtra("ms", 500));
+        else if ("SOLVE".equals(i.getAction())) TestHands.solve(i.getBooleanExtra("right", true));
+        else if ("PRESS".equals(i.getAction())) TestHands.press(i.getStringExtra("text"));
         else if ("DRAG".equals(i.getAction())) TestHands.drag();
         else if ("PREVIEW".equals(i.getAction())) RingActivity.preview(c);
         else if ("INSTALL".equals(i.getAction())) Updater.install(c);

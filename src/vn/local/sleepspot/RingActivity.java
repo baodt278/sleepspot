@@ -70,9 +70,7 @@ public class RingActivity extends Activity {
         if (p.getBoolean("ringSong", true)) l.addView(now, wide(this, 0));
         int snooze = Alarms.snooze(this);
         if (snooze > 0) l.addView(pill(this, tr("Báo lại sau " + snooze + " phút", "Snooze " + snooze + " min"), 0x33FFFFFF, WHITE, v -> send("SNOOZE")), wide(this, 20));
-        TextView stop = pill(this, tr("Tắt báo thức", "Stop alarm"), WHITE, 0xFF1A1A2E, v -> send("STOP"));
-        stop.setTextSize(19);
-        l.addView(stop, wide(this, 12));
+        l.addView(StopView.make(this, StopView.chosen(this), () -> send("STOP")), wide(this, 12));
         int[] bg = RingLook.colors(t, p.getInt("ringBack", 0));
         getWindow().setStatusBarColor(bg[0]);
         getWindow().setNavigationBarColor(bg[2]);

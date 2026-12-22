@@ -22,6 +22,14 @@ final class LooksTab {
         a.fold("pattern", tr("Họa tiết trên thẻ", "Card pattern"), pats[a.pattern()], false, c ->
                 grid(a, c, pats.length, i -> tile(a, pats[i], BG, TEXT, i == a.pattern(), sample(a, a.theme.sleep, i),
                         v -> { p.edit().putInt("pattern", i).apply(); a.render(); })));
+        int press = p.getInt("press", Press.SINK);
+        String[] effects = Press.names();
+        a.fold("press", tr("Hiệu ứng nút bấm", "Button effect"), effects[press], false, c -> {
+            for (int n = 0; n < effects.length; n++) {
+                int i = n;
+                a.choice(c, effects[i], "", i == press, () -> { p.edit().putInt("press", i).apply(); a.render(); });
+            }
+        });
         for (boolean light : new boolean[]{false, true}) {
             List<Theme> l = new ArrayList<>();
             for (Theme t : Theme.ALL) if (t.light == light) l.add(t);
@@ -38,6 +46,14 @@ final class LooksTab {
         a.page.addView(pill(a, tr("Xem trước", "Preview"), GOLD, ON, v -> RingActivity.preview(a)), wide(a, 12));
         int back = p.getInt("ringBack", 0), pat = p.getInt("ringPattern", 0), face = p.getInt("ringClock", -1), snooze = Alarms.snooze(a);
         String[] backs = RingLook.names();
+        int stop = StopView.chosen(a);
+        String[] ways = StopView.names(), about = StopView.notes();
+        a.fold("stop", tr("Cách tắt báo thức", "How to stop the alarm"), ways[stop], true, c -> {
+            for (int n = 0; n < ways.length; n++) {
+                int i = n;
+                a.choice(c, ways[i], about[i], i == stop, () -> { p.edit().putInt("stop", i).apply(); a.render(); });
+            }
+        });
         a.fold("ringBack", tr("Màu nền", "Background"), backs[back], false, c -> grid(a, c, backs.length, i -> {
             View v = new View(a);
             v.setBackground(round(a, 14, RingLook.colors(a.theme, i)));
@@ -112,7 +128,8 @@ final class LooksTab {
         TextView n = text(a, (on ? "✓ " : "") + name, 13, fg, BOLD);
         n.setSingleLine(true); n.setEllipsize(TextUtils.TruncateAt.END);
         t.addView(n, wide(a, 8));
-        t.setOnClickListener(l);
+        t.setOnClickListener(v -> { a.picked = name; l.onClick(v); });
+        if (on && a.picked.equals(name)) Press.pop(t); else Press.on(t);
         return t;
     }
 }

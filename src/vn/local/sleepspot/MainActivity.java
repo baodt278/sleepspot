@@ -26,6 +26,7 @@ public class MainActivity extends Activity {
     private FrameLayout frame;
     private ScrollView scroll;
     int tab;
+    String picked = "";               // name of what was just chosen, so its new view plays the press effect
     Theme theme;
     private boolean wakeMode;
     private long bed;                 // chosen bedtime, 0 = now
@@ -157,11 +158,13 @@ public class MainActivity extends Activity {
             item.setGravity(Gravity.CENTER);
             item.addView(icon(this, ICONS[i], color, 24));
             item.addView(text(this, names[i], 12, color, BOLD), new LinearLayout.LayoutParams(-2, -2));
-            item.setOnClickListener(v -> go(n));
+            item.setOnClickListener(v -> { picked = "tab" + n; go(n); });
+            if (picked.equals("tab" + i)) Press.pop(item); else Press.on(item);
             nav.addView(item, new LinearLayout.LayoutParams(0, -1, 1));
         }
         page.removeAllViews();
         if (tab == 0) sleep(); else if (tab == 1) MusicTab.draw(this); else if (tab == 2) LooksTab.draw(this); else SettingsTab.draw(this);
+        picked = "";
     }
 
     // ---- Ngủ ----
@@ -195,6 +198,7 @@ public class MainActivity extends Activity {
         hint.setGravity(Gravity.CENTER);
         clock.addView(hint, wide(this, 0));
         clock.setOnClickListener(v -> choose());
+        Press.on(clock);
         page.addView(clock, wide(this, 16));
 
         if (wakeMode) page.addView(pill(this, tr("Đặt báo thức ", "Set alarm for ") + hm(wake), GOLD, ON, v -> confirm(wake)), wide(this, 18));
@@ -259,6 +263,7 @@ public class MainActivity extends Activity {
         }
         c.addView(icon(this, R.drawable.ic_alarm, WHITE, 26));
         c.setOnClickListener(v -> confirm(alarm));
+        Press.on(c);
         page.addView(c, wide(this, 10));
     }
 
@@ -448,6 +453,21 @@ public class MainActivity extends Activity {
 
     /** Small heading between groups of cards. */
     void head(String s) { page.addView(text(this, s, 15, DIM, BOLD), wide(this, 26)); }
+
+    /** One line of a list where only one can be chosen. */
+    void choice(LinearLayout c, String name, String note, boolean on, Runnable pick) {
+        LinearLayout r = box(this, false);
+        r.setPadding(0, dp(this, 8), 0, dp(this, 8));
+        RadioButton b = new RadioButton(this);
+        b.setChecked(on); b.setClickable(false);
+        r.addView(b);
+        LinearLayout t = label(name, note, DIM);
+        t.setPadding(dp(this, 8), 0, 0, 0);
+        r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        r.setOnClickListener(v -> { picked = name; pick.run(); });
+        if (on && picked.equals(name)) Press.pop(r); else Press.on(r);
+        c.addView(r);
+    }
 
     /** A name with a switch on the right. */
     void toggle(LinearLayout c, String name, String note, boolean on, Consumer<Boolean> save) {

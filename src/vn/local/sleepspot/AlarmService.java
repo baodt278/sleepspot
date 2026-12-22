@@ -206,7 +206,9 @@ public class AlarmService extends Service {
                 .setCategory(Notification.CATEGORY_ALARM).setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOngoing(true).setContentIntent(full).setFullScreenIntent(full, true);
         if (snooze > 0) n.addAction(action(Ui.tr("Báo lại " + snooze + " phút", "Snooze " + snooze + " min"), "SNOOZE", 4));
-        return n.addAction(action(Ui.tr("Tắt", "Stop"), "STOP", 5)).build();
+        // A one-tap stop here would get around a harder way to stop; tapping the notification opens the alarm screen.
+        if (StopView.chosen(this) == StopView.TAP) n.addAction(action(Ui.tr("Tắt", "Stop"), "STOP", 5));
+        return n.build();
     }
 
     private Notification.Action action(String label, String act, int code) {

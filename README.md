@@ -19,6 +19,8 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 - **Có chuông dự phòng**: nếu Spotify không lên tiếng sau 60 giây, ứng dụng dùng chuông báo thức của máy.
 - **Giao diện**: 20 bộ màu, 8 kiểu đồng hồ, 14 họa tiết.
 - **Màn hình báo thức tùy chỉnh được**: màu nền, họa tiết, kiểu và cỡ đồng hồ, lời chào, thời gian báo lại. Có nút xem trước.
+- **Nhiều cách tắt báo thức**: chạm, vuốt, giữ 2 giây, chạm 10 lần hoặc giải toán.
+- **Hiệu ứng khi bấm nút**: lún xuống, nảy, lắc, mờ đi, hoặc tắt hẳn.
 - **Âm thanh khi chọn giờ và kéo thanh trượt**, thêm được âm thanh của riêng bạn.
 - **Tiếng Việt và tiếng Anh.**
 - **Tự động cập nhật** từ trang Releases của kho này.
@@ -61,6 +63,8 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 - **Fallback tone**: if Spotify stays silent for 60 seconds, the phone's own alarm sound plays.
 - **Looks**: 20 themes, 8 clock faces, 14 card patterns.
 - **Customisable alarm screen**: background, pattern, clock style and size, greeting, snooze length, with a preview.
+- **Several ways to stop the alarm**: tap, slide, hold for 2 seconds, tap 10 times or solve sums.
+- **Button effects**: sink, bounce, shake, fade, or none.
 - **Click sounds** for the time wheels and sliders, including your own files.
 - **Vietnamese and English.**
 - **Automatic updates** from this repository's Releases.

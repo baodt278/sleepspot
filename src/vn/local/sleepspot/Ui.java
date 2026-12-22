@@ -73,7 +73,7 @@ final class Ui {
         t.setPadding(dp(c, 20), dp(c, 14), dp(c, 20), dp(c, 14));
         t.setBackground(round(c, 28, bg));
         t.setOnClickListener(l);
-        return t;
+        return Press.on(t);
     }
 
     static LinearLayout.LayoutParams wide(Context c, float top) {
