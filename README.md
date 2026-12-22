@@ -8,7 +8,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 <img src="docs/vi_sleep.png" width="19%" alt="Tab Ngủ">
 <img src="docs/vi_confirm.png" width="19%" alt="Xác nhận báo thức">
 <img src="docs/vi_wheel.png" width="19%" alt="Chọn giờ">
-<img src="docs/vi_music.png" width="19%" alt="Danh sách playlist">
+<img src="docs/vi_music.png" width="19%" alt="Tab Báo thức">
 <img src="docs/vi_ring.png" width="19%" alt="Màn hình báo thức">
 </p>
 
@@ -16,7 +16,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 
 - **Giờ dậy theo chu kỳ 90 phút**, tính cả thời gian để chìm vào giấc ngủ. Có chợp mắt 15 và 30 phút, hoặc tự chọn giờ bất kỳ.
 - **Nhạc chuông là bài ngẫu nhiên** từ các playlist bạn bật. Thêm, sửa, xóa playlist, kiểm tra link và thử phát ngay trong ứng dụng.
-- **Chạy cả khi máy khóa** bằng vân tay, mã PIN hoặc hình vẽ. Lúc đó Spotify không cho đổi playlist, nên ứng dụng nạp sẵn một playlist ngay khi bạn đặt báo thức (tắt được trong tab Nhạc).
+- **Chạy cả khi máy khóa** bằng vân tay, mã PIN hoặc hình vẽ. Lúc đó Spotify không cho đổi playlist, nên ứng dụng nạp sẵn một playlist ngay khi bạn đặt báo thức (tắt được trong tab Báo thức).
 - **Có chuông dự phòng**: nếu Spotify không lên tiếng sau 30 giây (chỉnh được từ 10 đến 120 giây), ứng dụng dùng chuông báo thức của máy.
 - **Tự kéo âm lượng** khi reo dù máy đang tắt tiếng, xong trả lại như cũ. Tắt được.
 - **Tự bật Wi‑Fi** trước báo thức nếu máy không có mạng (tùy chọn, mặc định tắt).
@@ -25,6 +25,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 - **Nhiều cách tắt báo thức**: chạm, vuốt, giữ 2 giây, chạm 10 lần hoặc giải toán.
 - **Hiệu ứng khi bấm nút**: lún xuống, nảy, lắc, mờ đi, hoặc tắt hẳn.
 - **Âm thanh khi chọn giờ và kéo thanh trượt**, thêm được âm thanh của riêng bạn.
+- **Hỏi vài câu khi mở lần đầu**: ngôn ngữ, tự kéo âm lượng, tự bật Wi‑Fi, nạp sẵn playlist. Đổi lại lúc nào cũng được.
 - **Tiếng Việt và tiếng Anh.**
 - **Tự động cập nhật** từ trang Releases của kho này.
 
@@ -36,7 +37,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
    - **Truy cập thông báo**: để điều khiển Spotify.
    - **Hiển thị trên ứng dụng khác**: để mở Spotify khi màn hình đang tắt.
    - Trên MIUI: cho phép hiện trên màn hình khóa, mở cửa sổ khi chạy nền, tự khởi chạy, và bỏ hạn chế pin.
-4. Vào tab **Nhạc**, chạm **Thử báo thức sau 15 giây** trước khi dùng thật.
+4. Vào tab **Báo thức**, chạm **Thử báo thức sau 15 giây** trước khi dùng thật.
 
 ## Cập nhật hoạt động thế nào
 
@@ -63,7 +64,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 
 - **Wake-up times in 90-minute cycles**, including the time you need to fall asleep. 15 and 30-minute naps, or any time you like.
 - **A random song** from the playlists you turn on. Add, edit, delete, check and test playlists in the app.
-- **Works on a locked phone** (fingerprint, PIN or pattern). Spotify cannot switch playlists then, so the app loads one when you set the alarm (can be turned off in the Music tab).
+- **Works on a locked phone** (fingerprint, PIN or pattern). Spotify cannot switch playlists then, so the app loads one when you set the alarm (can be turned off in the Alarm tab).
 - **Fallback tone**: if Spotify stays silent for 30 seconds (adjustable from 10 to 120), the phone's own alarm sound plays.
 - **Sets the volume by itself** while ringing, even on a muted phone, then puts it back. Can be turned off.
 - **Turns on Wi‑Fi** before the alarm if there is no internet (optional, off by default).
@@ -72,6 +73,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 - **Several ways to stop the alarm**: tap, slide, hold for 2 seconds, tap 10 times or solve sums.
 - **Button effects**: sink, bounce, shake, fade, or none.
 - **Click sounds** for the time wheels and sliders, including your own files.
+- **A few questions on first launch**: language, automatic volume, Wi‑Fi and loading the playlist early. You can change them any time.
 - **Vietnamese and English.**
 - **Automatic updates** from this repository's Releases.
 
@@ -80,7 +82,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 1. You need Android 10 or later, with Spotify installed.
 2. Download `SleepSpot-….apk` from the [latest release](../../releases/latest) and open it.
 3. In **Settings › Permissions**, allow **Notification access** (controls Spotify) and **Display over other apps** (opens Spotify while the screen is off). On MIUI, also allow showing on the lock screen, pop-ups from the background and autostart, and remove battery limits.
-4. In the **Music** tab, tap **Test the alarm in 15 seconds** before you rely on it.
+4. In the **Alarm** tab, tap **Test the alarm in 15 seconds** before you rely on it.
 
 ### Updates and privacy
 

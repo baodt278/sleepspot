@@ -15,7 +15,7 @@ final class MusicTab {
 
     static void draw(MainActivity a) {
         SharedPreferences p = Alarms.prefs(a);
-        a.title(tr("Nhạc chuông", "Alarm music"));
+        a.title(tr("Báo thức", "Alarm"));
         TextView total = text(a, "", 14, DIM, BOLD);
         a.page.addView(total, wide(a, 6));
         Runnable count = () -> {
@@ -24,28 +24,8 @@ final class MusicTab {
                     : tr("Mỗi lần reo chọn ngẫu nhiên trong " + n + " playlist đang bật", "Each alarm picks at random from " + n + " enabled playlist" + (n == 1 ? "" : "s")));
         };
         count.run();
-        if (Preload.secure(a)) {        // a locked phone cannot switch playlists, see Preload
-            LinearLayout lock = a.panel(tr("Khi máy khóa bảo mật", "On a locked phone"));
-            a.toggle(lock, tr("Nạp sẵn playlist", "Load the playlist early"), tr("Lúc đặt báo thức, Spotify hiện lên vài giây", "Spotify shows for a few seconds"),
-                    p.getBoolean("preload", true), on -> { p.edit().putBoolean("preload", on).apply(); a.render(); });
-            lock.addView(text(a, p.getBoolean("preload", true)
-                    ? tr("Nếu sau đó bạn nghe nhạc khác, báo thức sẽ phát ngẫu nhiên từ danh sách nghe sau cùng.", "If you play something else afterwards, the alarm shuffles that instead.")
-                    : tr("Báo thức sẽ phát ngẫu nhiên từ danh sách bạn nghe gần nhất.", "The alarm shuffles whatever you played last."), 13, DIM, BOLD), wide(a, 8));
-        }
-
-        LinearLayout wait = a.panel(tr("Chuông dự phòng", "Backup alarm sound"));
-        wait.addView(text(a, tr("Nếu Spotify chưa phát, dùng chuông mặc định sau", "If Spotify is not playing, use the default sound after"), 14, DIM, BOLD), wide(a, 4));
-        a.slider(wait, 2, 24, Alarms.fallback(a) / 5, n -> n * 5 + tr(" giây", " seconds"), false, n -> p.edit().putInt("fallback", n * 5).apply());
-        wait.addView(text(a, tr("Spotify lên tiếng sau đó thì chuông tự nhường.", "If Spotify starts later, it takes over."), 13, DIM, BOLD), wide(a, 4));
-
-        LinearLayout net = a.panel(tr("Khi mất mạng", "Without internet"));
-        a.toggle(net, tr("Tự bật Wi‑Fi", "Turn on Wi‑Fi"), tr("Trước khi reo, nếu máy không có mạng", "Before the alarm, if there is no internet"),
-                Net.auto(a), on -> p.edit().putBoolean("wifi", on).apply());
-        net.addView(text(a, tr("Android không cho ứng dụng tự bật dữ liệu di động. Nếu vẫn không có mạng, báo thức dùng chuông mặc định.",
-                "Android does not let apps turn on mobile data. If there is still no internet, the default alarm sound is used."), 13, DIM, BOLD), wide(a, 8));
-
         int[] on0 = {Playlists.enabled(a).size(), Playlists.all(a).size()};
-        a.fold("playlists", "Playlist", tr("Đang bật " + on0[0] + " trên " + on0[1], on0[0] + " of " + on0[1] + " on"), true, c -> {
+        a.fold("playlists", "Playlist", tr("Đang bật " + on0[0] + " trên " + on0[1], on0[0] + " of " + on0[1] + " on"), false, c -> {
             LinearLayout top = box(a, false);
             TextView add = pill(a, tr("+ Thêm", "+ Add"), GOLD, ON, v -> add(a));
             add.setTextSize(14);
@@ -73,16 +53,53 @@ final class MusicTab {
                     v -> { Playlists.restore(a); a.render(); }), wide(a, 8));
         });
 
-        LinearLayout vol = a.panel(tr("Âm lượng báo thức", "Alarm volume"));
+        a.head(tr("Khi báo thức reo", "When the alarm rings"));
         boolean raise = p.getBoolean("raise", true);
-        a.toggle(vol, tr("Tự kéo âm lượng", "Set the volume by itself"), tr("Kêu dù máy đang tắt tiếng, xong trả lại như cũ", "Rings even if muted, then puts it back"),
-                raise, on -> { p.edit().putBoolean("raise", on).apply(); a.render(); });
-        if (raise) a.slider(vol, 10, 100, p.getInt("vol", 70), n -> n + "%", true, v -> p.edit().putInt("vol", v).apply());
-        else vol.addView(text(a, tr("Báo thức dùng âm lượng hiện tại của máy. Nếu máy đang tắt tiếng, bạn sẽ không nghe thấy gì.",
-                "The alarm uses the phone's current volume. If the phone is muted, you will hear nothing."), 13, a.bad(), BOLD), wide(a, 8));
+        int vol = p.getInt("vol", 70);
+        a.fold("volume", tr("Âm lượng", "Volume"), raise ? tr("Tự kéo lên " + vol + "%", "Set to " + vol + "% by itself") : tr("Theo âm lượng của máy", "The phone's current volume"), false, c -> {
+            a.toggle(c, tr("Tự kéo âm lượng", "Set the volume by itself"), tr("Kêu dù máy đang tắt tiếng, xong trả lại như cũ", "Rings even if muted, then puts it back"),
+                    raise, on -> { p.edit().putBoolean("raise", on).apply(); a.render(); });
+            if (raise) a.slider(c, 10, 100, vol, n -> n + "%", true, v -> p.edit().putInt("vol", v).apply());
+            else note(a, c, tr("Nếu máy đang tắt tiếng, bạn sẽ không nghe thấy gì.", "If the phone is muted, you will hear nothing."), a.bad());
+        });
+        a.fold("fallback", tr("Chuông dự phòng", "Backup alarm sound"), tr("Sau " + Alarms.fallback(a) + " giây không có nhạc", "After " + Alarms.fallback(a) + " seconds without music"), false, c -> {
+            a.slider(c, 2, 24, Alarms.fallback(a) / 5, n -> n * 5 + tr(" giây", " seconds"), false, n -> p.edit().putInt("fallback", n * 5).apply());
+            note(a, c, tr("Nếu Spotify chưa phát, máy dùng chuông mặc định. Spotify lên tiếng sau đó thì chuông tự nhường.",
+                    "If Spotify is not playing, the phone's default sound is used. If Spotify starts later, it takes over."), DIM);
+        });
+        int stop = StopView.chosen(a), snooze = Alarms.snooze(a);
+        String[] ways = StopView.names(), about = StopView.notes();
+        a.fold("stop", tr("Cách tắt báo thức", "How to stop the alarm"), ways[stop], false, c -> {
+            for (int n = 0; n < ways.length; n++) {
+                int i = n;
+                a.choice(c, ways[i], about[i], i == stop, () -> { p.edit().putInt("stop", i).apply(); a.render(); });
+            }
+        });
+        a.fold("snooze", tr("Báo lại", "Snooze"), snooze(snooze), false, c ->
+                a.slider(c, 0, 30, snooze, MusicTab::snooze, false, n -> p.edit().putInt("snooze", n).apply()));
+
+        boolean secure = Preload.secure(a), wifi = Net.auto(a), early = p.getBoolean("preload", true);
+        String ready = !secure ? (wifi ? tr("Tự bật Wi‑Fi", "Turns on Wi‑Fi") : tr("Không tự bật Wi‑Fi", "Does not turn on Wi‑Fi"))
+                : wifi && early ? tr("Tự bật Wi‑Fi, nạp sẵn playlist", "Turns on Wi‑Fi, loads the playlist early") : wifi ? tr("Tự bật Wi‑Fi", "Turns on Wi‑Fi")
+                : early ? tr("Nạp sẵn playlist", "Loads the playlist early") : tr("Đang tắt hết", "All off");
+        a.fold("connect", tr("Chuẩn bị Spotify", "Getting Spotify ready"), ready, false, c -> {
+            a.toggle(c, tr("Tự bật Wi‑Fi", "Turn on Wi‑Fi"), tr("Trước khi reo, nếu máy không có mạng", "Before the alarm, if there is no internet"),
+                    wifi, on -> { p.edit().putBoolean("wifi", on).apply(); a.render(); });
+            note(a, c, tr("Android không cho ứng dụng tự bật dữ liệu di động.", "Android does not let apps turn on mobile data."), DIM);
+            if (!secure) return;             // a locked phone cannot switch playlists, see Preload
+            a.toggle(c, tr("Nạp sẵn playlist", "Load the playlist early"), tr("Lúc đặt báo thức, Spotify hiện lên vài giây", "Spotify shows for a few seconds"),
+                    early, on -> { p.edit().putBoolean("preload", on).apply(); a.render(); });
+            note(a, c, early ? tr("Để báo thức phát đúng playlist khi máy khóa. Nếu sau đó bạn nghe nhạc khác, báo thức sẽ phát từ danh sách nghe sau cùng.",
+                    "So the right playlist plays while the phone is locked. If you play something else afterwards, the alarm shuffles that instead.")
+                    : tr("Khi máy khóa, báo thức sẽ phát từ danh sách bạn nghe gần nhất.", "While the phone is locked, the alarm shuffles whatever you played last."), DIM);
+        });
         a.page.addView(pill(a, tr("Thử báo thức sau 15 giây", "Test the alarm in 15 seconds"), GOLD, ON,
                 v -> a.confirm(System.currentTimeMillis() + 15_000)), wide(a, 20));
     }
+
+    private static void note(MainActivity a, LinearLayout c, String s, int color) { c.addView(text(a, s, 13, color, BOLD), wide(a, 8)); }
+
+    private static String snooze(int n) { return n == 0 ? tr("Không có nút báo lại", "No snooze button") : tr("Sau " + n + " phút", "After " + n + " min"); }
 
     private static String state(JSONObject o) {
         if (o.optString("id").equals(Tester.running)) return tr("Đang thử phát…", "Testing…");

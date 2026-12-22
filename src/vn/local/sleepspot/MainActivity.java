@@ -20,7 +20,7 @@ public class MainActivity extends Activity {
     private static final long MIN = 60_000L;
     /** Sleep lengths offered, in minutes, shortest first: two naps, then 1 to 6 full cycles. */
     private static final int[] LENGTHS = {15, 30, 90, 180, 270, 360, 450, 540};
-    private static final int[] ICONS = {R.drawable.ic_moon, R.drawable.ic_music, R.drawable.ic_palette, R.drawable.ic_tune};
+    private static final int[] ICONS = {R.drawable.ic_moon, R.drawable.ic_alarm, R.drawable.ic_palette, R.drawable.ic_tune};
 
     LinearLayout page, nav;
     private FrameLayout frame;
@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         theme = apply(this);
         super.onCreate(b);
+        Welcome.check(this);
         Clicks.load(this);
         SharedPreferences p = Alarms.prefs(this);
         wakeH = p.getInt("wh", 7); wakeM = p.getInt("wm", 0);
@@ -46,7 +47,18 @@ public class MainActivity extends Activity {
         tab = b != null ? b.getInt("tab") : getIntent().getIntExtra("tab", 0);
         int y = b != null ? b.getInt("y") : getIntent().getIntExtra("y", 0);
         scroll.post(() -> scroll.scrollTo(0, y));
+        if (Welcome.due(this)) welcome = new Welcome(this, frame);
     }
+
+    private Welcome welcome;
+
+    /** All questions answered. Without the permissions the alarm cannot play, so go there next. */
+    void welcomed() {
+        welcome = null;
+        go(SettingsTab.missing(this) ? 3 : 0);
+        Updater.onOpen(this);
+    }
+    @Override public void onBackPressed() { if (welcome == null || !welcome.back()) super.onBackPressed(); }
 
     /** Everything that depends on the theme colours. */
     private void build() {
@@ -67,7 +79,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("tab", tab); b.putInt("y", scroll.getScrollY()); }
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); tab = i.getIntExtra("tab", tab); if (i.hasExtra("y")) scroll.postDelayed(() -> scroll.scrollTo(0, i.getIntExtra("y", 0)), 400); }
-    @Override protected void onResume() { super.onResume(); TestHands.front = this; if (Theme.of(this) != theme || EN != "en".equals(Alarms.prefs(this).getString("lang", "vi"))) { recreate(); return; } render(); h.postDelayed(everyMinute, MIN - System.currentTimeMillis() % MIN + 50); showDemo(); Updater.schedule(this); Preload.restoreVolume(this); Preload.warm(this); Updater.onOpen(this); }
+    @Override protected void onResume() { super.onResume(); TestHands.front = this; if (Theme.of(this) != theme || EN != "en".equals(Alarms.prefs(this).getString("lang", "vi"))) { recreate(); return; } render(); h.postDelayed(everyMinute, MIN - System.currentTimeMillis() % MIN + 50); showDemo(); Updater.schedule(this); Preload.restoreVolume(this); Preload.warm(this); if (welcome == null) Updater.onOpen(this); }
     @Override protected void onPause() { TestHands.front = null; h.removeCallbacks(everyMinute); super.onPause(); }
 
     /** Changes the look or the language with a cross-fade instead of a flash. */
@@ -151,7 +163,7 @@ public class MainActivity extends Activity {
 
     void render() {
         nav.removeAllViews();
-        String[] names = {tr("Ngủ", "Sleep"), tr("Nhạc", "Music"), tr("Giao diện", "Look"), tr("Cài đặt", "Settings")};
+        String[] names = {tr("Ngủ", "Sleep"), tr("Báo thức", "Alarm"), tr("Giao diện", "Look"), tr("Cài đặt", "Settings")};
         for (int i = 0; i < ICONS.length; i++) {
             int n = i, color = i == tab ? GOLD : DIM;
             LinearLayout item = box(this, true);
@@ -492,6 +504,7 @@ public class MainActivity extends Activity {
         s.setContentDescription(name);
         s.setOnCheckedChangeListener((v, x) -> save.accept(x));
         r.addView(s);
+        r.setOnClickListener(v -> s.toggle());      // the whole line, not just the small switch
         c.addView(r, wide(this, 10));
     }
 
@@ -511,7 +524,7 @@ public class MainActivity extends Activity {
                 b.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
             }
             public void onStartTrackingTouch(SeekBar b) {}
-            public void onStopTrackingTouch(SeekBar b) {}
+            public void onStopTrackingTouch(SeekBar b) { b.post(() -> render()); }      // the card shows the value in its heading
         });
         c.addView(s, wide(this, 8));
     }

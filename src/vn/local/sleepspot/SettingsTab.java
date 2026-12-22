@@ -16,6 +16,10 @@ final class SettingsTab {
         SharedPreferences p = Alarms.prefs(a);
         a.title(tr("Cài đặt", "Settings"));
 
+        boolean missing = missing(a);
+        if (missing) access(a);              // nothing works without these, so they come first
+        a.slider(a.panel(tr("Thời gian để chìm vào giấc ngủ", "Time to fall asleep")), 0, 45, p.getInt("fall", 14),
+                n -> n + tr(" phút", " min"), false, v -> p.edit().putInt("fall", v).apply());
         LinearLayout lang = a.panel(tr("Ngôn ngữ", "Language"));
         LinearLayout seg = box(a, false);
         seg.setBackground(round(a, 24, BG));
@@ -28,20 +32,19 @@ final class SettingsTab {
             seg.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
         }
         lang.addView(seg, wide(a, 10));
-
-        a.slider(a.panel(tr("Thời gian để chìm vào giấc ngủ", "Time to fall asleep")), 0, 45, p.getInt("fall", 14),
-                n -> n + tr(" phút", " min"), false, v -> p.edit().putInt("fall", v).apply());
-        sounds(a, p);
-
-        a.fold("permissions", tr("Quyền cần cấp", "Permissions"), missing(a) ? tr("Còn quyền chưa cấp", "Some are missing") : tr("Đã cấp đủ quyền chính", "Main ones granted"), missing(a), c -> permissions(a, c));
+        if (!missing) access(a);
         updates(a, p);
+    }
+
+    private static void access(MainActivity a) {
+        a.fold("permissions", tr("Quyền cần cấp", "Permissions"), missing(a) ? tr("Còn quyền chưa cấp", "Some are missing") : tr("Đã cấp đủ quyền chính", "Main ones granted"), missing(a), c -> permissions(a, c));
     }
 
     private static boolean notifications(MainActivity a) {
         String l = Settings.Secure.getString(a.getContentResolver(), "enabled_notification_listeners");
         return l != null && l.contains(a.getPackageName() + "/");
     }
-    private static boolean missing(MainActivity a) { return !notifications(a) || !Settings.canDrawOverlays(a); }
+    static boolean missing(MainActivity a) { return !notifications(a) || !Settings.canDrawOverlays(a); }
 
     private static void updates(MainActivity a, SharedPreferences p) {
         LinearLayout c = a.panel(tr("Cập nhật", "Updates"));
@@ -64,7 +67,7 @@ final class SettingsTab {
                 null, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me));
     }
 
-    private static void sounds(MainActivity a, SharedPreferences p) {
+    static void sounds(MainActivity a, SharedPreferences p) {
         JSONObject now = Store.find(Clicks.all(a), Clicks.chosen(a));
         a.fold("sounds", tr("Âm thanh khi chọn", "Selection sound"), !Clicks.on(a) || now == null ? tr("Đang tắt", "Off") : Clicks.name(now), false, c -> soundList(a, p, c));
     }

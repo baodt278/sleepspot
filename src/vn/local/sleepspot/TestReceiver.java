@@ -18,6 +18,7 @@ public class TestReceiver extends BroadcastReceiver {
         else if ("TOUCH".equals(i.getAction())) TestHands.stopButton(i.getIntExtra("from", 0) / 100f, i.getIntExtra("to", 100) / 100f, i.getIntExtra("ms", 500));
         else if ("SOLVE".equals(i.getAction())) TestHands.solve(i.getBooleanExtra("right", true));
         else if ("PRESS".equals(i.getAction())) TestHands.press(i.getStringExtra("text"));
+        else if ("BACK".equals(i.getAction())) { if (TestHands.front != null) TestHands.front.onBackPressed(); }
         else if ("DRAG".equals(i.getAction())) TestHands.drag();
         else if ("PREVIEW".equals(i.getAction())) RingActivity.preview(c);
         else if ("INSTALL".equals(i.getAction())) Updater.install(c);

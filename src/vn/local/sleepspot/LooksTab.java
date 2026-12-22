@@ -18,18 +18,6 @@ final class LooksTab {
         a.head(tr("Ứng dụng", "App"));
         String[] faces = ClockFace.names(), pats = patterns();
         int clock = p.getInt("clock", 0);
-        a.fold("clock", tr("Đồng hồ", "Clock"), faces[clock], true, c -> clocks(a, c, 0, clock, i -> { p.edit().putInt("clock", i).apply(); a.render(); }));
-        a.fold("pattern", tr("Họa tiết trên thẻ", "Card pattern"), pats[a.pattern()], false, c ->
-                grid(a, c, pats.length, i -> tile(a, pats[i], BG, TEXT, i == a.pattern(), sample(a, a.theme.sleep, i),
-                        v -> { p.edit().putInt("pattern", i).apply(); a.render(); })));
-        int press = p.getInt("press", Press.SINK);
-        String[] effects = Press.names();
-        a.fold("press", tr("Hiệu ứng nút bấm", "Button effect"), effects[press], false, c -> {
-            for (int n = 0; n < effects.length; n++) {
-                int i = n;
-                a.choice(c, effects[i], "", i == press, () -> { p.edit().putInt("press", i).apply(); a.render(); });
-            }
-        });
         for (boolean light : new boolean[]{false, true}) {
             List<Theme> l = new ArrayList<>();
             for (Theme t : Theme.ALL) if (t.light == light) l.add(t);
@@ -41,19 +29,26 @@ final class LooksTab {
                                 v -> { p.edit().putString("theme", t.id).apply(); a.swap(); });
                     }));
         }
+        a.fold("clock", tr("Đồng hồ", "Clock"), faces[clock], false, c -> clocks(a, c, 0, clock, i -> { p.edit().putInt("clock", i).apply(); a.render(); }));
+        a.fold("pattern", tr("Họa tiết trên thẻ", "Card pattern"), pats[a.pattern()], false, c ->
+                grid(a, c, pats.length, i -> tile(a, pats[i], BG, TEXT, i == a.pattern(), sample(a, a.theme.sleep, i),
+                        v -> { p.edit().putInt("pattern", i).apply(); a.render(); })));
+
+        a.head(tr("Khi chạm", "Touch"));
+        int press = p.getInt("press", Press.SINK);
+        String[] effects = Press.names();
+        a.fold("press", tr("Hiệu ứng nút bấm", "Button effect"), effects[press], false, c -> {
+            for (int n = 0; n < effects.length; n++) {
+                int i = n;
+                a.choice(c, effects[i], "", i == press, () -> { p.edit().putInt("press", i).apply(); a.render(); });
+            }
+        });
+        SettingsTab.sounds(a, p);
 
         a.head(tr("Màn hình báo thức", "Alarm screen"));
         a.page.addView(pill(a, tr("Xem trước", "Preview"), GOLD, ON, v -> RingActivity.preview(a)), wide(a, 12));
-        int back = p.getInt("ringBack", 0), pat = p.getInt("ringPattern", 0), face = p.getInt("ringClock", -1), snooze = Alarms.snooze(a);
+        int back = p.getInt("ringBack", 0), pat = p.getInt("ringPattern", 0), face = p.getInt("ringClock", -1);
         String[] backs = RingLook.names();
-        int stop = StopView.chosen(a);
-        String[] ways = StopView.names(), about = StopView.notes();
-        a.fold("stop", tr("Cách tắt báo thức", "How to stop the alarm"), ways[stop], true, c -> {
-            for (int n = 0; n < ways.length; n++) {
-                int i = n;
-                a.choice(c, ways[i], about[i], i == stop, () -> { p.edit().putInt("stop", i).apply(); a.render(); });
-            }
-        });
         a.fold("ringBack", tr("Màu nền", "Background"), backs[back], false, c -> grid(a, c, backs.length, i -> {
             View v = new View(a);
             v.setBackground(round(a, 14, RingLook.colors(a.theme, i)));
@@ -80,11 +75,7 @@ final class LooksTab {
             a.toggle(c, tr("Hình mặt trăng", "Moon picture"), "", p.getBoolean("ringMoon", true), on -> p.edit().putBoolean("ringMoon", on).apply());
             a.toggle(c, tr("Tên bài hát", "Song name"), "", p.getBoolean("ringSong", true), on -> p.edit().putBoolean("ringSong", on).apply());
         });
-        a.fold("snooze", tr("Báo lại", "Snooze"), snooze(snooze), false, c ->
-                a.slider(c, 0, 30, snooze, LooksTab::snooze, false, n -> p.edit().putInt("snooze", n).apply()));
     }
-
-    private static String snooze(int n) { return n == 0 ? tr("Không có nút báo lại", "No snooze button") : tr("Sau " + n + " phút", "After " + n + " min"); }
 
     /** Clock styles; from = -1 adds a first choice that follows the app's clock. */
     private static void clocks(MainActivity a, LinearLayout c, int from, int chosen, IntConsumer pick) {
