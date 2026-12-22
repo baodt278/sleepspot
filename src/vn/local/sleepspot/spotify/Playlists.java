@@ -9,7 +9,7 @@ import org.json.*;
 import vn.local.sleepspot.core.SpotifyLink;
 import vn.local.sleepspot.data.*;
 
-/** The user's playlists. Fields: id (spotify: URI), name, on, state, info. */
+/** The user's playlists. Fields: id (spotify: URI), name, on, state, info, cover (its picture, when one was picked). */
 public final class Playlists {
     /** state: "" never checked, link = link exists, dead = link not found, played = really played, silent = did not play */
     public static final String KEY = "playlists";

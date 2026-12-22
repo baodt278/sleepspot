@@ -14,7 +14,7 @@ import java.util.List;
 import vn.local.sleepspot.R;
 import vn.local.sleepspot.core.*;
 import vn.local.sleepspot.data.*;
-import vn.local.sleepspot.ui.widget.RingLook;
+import vn.local.sleepspot.ui.widget.*;
 import vn.local.sleepspot.weather.*;
 
 /** The weather on the alarm screen: the switch, where the user lives, and the piece that shows it. */
@@ -30,7 +30,7 @@ final class WeatherCard {
         a.fold("weather", tr("weather.title"), on ? place(a) : tr("weather.off"), c -> {
             if (on) {
                 FrameLayout f = new FrameLayout(a);
-                f.setBackground(card(a, 0, RingLook.colors(a.theme, Prefs.RING_BACK.get(a))));
+                f.setBackground(card(a, RingLook.scene("weather", Forecast.at(a, System.currentTimeMillis())), RingLook.colors(a.theme, Prefs.RING_BACK.get(a)), Motion.MIDDLE));
                 f.setPadding(dp(a, 12), dp(a, 18), dp(a, 12), dp(a, 18));
                 Weather.Now now = Forecast.at(a, System.currentTimeMillis());
                 View v = now == null ? Screen.center(text(a, tr("weather.waiting"), 15, WHITE, BOLD)) : row(a, now);

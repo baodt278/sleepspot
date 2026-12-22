@@ -20,7 +20,7 @@ final class KeyPicker extends TimeInput {
         super(c);
         setOrientation(VERTICAL);
         first = new int[]{hour, minute};
-        show = text(c, "", 56, TEXT, LIGHT);
+        show = text(c, "", 44, TEXT, BOLD);
         show.setGravity(Gravity.CENTER);
         show.setFontFeatureSettings("tnum");
         addView(show, new LayoutParams(-1, -2));

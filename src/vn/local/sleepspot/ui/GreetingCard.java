@@ -12,7 +12,8 @@ import java.util.function.Consumer;
 import vn.local.sleepspot.R;
 import vn.local.sleepspot.core.Greeting;
 import vn.local.sleepspot.data.Prefs;
-import vn.local.sleepspot.ui.widget.RingLook;
+import vn.local.sleepspot.ui.widget.*;
+import vn.local.sleepspot.weather.Forecast;
 
 /** What the alarm screen says: a new greeting every time, a ready-made one, or the user's own words. */
 final class GreetingCard {
@@ -30,10 +31,15 @@ final class GreetingCard {
 
             Consumer<String> pick = id -> { Prefs.RING_HELLO.set(a, id); a.render(); };
             if (random) c.addView(a.small(tr("look.greeting_another"), v -> say.accept(RingLook.greeting(a, random()))), wide(a, 10));
-            Tiles.line(a, c, tr("look.greeting_random"), tr("look.greeting_random_note"), random, () -> pick.accept(Greeting.RANDOM));
             boolean written = RingLook.written(a);
-            Tiles.line(a, c, tr("look.greeting_own"), written ? tr("look.greeting_own_edit", RingLook.own(a)[0]) : tr("look.greeting_own_note"), own, () -> write(a));
-            for (String id : Greeting.all()) Tiles.line(a, c, tr("hello." + id), tr("hello." + id + "_note"), id.equals(now), () -> pick.accept(id));
+            List<String> ids = new ArrayList<>(Arrays.asList(Greeting.RANDOM, Greeting.OWN));
+            ids.addAll(Greeting.all());
+            Tiles.options(a, c, R.drawable.ic_edit, tr("look.ring_text"), ids.size(), ids.indexOf(now), i -> {
+                String id = ids.get(i);
+                if (i == 0) return tile(a, tr("look.greeting_random"), "?", random, () -> pick.accept(id));
+                if (i == 1) return tile(a, tr("look.greeting_own"), written ? RingLook.own(a)[0] : tr("look.greeting_own_note"), own, () -> write(a));
+                return tile(a, tr("hello." + id + "_note"), tr("hello." + id), id.equals(now), () -> pick.accept(id));
+            });
         });
 
         LinearLayout c = box(a, true);
@@ -42,6 +48,16 @@ final class GreetingCard {
         a.toggle(c, R.drawable.ic_music, tr("look.song_name"), tr("look.song_name_note"), Prefs.RING_SONG.get(a), on -> Prefs.RING_SONG.set(a, on));
         a.page.addView(c, wide(a, 16));
     }
+
+    private static View tile(Screen a, String name, String says, boolean on, Runnable pick) {
+        TextView t = Screen.center(text(a, says, says.length() < 2 ? 30 : 14, WHITE, BOLD));
+        t.setMaxLines(3);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        t.setPadding(dp(a, 8), dp(a, 4), dp(a, 8), dp(a, 4));
+        t.setBackground(card(a, scene(a), RingLook.colors(a.theme, Prefs.RING_BACK.get(a)), Motion.MIDDLE));
+        return Tiles.tile(a, name, BG, TEXT, on, Tiles.high(a, t, 84), pick);
+    }
+    private static String scene(Screen a) { return RingLook.scene(a, Forecast.at(a, System.currentTimeMillis())); }
 
     /** The user's own words. Nothing is kept until they are saved; saving nothing goes back to the usual greeting. */
     static void write(Screen a) {
@@ -79,7 +95,7 @@ final class GreetingCard {
     /** The words as they look on the alarm screen; the answer changes them. */
     private static Consumer<String[]> sample(Screen a, LinearLayout c, float top) {
         LinearLayout show = box(a, true);
-        show.setBackground(card(a, RingLook.pattern(a), RingLook.colors(a.theme, Prefs.RING_BACK.get(a))));
+        show.setBackground(card(a, scene(a), RingLook.colors(a.theme, Prefs.RING_BACK.get(a)), Motion.MIDDLE));
         show.setPadding(dp(a, 16), dp(a, 20), dp(a, 16), dp(a, 20));
         TextView big = Screen.center(text(a, "", 19, WHITE, BOLD)), small = Screen.center(text(a, "", 14, 0xD9FFFFFF, BOLD));
         show.addView(big, wide(a, 0));

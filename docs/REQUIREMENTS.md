@@ -18,7 +18,7 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | R10 | Tự bật Wi‑Fi trước báo thức nếu không có mạng (mặc định tắt); báo trước khi máy đang mất mạng | 2.2.2 |
 | R11 | Báo lại sau 1 đến 30 phút, hoặc không có nút báo lại | 2.1 |
 | R12 | Năm cách tắt: chạm, vuốt, giữ, chạm 10 lần, giải toán | 2.2 |
-| R13 | Bộ màu, kiểu đồng hồ, họa tiết; màn hình báo thức chỉnh riêng, có xem trước | 2.1 |
+| R13 | Bộ màu, 16 kiểu đồng hồ, hình động trên thẻ; màn hình báo thức chỉnh riêng, có xem trước | 2.1, đồng hồ và hình động từ 2.7 |
 | R14 | Hiệu ứng nút bấm và âm thanh khi chọn; thêm được âm thanh riêng dưới 3 giây | 2.1, 2.2 |
 | R15 | Tiếng Việt và tiếng Anh; mỗi ngôn ngữ là một ô có lời chào riêng, thêm ngôn ngữ chỉ bằng một file, câu chưa dịch hiện tiếng Anh | 2.1, một file mỗi ngôn ngữ từ 2.4 |
 | R16 | Tự tìm và tải bản mới từ GitHub mỗi lần mở ứng dụng và vài lần mỗi ngày ở chế độ nền; thẻ báo bản mới nằm đầu trang cho đến khi cài; người dùng chạm để cài | 2.1, mỗi lần mở từ 2.5 |
@@ -30,6 +30,9 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | R22 | Mỗi lựa chọn trong cài đặt cho thấy nó làm gì: cách tắt, hiệu ứng nút, âm thanh, cỡ đồng hồ đều có hình hoặc chạy thử tại chỗ | 2.5 |
 | R23 | Hình nền động cho màn hình báo thức, chọn từ các ô chạy thử tại chỗ, hoặc đổi theo thời tiết; đứng yên khi máy tắt hiệu ứng | 2.6 |
 | R24 | Màn hình báo thức hiện thời tiết lúc reo, nhiệt độ 12 giờ tới và một lời nhắc; mặc định tắt. Chọn nơi bằng cách gõ tên hoặc dùng vị trí của máy; có lựa chọn mở sẵn trang bật vị trí. Dữ liệu được lưu sẵn cho lúc mất mạng và không bao giờ làm chậm báo thức | 2.6 |
+| R25 | Phần có hơn 4 lựa chọn xếp thành dải trượt ngang, mở ra là thấy ngay ô đang chọn; có thanh kéo và nút xem tất cả trong bảng cuộn dọc. Vuốt chéo luôn cuộn trang. Gợi ý giờ ở tab Ngủ vẫn xếp dọc | 2.7 |
+| R26 | Thẻ và đồng hồ chuyển động 60 hình mỗi giây, giờ trên thẻ luôn dễ đọc; phần khuất khỏi màn hình thì không dựng và không vẽ, máy tắt hiệu ứng thì đứng yên | 2.7 |
+| R27 | Mỗi playlist có một hình động: chia ngẫu nhiên, 12 playlist liền nhau không trùng hình, giữ nguyên khi thêm playlist mới; đổi được cả loạt hoặc chọn riêng từng cái | 2.7 |
 
 ## Ràng buộc
 

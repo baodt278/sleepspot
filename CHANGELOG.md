@@ -1,5 +1,18 @@
 # Nhật ký thay đổi
 
+## 2.7
+
+- Mọi thẻ đều chuyển động: 17 hình động cho thẻ, thay cho họa tiết đứng yên; chọn một hình hoặc cho đổi theo thời tiết (R13, R26).
+- Chạy đủ 60 hình mỗi giây; chỉ dựng và vẽ phần đang nhìn thấy (R26).
+- Thêm 8 kiểu đồng hồ, thành 16 kiểu; kim quay liền mạch, số đổi êm (R13).
+- 16 hình động cho playlist: mỗi playlist tự nhận một hình, đổi ngẫu nhiên cả loạt bằng một nút hoặc tự chọn trong "Sửa playlist" (R27).
+- Phần nào nhiều lựa chọn thì xếp thành dải trượt ngang, có thanh kéo và nút "Xem tất cả" (R25).
+- Vuốt chéo thì cuộn trang, chỉ vuốt gần ngang mới trượt dải (R25). Bật tắt playlist không còn khựng (R26).
+- Thẻ giờ ở tab Ngủ to hơn (R13).
+- Hình trên thẻ nhạt đi ở phía có chữ để giờ luôn dễ đọc (R26).
+- Âm lượng, thời gian chờ và cỡ đồng hồ hiện trong bong bóng chạy theo vạch đang kéo; số to ở mọi màn dùng chung một kiểu chữ đậm (R20, R22).
+- Viết lại những câu khó hiểu, như dòng nói về thời gian chìm vào giấc ngủ (R15).
+
 ## 2.6
 
 - Hình nền động cho màn hình báo thức: 9 kiểu, hoặc đổi theo thời tiết (R23).

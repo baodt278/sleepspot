@@ -15,7 +15,7 @@ final class StepPicker extends TimeInput {
         super(c);
         value = new int[]{hour, minute};
         column(0, 24, tr("picker.hour_up"), tr("picker.hour_down"));
-        TextView colon = text(c, ":", 48, GOLD, LIGHT);
+        TextView colon = text(c, ":", 34, GOLD, BOLD);
         colon.setGravity(Gravity.CENTER);
         addView(colon, new LayoutParams(dp(c, 32), -2));
         column(1, 60, tr("picker.minute_up"), tr("picker.minute_down"));
@@ -27,11 +27,11 @@ final class StepPicker extends TimeInput {
     private void column(int which, int count, String up, String down) {
         Context c = getContext();
         LinearLayout l = box(c, true);
-        TextView n = text(c, two(value[which]), 60, TEXT, LIGHT);
+        TextView n = text(c, two(value[which]), 44, TEXT, BOLD);
         n.setGravity(Gravity.CENTER);
         n.setFontFeatureSettings("tnum");
         l.addView(button("+", up, () -> step(n, which, count, 1)), new LayoutParams(-1, dp(c, 56)));
-        l.addView(n, new LayoutParams(-1, dp(c, 92)));
+        l.addView(n, new LayoutParams(-1, dp(c, 72)));
         l.addView(button("−", down, () -> step(n, which, count, -1)), new LayoutParams(-1, dp(c, 56)));
         addView(l, new LayoutParams(dp(c, 118), -2));
     }

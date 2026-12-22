@@ -76,7 +76,7 @@ public class RingScreen extends Activity implements Ringing.Screen {
         now.setPadding(dp(this, 16), dp(this, 16), dp(this, 18), dp(this, 16));
         FrameLayout spot = new FrameLayout(this);
         spot.setBackground(round(this, 24, 0x33FFFFFF));
-        spot.addView(icon(this, R.drawable.ic_music, WHITE, 24), new FrameLayout.LayoutParams(dp(this, 24), dp(this, 24), Gravity.CENTER));
+        spot.addView(new Cover(this, "bars", 0, true), new FrameLayout.LayoutParams(-1, -1));
         now.addView(spot, new LinearLayout.LayoutParams(dp(this, 48), dp(this, 48)));
         LinearLayout names = box(this, true);
         names.setPadding(dp(this, 16), 0, 0, 0);
@@ -97,9 +97,8 @@ public class RingScreen extends Activity implements Ringing.Screen {
         getWindow().setNavigationBarColor(bg[2]);
         getWindow().getDecorView().setSystemUiVisibility(0);
         FrameLayout all = new FrameLayout(this);
-        all.setBackground(RingLook.background(this, t));
-        String scene = RingLook.scene(this, null);
-        if (!scene.isEmpty()) all.addView(motion = new Motion(this, scene, 0));
+        motion = new Motion(this, RingLook.scene(this, (Weather.Now) null), 0);
+        all.setBackground(RingLook.background(this, t, motion));
         all.addView(l);
         setContentView(all);
         refresh();
@@ -125,7 +124,7 @@ public class RingScreen extends Activity implements Ringing.Screen {
         artist.setVisibility(s.length > 1 ? View.VISIBLE : View.GONE);
 
         Weather.Now now = Forecast.at(this, System.currentTimeMillis());
-        if (motion != null) motion.scene(RingLook.scene(this, now));
+        motion.scene(RingLook.scene(this, now));
         weather.removeAllViews();
         if (now != null && Prefs.WEATHER.get(this)) weather.addView(WeatherCard.row(this, now));
         weather.setVisibility(weather.getChildCount() > 0 ? View.VISIBLE : View.GONE);

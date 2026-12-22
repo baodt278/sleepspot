@@ -58,7 +58,8 @@ final class SleepTab {
         a.page.addView(clock, wide(a, 16));
 
         if (wakeMode) a.page.addView(pill(a, R.drawable.ic_alarm, tr("sleep.set_alarm_for", SleepPlan.clock(wake)), GOLD, ON, v -> AlarmSheets.confirm(a, wake, 0)), wide(a, 18));
-        a.page.addView(text(a, wakeMode ? tr("sleep.list_bed", fall) : tr("sleep.list_wake", fall), 15, DIM, BOLD), wide(a, 28));
+        a.page.addView(text(a, wakeMode ? tr("sleep.list_bed") : tr("sleep.list_wake"), 18, TEXT, BOLD), wide(a, 28));
+        if (fall > 0) a.page.addView(text(a, tr("sleep.list_note", fall), 13, DIM, BOLD), wide(a, 2));
 
         List<SleepPlan.Choice> choices = wakeMode ? SleepPlan.bedtimes(wake, fall, now) : SleepPlan.wakeTimes(bed == 0 ? now : bed, fall);
         for (SleepPlan.Choice c : choices) card(c, wakeMode ? wake : c.at, wakeMode ? c.at : bed);
@@ -69,7 +70,7 @@ final class SleepTab {
     private void active(long at) {
         long now = System.currentTimeMillis();
         LinearLayout c = box(a, true), top = box(a, false), row = box(a, false);
-        c.setBackground(Ui.card(a, Prefs.PATTERN.get(a), a.cardColors()));
+        c.setBackground(Ui.card(a, Ui.scene(a), a.cardColors(), Motion.LEFT));
         c.setPadding(dp(a, 16), dp(a, 16), dp(a, 16), dp(a, 18));
         top.addView(Tiles.badge(a, R.drawable.ic_alarm, 0x33FFFFFF, WHITE));
         LinearLayout says = box(a, true);
@@ -77,7 +78,7 @@ final class SleepTab {
         says.addView(text(a, tr("sleep.time_left", SleepPlan.left(at, now)), 13, SOFT, BOLD));
         top.addView(says, new LinearLayout.LayoutParams(0, -2, 1));
         c.addView(top, wide(a, 0));
-        row.addView(text(a, SleepPlan.clock(at), 52, WHITE, LIGHT), new LinearLayout.LayoutParams(0, -2, 1));
+        row.addView(text(a, SleepPlan.clock(at), 44, WHITE, BOLD), new LinearLayout.LayoutParams(0, -2, 1));
         row.addView(pill(a, tr("sleep.cancel"), 0x33FFFFFF, WHITE, v -> { Alarms.cancel(a); Preload.stop(a); a.render(); }));
         c.addView(row, wide(a, 6));
         cycles(c, SleepPlan.asleep(now, Prefs.FALL_ASLEEP.get(a), at), 8);
@@ -100,9 +101,9 @@ final class SleepTab {
 
     private void cycles(LinearLayout c, int asleep, float top) {
         CycleBar bar = new CycleBar(a);
-        bar.set(asleep);
+        if (a.fresh) bar.grow(asleep); else bar.set(asleep);
         LinearLayout.LayoutParams p = wide(a, top);
-        p.height = dp(a, 6);
+        p.height = dp(a, 7);
         c.addView(bar, p);
     }
 
@@ -120,29 +121,34 @@ final class SleepTab {
     /** One suggestion; a tap offers to set the alarm. */
     private void card(SleepPlan.Choice choice, long alarm, long bedtime) {
         LinearLayout card = box(a, true), c = box(a, false);
-        card.setBackground(Ui.card(a, Prefs.PATTERN.get(a), a.cardColors()));
-        card.setPadding(dp(a, 18), dp(a, 14), dp(a, 14), dp(a, 16));
+        card.setBackground(Ui.card(a, Ui.scene(a), a.cardColors(), Motion.LEFT));
+        card.setPadding(dp(a, 20), dp(a, 18), dp(a, 18), dp(a, 20));
         card.addView(c, wide(a, 0));
         LinearLayout left = box(a, true);
-        left.addView(text(a, SleepPlan.clock(choice.at), 34, WHITE, BOLD));
-        left.addView(text(a, SleepPlan.length(choice.minutes), 14, SOFT, BOLD));
+        LinearLayout first = box(a, false);
+        first.addView(text(a, SleepPlan.clock(choice.at), 42, WHITE, BOLD));
+        left.addView(first);
+        left.addView(text(a, SleepPlan.length(choice.minutes), 16, SOFT, BOLD));
         c.addView(left, new LinearLayout.LayoutParams(0, -2, 1));
         String label = choice.nap() ? tr("sleep.nap") : choice.recommended() ? tr("sleep.recommended") : null;
         if (label != null) {
-            TextView tag = text(a, label, 12, 0xFF1A1A2E, BOLD);
+            TextView tag = text(a, label, 13, 0xFF1A1A2E, BOLD);
             tag.setBackground(round(a, 12, a.theme.light ? WHITE : GOLD));
             tag.setPadding(dp(a, 10), dp(a, 4), dp(a, 10), dp(a, 4));
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
-            p.rightMargin = dp(a, 14);
-            c.addView(tag, p);
+            p.leftMargin = dp(a, 12);
+            first.addView(tag, p);
         }
         View go = Tiles.badge(a, R.drawable.ic_alarm, 0x33FFFFFF, WHITE);
-        ((LinearLayout.LayoutParams) go.getLayoutParams()).rightMargin = 0;
+        LinearLayout.LayoutParams gp = (LinearLayout.LayoutParams) go.getLayoutParams();
+        gp.rightMargin = 0;
+        gp.width = gp.height = dp(a, 48);
+        go.setBackground(round(a, 24, 0x33FFFFFF));
         c.addView(go);
-        cycles(card, choice.minutes, 10);
+        cycles(card, choice.minutes, 14);
         card.setOnClickListener(v -> AlarmSheets.confirm(a, alarm, bedtime));
         Press.on(card);
-        a.page.addView(card, wide(a, 10));
+        a.page.addView(card, wide(a, 12));
     }
 
     /** Asks for the bedtime, or for the wake-up time. */

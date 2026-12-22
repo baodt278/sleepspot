@@ -86,7 +86,7 @@ final class Welcome {
         LinearLayout.LayoutParams p = wide(a, 24);
         p.height = 0; p.weight = 1;         // all the room there is; it scrolls when there are many
         l.addView(s, p);
-        LanguageList.show(s, list);
+        Tiles.show(s, list);
         l.addView(answer(tr("welcome.next"), true, this::next), wide(a, 20));
     }
 
@@ -104,7 +104,7 @@ final class Welcome {
         Tiles.grid(a, l, 2, i -> {
             boolean yes = i == 0;
             FrameLayout f = Tiles.high(a, new FrameLayout(a), 84);
-            f.setBackground(card(a, 0, yes ? a.theme.ring : new int[]{BG, BG}));
+            f.setBackground(card(a, yes ? "stars" : "plain", yes ? a.theme.ring : new int[]{BG, BG}));
             f.addView(icon(a, yes ? R.drawable.ic_check : R.drawable.ic_close, yes ? WHITE : DIM, 40), new FrameLayout.LayoutParams(dp(a, 40), dp(a, 40), Gravity.CENTER));
             return Tiles.tile(a, yes ? tr("welcome.yes") : tr("welcome.no"), CARD, TEXT, key.get(a) == yes, f, () -> { key.save(a, yes); next(); });
         });

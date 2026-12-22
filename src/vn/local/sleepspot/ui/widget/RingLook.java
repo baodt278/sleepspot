@@ -20,18 +20,15 @@ public final class RingLook {
 
     public static int[] colors(Theme t, int n) { return n == 0 ? t.ring : BACKS[n - 1]; }
 
-    public static Drawable background(Context c, Theme t) {
-        return new LayerDrawable(new Drawable[]{new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, colors(t, Prefs.RING_BACK.get(c))), new Pattern(pattern(c), Ui.dp(c, 1), 0)});
+    public static Drawable background(Context c, Theme t, Motion m) {
+        return new LayerDrawable(new Drawable[]{new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, colors(t, Prefs.RING_BACK.get(c))), m});
     }
 
-    /** The still pattern; none under a moving one. */
-    public static int pattern(Context c) { return Prefs.RING_MOTION.get(c).isEmpty() ? Prefs.RING_PATTERN.get(c) : 0; }
-
-    /** What moves behind everything, for the choice "weather" what fits the sky; "" if nothing does. now may be null. */
-    public static String scene(Context c, Weather.Now now) {
-        String id = Prefs.RING_MOTION.get(c);
-        return !id.equals("weather") ? id : now == null ? "clouds" : Weather.scene(now.sky, now.night);
-    }
+    /** The moving picture that was chosen; it can be "weather". */
+    public static String motion(Context c) { return Motion.chosen(Prefs.RING_MOTION.get(c), Prefs.RING_PATTERN.get(c)); }
+    /** What to show for it now; for "weather" what fits the sky. now may be null. */
+    public static String scene(String id, Weather.Now now) { return !id.equals("weather") ? id : now == null ? "clouds" : Weather.scene(now.sky, now.night); }
+    public static String scene(Context c, Weather.Now now) { return scene(motion(c), now); }
 
     /** Greeting and the line under it, for what was saved in RING_HELLO; random is what to show if that says so. */
     public static String[] greeting(Context c, String random) {

@@ -18,10 +18,12 @@ import vn.local.sleepspot.ui.widget.*;
 abstract class Screen extends Activity {
     static final int SLEEP = 0, ALARM = 1, LOOKS = 2, SETTINGS = 3;
 
+    private static final int KEPT = 24;               // moving pictures a card can have, at most: see Motion.keep
     LinearLayout page;
     int tab;
     String picked = "";               // name of what was just chosen, so its new view plays the press effect
     Theme theme;
+    boolean fresh;                    // the page is new and not just drawn again: its pieces come in one by one
 
     /** Draws the open tab again. */
     abstract void render();
@@ -49,29 +51,35 @@ abstract class Screen extends Activity {
         return c;
     }
 
-    /** A card whose contents fold away; it remembers whether it was open. */
-    void fold(String key, String name, String now, Consumer<LinearLayout> fill) { fold(key, name, now, false, fill); }
-    void fold(String key, String name, String now, boolean openAtFirst, Consumer<LinearLayout> fill) {
+    private static final java.util.Map<String, Integer> TALL = new java.util.HashMap<>();      // how high the inside of each card was
+    /** A card whose contents fold away; it remembers whether it was open. Returns the line with what is set now. */
+    TextView fold(String key, String name, String now, Consumer<LinearLayout> fill) { return fold(key, name, now, false, fill); }
+    TextView fold(String key, String name, String now, boolean openAtFirst, Consumer<LinearLayout> fill) {
         Prefs.Key<Boolean> saved = Prefs.open(key, openAtFirst);
         boolean[] open = {saved.get(this)};
-        LinearLayout c = box(this, true), head = box(this, false), body = box(this, true);
+        LinearLayout c = box(this, true), head = box(this, false);
+        Later body = new Later(this);
         c.setBackground(round(this, 20, CARD));
         head.setBackground(round(this, 20, CARD));
         head.setPadding(dp(this, 14), dp(this, 14), dp(this, 14), dp(this, 14));
         head.setMinimumHeight(dp(this, 64));
         head.addView(Tiles.badge(this, Tiles.ICONS.get(key), BG, GOLD));
-        head.addView(label(name, now, DIM), new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout says = label(name, now, DIM);
+        head.addView(says, new LinearLayout.LayoutParams(0, -2, 1));
         ImageView arrow = icon(this, R.drawable.ic_expand, DIM, 26);
         arrow.setRotation(open[0] ? 180 : 0);
         head.addView(arrow);
         body.setPadding(dp(this, 18), 0, dp(this, 18), dp(this, 18));
         body.setVisibility(open[0] ? View.VISIBLE : View.GONE);
-        if (open[0]) fill.accept(body);
+        int number = Motion.keep(KEPT);
+        Consumer<LinearLayout> make = b -> Motion.with(number, () -> { fill.accept(b); return null; });
+        body.addOnLayoutChangeListener((v, l, t, right, b, l0, t0, r0, b0) -> { if (body.tall() > 0) TALL.put(key, body.tall()); });
+        if (open[0]) body.fill(TALL.getOrDefault(key, 0), make);
         head.setContentDescription(name + ", " + now + ", " + (open[0] ? tr("app.expanded") : tr("app.collapsed")));
         head.setOnClickListener(v -> {
             open[0] = !open[0];
             saved.set(this, open[0]);
-            if (open[0] && body.getChildCount() == 0) fill.accept(body);
+            if (open[0]) { body.removeAllViews(); body.fill(0, make); Enter.play(body); }
             head.setContentDescription(name + ", " + now + ", " + (open[0] ? tr("app.expanded") : tr("app.collapsed")));
             TransitionManager.beginDelayedTransition(page, new TransitionSet().addTransition(new ChangeBounds())
                     .addTransition(new Fade()).setDuration(240));
@@ -81,6 +89,7 @@ abstract class Screen extends Activity {
         c.addView(head);
         c.addView(body);
         page.addView(c, wide(this, 16));
+        return (TextView) says.getChildAt(1);
     }
 
     /** Small heading between groups of cards. */
@@ -100,13 +109,11 @@ abstract class Screen extends Activity {
         c.addView(r, wide(this, 12));
     }
 
-    /** A big value over a ruler to pull; save runs on every step. */
+    /** A ruler to pull with the value above it; save runs on every step. */
     void ruler(LinearLayout c, String name, int min, int max, int step, int value, IntFunction<String> show, IntConsumer save) {
-        TextView v = center(text(this, show.apply(value), 30, GOLD, LIGHT));
-        c.addView(v, wide(this, 6));
-        LinearLayout.LayoutParams p = wide(this, 10);
-        p.height = dp(this, 56);
-        c.addView(new Ticks(this, name, min, max, step, value, n -> { v.setText(show.apply(n)); save.accept(n); }, this::render), p);
+        LinearLayout.LayoutParams p = wide(this, 8);
+        p.height = dp(this, 50 + Ticks.HEAD);
+        c.addView(new Ticks(this, name, min, max, step, value, show, save, this::render), p);
     }
 
     // ---- inside a card or a sheet ----
@@ -159,6 +166,7 @@ abstract class Screen extends Activity {
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(CARD); bg.setCornerRadius(dp(this, 28));
         content.setBackground(bg);
+        Enter.with(content);
         Dialog d = new Dialog(this);
         TestHands.sheet = d;
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);

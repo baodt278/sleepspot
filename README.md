@@ -22,8 +22,8 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 - **Tự kéo âm lượng** khi reo dù máy đang tắt tiếng, xong trả lại như cũ. Tắt được.
 - **Tự bật Wi‑Fi** trước báo thức nếu máy không có mạng (tùy chọn, mặc định tắt).
 - **Năm cách chọn giờ**: bánh răng, cuộn phẳng, mặt đồng hồ, nút cộng trừ hoặc bàn phím số.
-- **Giao diện**: 20 bộ màu, 8 kiểu đồng hồ, 14 họa tiết.
-- **Màn hình báo thức tùy chỉnh được**: màu nền, họa tiết hoặc hình nền động, kiểu và cỡ đồng hồ. Lời chào ngẫu nhiên mỗi lần reo, chọn câu có sẵn hoặc tự viết. Có nút xem trước.
+- **Giao diện**: 20 bộ màu, 16 kiểu đồng hồ, 17 hình động trên thẻ.
+- **Màn hình báo thức tùy chỉnh được**: màu nền, hình nền động hoặc hình theo thời tiết, kiểu và cỡ đồng hồ. Lời chào ngẫu nhiên mỗi lần reo, chọn câu có sẵn hoặc tự viết. Có nút xem trước.
 - **Thời tiết khi thức dậy** (tùy chọn): nhiệt độ, có cần mang ô không, hình nền đổi theo trời. Gõ nơi bạn ở hoặc dùng vị trí của máy.
 - **Nhiều cách tắt báo thức**: chạm, vuốt, giữ 2 giây, chạm 10 lần hoặc giải toán.
 - **Hiệu ứng khi bấm nút**: lún xuống, nảy, lắc, mờ đi, hoặc tắt hẳn.
@@ -62,7 +62,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 
 <p>
 <img src="docs/en_sleep.png" width="24%" alt="Sleep tab, light theme">
-<img src="docs/en_patterns.png" width="24%" alt="Card patterns">
+<img src="docs/en_patterns.png" width="24%" alt="Moving pictures for the cards">
 <img src="docs/en_ringback.png" width="24%" alt="Greetings on the alarm screen">
 <img src="docs/en_ring.png" width="24%" alt="Alarm screen">
 </p>
@@ -76,8 +76,8 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 - **Sets the volume by itself** while ringing, even on a muted phone, then puts it back. Can be turned off.
 - **Turns on Wi‑Fi** before the alarm if there is no internet (optional, off by default).
 - **Five ways to pick a time**: gears, flat list, clock dial, plus and minus, or a number pad.
-- **Looks**: 20 themes, 8 clock faces, 14 card patterns.
-- **Customisable alarm screen**: background, still pattern or moving picture, clock style and size, with a preview. The greeting can be random, ready-made or your own.
+- **Looks**: 20 themes, 16 clock faces, 17 moving pictures for the cards.
+- **Customisable alarm screen**: background, moving picture or one that follows the weather, clock style and size, with a preview. The greeting can be random, ready-made or your own.
 - **Weather when you wake up** (optional): how warm it is, whether to take an umbrella, and a background that matches the sky. Type your place or use the phone's location.
 - **Several ways to stop the alarm**: tap, slide, hold for 2 seconds, tap 10 times or solve sums.
 - **Button effects**: sink, bounce, shake, fade, or none.

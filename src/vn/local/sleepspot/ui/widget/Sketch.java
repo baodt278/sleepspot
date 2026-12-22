@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.*;
 import android.view.View;
 
-/** Small drawings for the tiles, made of rounded boxes and words. */
+/** Small moving drawings for the tiles, made of rounded boxes and words. */
 abstract class Sketch extends View {
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     final RectF r = new RectF();
@@ -15,6 +15,9 @@ abstract class Sketch extends View {
         p.setTextAlign(Paint.Align.CENTER);
         p.setTypeface(Ui.BOLD);
     }
+    private final Beat beat = new Beat();
+    /** At the end of onDraw: the next picture, please. */
+    final void beat(int pace) { beat.next(this, pace); }
     /** x, y is the middle. */
     void box(Canvas c, float x, float y, float w, float h, float round, int color) {
         p.setColor(color);

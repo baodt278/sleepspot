@@ -7,12 +7,13 @@ import android.app.Dialog;
 import android.view.*;
 import android.widget.*;
 import java.io.IOException;
-import java.util.List;
+import java.util.*;
 import org.json.JSONObject;
 import vn.local.sleepspot.R;
-import vn.local.sleepspot.core.SpotifyLink;
+import vn.local.sleepspot.core.*;
 import vn.local.sleepspot.data.Store;
 import vn.local.sleepspot.spotify.*;
+import vn.local.sleepspot.ui.widget.*;
 
 /** The card with the playlists, and the sheets to add and edit one. */
 final class PlaylistList {
@@ -21,9 +22,11 @@ final class PlaylistList {
     private PlaylistList() {}
 
     /** count runs after a playlist is switched on or off. */
-    static void draw(Screen a, Runnable count) {
+    static void draw(Screen a, Runnable total) {
+        TextView[] says = {null};
+        Runnable count = () -> { total.run(); says[0].setText(tr("playlists.now", Playlists.enabled(a).size(), Playlists.all(a).size())); };
         int on = Playlists.enabled(a).size(), all = Playlists.all(a).size();
-        a.fold("playlists", "Playlist", tr("playlists.now", on, all), c -> {
+        says[0] = a.fold("playlists", "Playlist", tr("playlists.now", on, all), c -> {
             LinearLayout top = box(a, false);
             TextView add = pill(a, tr("playlists.add_button"), GOLD, ON, v -> add(a));
             add.setTextSize(14);
@@ -34,23 +37,111 @@ final class PlaylistList {
             top.addView(a.small(checking ? tr("app.checking") : tr("playlists.check_links"), v -> checkAll(a)), right);
             c.addView(top, wide(a, 12));
 
-            for (JSONObject o : Playlists.all(a)) {
-                String id = o.optString("id");
-                LinearLayout r = box(a, false);
-                r.setPadding(0, dp(a, 10), 0, dp(a, 10));
-                r.addView(Tiles.cover(a, id));
-                r.addView(a.label(o.optString("name"), state(o), color(a, o)), new LinearLayout.LayoutParams(0, -2, 1));
-                Switch s = new Switch(a);
-                s.setChecked(o.optBoolean("on"));
-                s.setContentDescription(o.optString("name"));
-                s.setOnCheckedChangeListener((v, x) -> { Store.set(a, Playlists.KEY, id, "on", x); count.run(); });
-                r.addView(s);
-                r.setOnClickListener(v -> edit(a, o));
-                c.addView(r);
-            }
+            List<JSONObject> l = Playlists.all(a);
+            Map<String, String> covers = covers(a);
+            Runnable more = () -> {
+                List<JSONObject> now = Playlists.all(a);              // some may have been switched on the page
+                Tiles.all(a, R.drawable.ic_music, "Playlist", now.size(), 0, i -> line(a, now.get(i), covers, count)).setOnDismissListener(d -> { if (!a.isDestroyed()) a.render(); });
+            };
+            if (l.size() > 3) Tiles.strip(a, c, "playlists", l.size(), -1, 150, i -> tile(a, l.get(i), covers, count), more); else for (JSONObject o : l) c.addView(line(a, o, covers, count));
+            c.addView(a.small(tr("playlists.shuffle_covers"), v -> { shuffle(a); a.render(); }), wide(a, 12));
             if (!Playlists.complete(a)) c.addView(a.small(tr("playlists.restore"),
                     v -> { Playlists.restore(a); a.render(); }), wide(a, 8));
         });
+    }
+
+    /** A tap switches it on or off, the pencil opens it. */
+    private static View tile(Screen a, JSONObject o, Map<String, String> covers, Runnable count) {
+        String id = o.optString("id");
+        boolean[] on = {o.optBoolean("on")};
+        Cover cover = Tiles.cover(a, id, covers.get(id), on[0]);
+        FrameLayout f = Tiles.high(a, new FrameLayout(a), 84);
+        f.addView(cover, new FrameLayout.LayoutParams(-1, -1));
+        ImageView e = icon(a, R.drawable.ic_edit, WHITE, 40);
+        e.setPadding(dp(a, 11), dp(a, 7), dp(a, 7), dp(a, 11));
+        e.setContentDescription(tr("playlists.edit_title") + ": " + o.optString("name"));
+        e.setOnClickListener(v -> edit(a, o));
+        f.addView(e, new FrameLayout.LayoutParams(dp(a, 40), dp(a, 40), Gravity.TOP | Gravity.END));
+        String name = o.optString("name"), now = state(o);
+        boolean plain = now.equals(tr("playlists.untested"));
+        LinearLayout t = Tiles.tile(a, name, BG, TEXT, on[0], f, () -> {});
+        TextView s = text(a, !plain ? now : on[0] ? tr("playlists.is_on") : tr("playlists.is_off"), 12, color(a, o), BOLD);
+        s.setSingleLine(true); s.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        t.addView(s);
+        t.setOnClickListener(v -> {                    // only this tile changes, the page stays
+            on[0] = !on[0];
+            Store.set(a, Playlists.KEY, id, "on", on[0]);
+            Tiles.mark(a, t, name, BG, on[0]);
+            cover.on(on[0]);
+            if (plain) s.setText(on[0] ? tr("playlists.is_on") : tr("playlists.is_off"));
+            count.run();
+        });
+        return t;
+    }
+
+    /** The same over the whole width, with a switch; a tap opens it. */
+    private static View line(Screen a, JSONObject o, Map<String, String> covers, Runnable count) {
+        String id = o.optString("id");
+        LinearLayout r = box(a, false);
+        r.setPadding(0, dp(a, 10), 0, dp(a, 10));
+        Cover cover = Tiles.cover(a, id, covers.get(id), o.optBoolean("on"));
+        r.addView(cover);
+        r.addView(a.label(o.optString("name"), state(o), color(a, o)), new LinearLayout.LayoutParams(0, -2, 1));
+        Switch s = new Switch(a);
+        s.setChecked(o.optBoolean("on"));
+        s.setContentDescription(o.optString("name"));
+        s.setOnCheckedChangeListener((v, x) -> { Store.set(a, Playlists.KEY, id, "on", x); cover.on(x); count.run(); });
+        r.addView(s);
+        r.setOnClickListener(Tiles.then(() -> edit(a, o)));
+        return r;
+    }
+
+    /** The picture of each playlist: the one picked for it, or else one dealt out by its link. */
+    private static Map<String, String> covers(Screen a) {
+        List<String> ids = new ArrayList<>();
+        Map<String, String> out = new HashMap<>();
+        List<JSONObject> l = Playlists.all(a);
+        for (JSONObject o : l) ids.add(o.optString("id"));
+        int[] dealt = Deal.byName(ids, Cover.IDS.length);
+        for (int i = 0; i < dealt.length; i++) {
+            String own = l.get(i).optString("cover");
+            out.put(ids.get(i), Cover.index(own) >= 0 ? own : Cover.IDS[dealt[i]]);
+        }
+        return out;
+    }
+    private static void shuffle(Screen a) {
+        List<JSONObject> l = Playlists.all(a);
+        int[] dealt = Deal.shuffled(l.size(), Cover.IDS.length, new Random());
+        for (int i = 0; i < dealt.length; i++) Store.put(l.get(i), "cover", Cover.IDS[dealt[i]]);
+        Store.save(a, Playlists.KEY, l);
+    }
+
+    /** All pictures in a row to pick one, and a button that picks for you; both show it on the cover above at once. */
+    private static void pictures(Screen a, LinearLayout c, String id, int[] now, Cover above) {
+        int all = Cover.IDS.length;
+        Row s = new Row(a);
+        FrameLayout[] spots = new FrameLayout[all];
+        Runnable mark = () -> {
+            for (int i = 0; i < all; i++) if (spots[i] != null) {
+                spots[i].setBackground(round(a, 16, i == now[0] ? GOLD : BG));
+                spots[i].setSelected(i == now[0]);
+            }
+            above.show(Cover.IDS[now[0]]);
+            s.center(now[0]);
+        };
+        s.fill(all, dp(a, 56), dp(a, 8), -1 - now[0], i -> {
+            FrameLayout f = spots[i] = new FrameLayout(a);
+            f.setPadding(dp(a, 3), dp(a, 3), dp(a, 3), dp(a, 3));
+            f.setBackground(round(a, 16, i == now[0] ? GOLD : BG));
+            f.setSelected(i == now[0]);
+            f.setMinimumHeight(dp(a, 56));
+            f.addView(Tiles.cover(a, id, Cover.IDS[i], true), new FrameLayout.LayoutParams(-1, -1));
+            f.setContentDescription(tr("cover." + Cover.IDS[i]));
+            f.setOnClickListener(x -> { now[0] = i; mark.run(); });
+            return f;
+        });
+        c.addView(s, wide(a, 12));
+        c.addView(a.small(tr("playlists.random_cover"), v -> { now[0] = Deal.other(now[0], all, new Random()); mark.run(); }), wide(a, 10));
     }
 
     private static String state(JSONObject o) {
@@ -118,10 +209,15 @@ final class PlaylistList {
         String id = o.optString("id");
         LinearLayout c = box(a, true);
         Dialog d = a.sheet(c);
-        Tiles.header(a, c, Tiles.cover(a, id), tr("playlists.edit_title"), state(o));
+        int[] cover = {Cover.index(covers(a).get(id))};
+        int before = cover[0];
+        Cover above = Tiles.cover(a, id, Cover.IDS[before], true);
+        Tiles.header(a, c, above, tr("playlists.edit_title"), state(o));
         EditText name = a.field(tr("app.name"), o.optString("name"));
         c.addView(name, wide(a, 14));
+        pictures(a, c, id, cover, above);
         Runnable save = () -> {
+            if (cover[0] != before) Store.set(a, Playlists.KEY, id, "cover", Cover.IDS[cover[0]]);
             String n = name.getText().toString().trim();
             if (!n.isEmpty()) Store.set(a, Playlists.KEY, id, "name", n);
         };

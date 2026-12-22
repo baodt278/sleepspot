@@ -1,7 +1,5 @@
 package vn.local.sleepspot.ui.widget;
 
-import static vn.local.sleepspot.core.Lang.tr;
-
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.*;
@@ -14,12 +12,6 @@ import vn.local.sleepspot.data.*;
 public final class Ui {
     public static int BG, CARD, GOLD, ON, TEXT, DIM;    // GOLD is the accent, ON is text on the accent
     public static final int WHITE = 0xFFFFFFFF;
-
-    public static String[] patterns() {
-        return new String[]{tr("pattern.plain"), tr("pattern.stars"), tr("pattern.waves"), tr("pattern.dots"), tr("pattern.clouds"),
-                tr("pattern.moons"), tr("pattern.rain"), tr("pattern.bubbles"), tr("pattern.zigzag"), tr("pattern.triangles"),
-                tr("pattern.grid"), tr("pattern.hearts"), tr("pattern.shooting_stars"), tr("pattern.mountains")};
-    }
 
     /** Call before super.onCreate. */
     public static Theme apply(android.app.Activity a) {
@@ -55,10 +47,14 @@ public final class Ui {
         return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), g, null);
     }
 
-    /** Gradient card with the pattern the user picked drawn faintly on top. */
-    public static Drawable card(Context c, int pattern, int[] colors) {
-        return new LayerDrawable(new Drawable[]{round(c, 20, colors), new Pattern(pattern, dp(c, 1), dp(c, 20))});
-    }
+    /** Gradient card with a moving picture drawn faintly on top, see Motion. */
+    public static Drawable card(Context c, String scene, int[] colors) { return card(c, scene, colors, Motion.NOWHERE); }
+    /** words: where on it something has to be read, see Motion. */
+    public static Drawable card(Context c, String scene, int[] colors, int words) { return new LayerDrawable(new Drawable[]{round(c, 20, colors), new Motion(c, scene, 20, words)}); }
+    /** The one the user picked for the cards in the app. */
+    public static String scene(Context c) { return Motion.chosen(Prefs.CARD_MOTION.get(c), Prefs.PATTERN.get(c)); }
+    /** The back of a button; a light crosses the main one. */
+    private static Drawable button(Context c, int color) { return color != GOLD ? round(c, 28, color) : new LayerDrawable(new Drawable[]{round(c, 28, color), new Glint(c, 28)}); }
 
     public static ImageView icon(Context c, int res, int color, float size) {
         ImageView i = new ImageView(c);
@@ -71,7 +67,7 @@ public final class Ui {
         TextView t = text(c, s, 16, fg, BOLD);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(c, 20), dp(c, 14), dp(c, 20), dp(c, 14));
-        t.setBackground(round(c, 28, bg));
+        t.setBackground(button(c, bg));
         t.setOnClickListener(l);
         return Press.on(t);
     }
@@ -81,7 +77,7 @@ public final class Ui {
         LinearLayout r = box(c, false);
         r.setGravity(Gravity.CENTER);
         r.setPadding(dp(c, 16), dp(c, 14), dp(c, 20), dp(c, 14));
-        r.setBackground(round(c, 28, bg));
+        r.setBackground(button(c, bg));
         r.addView(icon(c, icon, fg, 20));
         TextView t = text(c, s, 16, fg, BOLD);
         t.setPadding(dp(c, 10), 0, 0, 0);

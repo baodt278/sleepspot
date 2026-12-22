@@ -3,7 +3,6 @@ package vn.local.sleepspot.ui;
 import static vn.local.sleepspot.core.Lang.tr;
 import static vn.local.sleepspot.ui.widget.Ui.*;
 
-import android.app.Dialog;
 import android.view.*;
 import android.widget.*;
 import java.util.*;
@@ -25,7 +24,7 @@ final class LanguageList {
             TextView hello = Screen.center(text(a, it.hello, 17, WHITE, BOLD));
             hello.setMaxLines(2);
             hello.setPadding(dp(a, 8), 0, dp(a, 8), 0);
-            hello.setBackground(card(a, Prefs.PATTERN.get(a), on ? a.theme.ring : a.theme.sleep));
+            hello.setBackground(card(a, scene(a), on ? a.theme.ring : a.theme.sleep, Motion.MIDDLE));
             LinearLayout t = Tiles.tile(a, it.name, bg, TEXT, on, Tiles.high(a, hello, 84), () -> pick.accept(it.id));
             TextView other = text(a, on ? tr("welcome.language_on") : Languages.translated(it.id), 12, DIM, BOLD);
             other.setSingleLine(true);
@@ -50,33 +49,14 @@ final class LanguageList {
     }
 
     static void sheet(Screen a) {
-        LinearLayout c = box(a, true), list = box(a, true);
-        Dialog d = a.sheet(c);
-        Tiles.header(a, c, R.drawable.ic_language, tr("welcome.language"), "");
-        fill(a, list, BG, id -> {
-            d.dismiss();
-            if (id.equals(Lang.id())) return;
-            Prefs.LANGUAGE.set(a, id);
-            a.swap();
-        });
-        ScrollView s = new ScrollView(a);
-        s.setVerticalScrollBarEnabled(false);
-        s.addView(list);
-        LinearLayout.LayoutParams p = wide(a, 8);
-        if (list.getChildCount() > 3) p.height = dp(a, 470);
-        c.addView(s, p);
-        show(s, list);
-        d.show();
-    }
-
-    /** Scrolls the chosen one into sight. */
-    static void show(ScrollView s, LinearLayout list) {
-        s.post(() -> {
-            for (int i = 0; i < list.getChildCount(); i++) {
-                ViewGroup row = (ViewGroup) list.getChildAt(i);
-                for (int k = 0; k < row.getChildCount(); k++)
-                    if (row.getChildAt(k).isSelected()) s.scrollTo(0, row.getTop() - (s.getHeight() - row.getHeight()) / 2);
-            }
+        Tiles.all(a, R.drawable.ic_language, tr("welcome.language"), 1, 0, i -> {
+            LinearLayout l = box(a, true);
+            fill(a, l, BG, id -> {
+                if (id.equals(Lang.id())) return;
+                Prefs.LANGUAGE.set(a, id);
+                a.swap();
+            });
+            return l;
         });
     }
 }

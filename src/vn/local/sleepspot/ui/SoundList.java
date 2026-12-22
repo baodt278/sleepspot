@@ -30,7 +30,9 @@ final class SoundList {
 
         String chosen = Clicks.chosen(a);
         List<JSONObject> l = Clicks.all(a);
-        Tiles.grid(a, c, l.size(), i -> {
+        int at = 0;
+        while (at < l.size() && !l.get(at).optString("id").equals(chosen)) at++;
+        Tiles.options(a, c, R.drawable.ic_volume, tr("sounds.title"), l.size(), at, i -> {
             JSONObject o = l.get(i);
             String id = o.optString("id");
             boolean on = id.equals(chosen);
@@ -41,7 +43,7 @@ final class SoundList {
             ImageView e = icon(a, R.drawable.ic_edit, DIM, 40);
             e.setPadding(dp(a, 11), dp(a, 4), dp(a, 4), dp(a, 11));
             e.setContentDescription(tr("sounds.edit", Clicks.name(o)));
-            e.setOnClickListener(v -> edit(a, o));
+            e.setOnClickListener(Tiles.then(() -> edit(a, o)));
             f.addView(e, new FrameLayout.LayoutParams(dp(a, 40), dp(a, 40), Gravity.TOP | Gravity.END));
             return Tiles.tile(a, Clicks.name(o), BG, TEXT, on, f, () -> { Clicks.choose(a, id); a.render(); });
         });

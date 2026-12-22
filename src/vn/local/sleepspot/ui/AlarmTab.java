@@ -41,8 +41,8 @@ final class AlarmTab {
         int stop = Prefs.STOP.get(a), snooze = Prefs.SNOOZE.get(a);
         String[] ways = StopView.names(), about = StopView.notes();
         a.fold("stop", tr("alarm.stop"), ways[stop], c -> {
-            Tiles.grid(a, c, ways.length, i -> Tiles.tile(a, ways[i], BG, TEXT, i == stop, Tiles.high(a, new StopSample(a, i), 76), () -> { Prefs.STOP.set(a, i); a.render(); }));
-            Tiles.tip(a, c, ways[stop] + ": " + about[stop], DIM);
+            Tiles.options(a, c, R.drawable.ic_touch, tr("alarm.stop"), ways.length, stop, i -> Tiles.tile(a, ways[i], BG, TEXT, i == stop, Tiles.high(a, new StopSample(a, i), 76), () -> { Prefs.STOP.set(a, i); a.render(); }));
+            Tiles.tip(a, c, about[stop], DIM);
             c.addView(a.small(tr("look.try_it"), v -> RingScreen.preview(a)), wide(a, 12));
         });
         a.fold("snooze", tr("alarm.snooze"), snooze(snooze), c -> {
@@ -67,14 +67,9 @@ final class AlarmTab {
     }
 
     private static void volume(Screen a, LinearLayout c, int vol) {
-        LinearLayout r = box(a, false);
-        TextView n = text(a, vol + "%", 34, GOLD, LIGHT), word = text(a, VolumeBars.word(vol), 15, DIM, BOLD);
-        r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
-        r.addView(word);
-        c.addView(r, wide(a, 14));
-        LinearLayout.LayoutParams p = wide(a, 8);
-        p.height = dp(a, 76);
-        c.addView(new VolumeBars(a, vol, v -> { Prefs.VOLUME.set(a, v); n.setText(v + "%"); word.setText(VolumeBars.word(v)); }, a::render), p);
+        LinearLayout.LayoutParams p = wide(a, 10);
+        p.height = dp(a, 76 + VolumeBars.HEAD);
+        c.addView(new VolumeBars(a, vol, v -> Prefs.VOLUME.set(a, v), a::render), p);
     }
 
     private static String snooze(int n) { return n == 0 ? tr("alarm.snooze_off") : tr("alarm.snooze_now", n); }

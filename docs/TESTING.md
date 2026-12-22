@@ -9,6 +9,7 @@
 | `SleepPlanTest` | R01, R02, R03, R15, R19 |
 | `TimeEntryTest` | R18 |
 | `GaugeTest` | R20 |
+| `DealTest` | R27 |
 | `LangTest` | R15 |
 | `GreetingTest` | R21 |
 | `WeatherTest` | R23, R24 |
@@ -46,6 +47,11 @@ Phần dính tới Spotify, màn hình khóa và âm lượng chỉ thử đư�
 | T19 | Bật thời tiết, gõ một nơi có thật, một nơi không có, rồi gõ khi mất mạng | Hiện nơi để chọn; báo không thấy; báo không có mạng | R24 |
 | T20 | Chạm "Dùng vị trí hiện tại" khi chưa cho phép, khi máy tắt vị trí, khi đã bật | Hỏi quyền; mở trang bật vị trí, bật xong quay lại thì tự tìm tiếp; tìm được thì bảng đóng lại | R24 |
 | T21 | Bật thời tiết rồi cho reo khi có mạng và khi mất mạng | Reo đúng giờ như thường; mất mạng thì hiện dữ liệu đã lưu, chưa có thì để trống | R24 |
+| T22 | Trong Giao diện, vuốt dải đồng hồ, kéo thanh bên dưới, vuốt dọc bắt đầu từ dải, rồi bấm "Xem tất cả" và chọn một kiểu | Dải trượt ngang, vuốt dọc thì cả trang cuộn; bảng đóng lại và dải dừng ở kiểu vừa chọn | R25 |
+| T23 | Chọn lần lượt từng hình động và từng kiểu đồng hồ rồi về tab Ngủ; đo bằng `adb shell dumpsys gfxinfo vn.local.sleepspot` | Đọc rõ giờ trên mọi thẻ; khoảng 60 hình mỗi giây, "Missed Vsync" bằng 0 | R13, R26 |
+| T24 | Bấm "Đổi hình ngẫu nhiên"; mở "Sửa playlist", chọn một hình rồi "Thôi", chọn lại rồi "Lưu" | Mọi hình đổi; Thôi thì giữ hình cũ, Lưu thì hiện hình mới | R27 |
+| T25 | Vuốt chéo khoảng 45 độ bắt đầu từ một dải và từ thanh kéo; vuốt gần ngang | Vuốt chéo thì chỉ trang cuộn, dải đứng yên; gần ngang thì chỉ dải trượt | R25 |
+| T26 | Bật tắt vài playlist liên tiếp, cuộn hết tab Giao diện khi mọi mục đang mở (`GLIDE`), xem `gfxinfo framestats` | Không hình nào trễ quá 50 ms, trang không nhảy chỗ | R26 |
 
 Máy MIUI chặn `adb shell input`, nên có `TestReceiver` để bấm hộ. Chỉ adb gọi được nó:
 

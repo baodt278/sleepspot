@@ -49,9 +49,9 @@ final class AlarmSheets {
 
         LinearLayout hero = box(a, true);
         hero.setGravity(Gravity.CENTER_HORIZONTAL);
-        hero.setBackground(Ui.card(a, Prefs.PATTERN.get(a), a.cardColors()));
+        hero.setBackground(Ui.card(a, Ui.scene(a), a.cardColors(), Motion.MIDDLE));
         hero.setPadding(dp(a, 16), dp(a, 18), dp(a, 16), dp(a, 20));
-        TextView day = text(a, "", 15, 0xE0FFFFFF, BOLD), big = text(a, "", 58, WHITE, LIGHT), verdict = text(a, "", 17, WHITE, BOLD), after = text(a, "", 14, 0xE0FFFFFF, BOLD);
+        TextView day = text(a, "", 15, 0xE0FFFFFF, BOLD), big = text(a, "", 44, WHITE, BOLD), verdict = text(a, "", 17, WHITE, BOLD), after = text(a, "", 14, 0xE0FFFFFF, BOLD);
         LinearLayout.LayoutParams wrap = new LinearLayout.LayoutParams(-2, -2);
         hero.addView(day, wrap);
         CycleBar bar = new CycleBar(a);
@@ -61,7 +61,7 @@ final class AlarmSheets {
             day.setText(SleepPlan.day(at[0], now));
             big.setText(SleepPlan.clock(at[0]));
             big.setContentDescription(tr("confirm.tap_to_change", SleepPlan.clock(at[0])));
-            bar.set(asleep);
+            bar.grow(asleep);
             verdict.setText(SleepPlan.verdict(asleep));
             after.setText(tr("confirm.rings_in", SleepPlan.left(at[0], now)));
         };
@@ -89,7 +89,7 @@ final class AlarmSheets {
         line(a, c, R.drawable.ic_volume, raise ? tr("confirm.volume", Prefs.VOLUME.get(a)) : tr("confirm.volume_phone"), DIM);
         if (Net.offline(a)) line(a, c, R.drawable.ic_wifi, Prefs.WIFI.get(a) ? tr("confirm.offline_wifi")
                 : tr("confirm.offline"), Prefs.WIFI.get(a) ? DIM : a.bad());
-        a.buttons(c, d, tr("confirm.set_alarm"), true, () -> { Alarms.set(a, at[0]); a.go(Screen.SLEEP); Preload.start(a); a.render(); });
+        a.buttons(c, d, tr("confirm.set_alarm"), true, () -> { Alarms.set(a, at[0]); Preload.start(a); a.go(Screen.SLEEP); });
         d.show();
     }
 

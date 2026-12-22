@@ -27,8 +27,7 @@ final class DialPicker extends TimeInput {
         for (int i = 0; i < 2; i++) {
             boolean m = i == 1;
             part[i] = pill(c, "", BG, TEXT, v -> show(m));
-            part[i].setTextSize(38);
-            part[i].setTypeface(LIGHT);
+            part[i].setTextSize(32);
             part[i].setPadding(0, dp(c, 4), 0, dp(c, 4));
             if (m) top.addView(text(c, "  :  ", 30, GOLD, BOLD));
             top.addView(part[i], new LayoutParams(dp(c, 92), -2));

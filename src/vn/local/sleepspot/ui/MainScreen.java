@@ -36,6 +36,7 @@ public class MainScreen extends Screen {
         Welcome.check(this);
         Clicks.load(this);
         sleep = new SleepTab(this);
+        fresh = true;
         frame = new FrameLayout(this);
         setContentView(frame);
         build();
@@ -91,8 +92,14 @@ public class MainScreen extends Screen {
 
     /** Changes the look or the language with a cross-fade instead of a flash. */
     @Override void swap() {
+        // The graphics chip copies what it has on the screen anyway; to paint it all once more would take several pictures' time
         Bitmap before = Bitmap.createBitmap(frame.getWidth(), frame.getHeight(), Bitmap.Config.ARGB_8888);
-        frame.draw(new Canvas(before));
+        int[] at = new int[2];
+        frame.getLocationInWindow(at);
+        PixelCopy.request(getWindow(), new Rect(at[0], at[1], at[0] + frame.getWidth(), at[1] + frame.getHeight()), before,
+                done -> { if (!isDestroyed()) swap(done == PixelCopy.SUCCESS ? before : null); }, h);
+    }
+    private void swap(Bitmap before) {
         int y = scroll.getScrollY();
         if (Theme.of(this) == theme) Languages.use(this);
         else {
@@ -106,6 +113,7 @@ public class MainScreen extends Screen {
         }
         render();
         scroll.post(() -> scroll.scrollTo(0, y));
+        if (before == null) return;
         ImageView old = new ImageView(this);
         old.setImageBitmap(before);
         old.setClickable(true);          // no taps on what is still changing
@@ -135,7 +143,7 @@ public class MainScreen extends Screen {
     @Override int[] cardColors() { return sleep.wakeMode ? theme.wake : theme.sleep; }
     private void minute() { if (tab == SLEEP) render(); h.postDelayed(everyMinute, MIN - System.currentTimeMillis() % MIN + 50); }
 
-    @Override void go(int t) { tab = t; render(); scroll.scrollTo(0, 0); }
+    @Override void go(int t) { tab = t; fresh = true; render(); scroll.scrollTo(0, 0); }
 
     @Override void render() {
         nav.removeAllViews();
@@ -151,8 +159,11 @@ public class MainScreen extends Screen {
             nav.addView(item, new LinearLayout.LayoutParams(0, -1, 1));
         }
         page.removeAllViews();
+        Motion.restart();
         if (tab != SETTINGS) UpdateSheet.banner(this);          // that tab has its own card for it
         if (tab == SLEEP) sleep.draw(); else if (tab == ALARM) AlarmTab.draw(this); else if (tab == LOOKS) LooksTab.draw(this); else SettingsTab.draw(this);
+        if (fresh) Enter.play(page);
+        fresh = false;
         picked = "";
     }
 }

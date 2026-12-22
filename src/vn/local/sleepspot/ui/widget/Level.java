@@ -5,14 +5,20 @@ import android.graphics.*;
 import android.os.Bundle;
 import android.view.*;
 import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.function.IntConsumer;
+import java.util.function.*;
 
 /** A value set with a finger, clicking on every step. The subclasses say how it looks and what the finger means. */
 public abstract class Level extends View {
     final int min, max, step;
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     final float dp = getResources().getDisplayMetrics().density;
+    final Beat beat = new Beat();
     int value;
+    /** Room that rulers and bars leave above them for the bubble with the value, in dp. */
+    public static final int HEAD = 42;
+    private final RectF bubble = new RectF();
+    private final Path tip = new Path();
+    private float shown = Float.NaN;
     private final IntConsumer change;
     private final Runnable done;
     private float downX, downY;
@@ -33,6 +39,27 @@ public abstract class Level extends View {
     /** How loud a click at this value is, 0..1. */
     float loudness(int v) { return .8f; }
 
+    /** The value on its way to where the finger put it, so nothing jumps. */
+    final float glide() {
+        if (Float.isNaN(shown) || !Beat.on() || Math.abs(value - shown) < .01f * step) shown = value;
+        else shown += (value - shown) * .28f;
+        return shown;
+    }
+    /** What is chosen, in a bubble whose tip points at x, y; it stays inside the view. */
+    final void bubble(Canvas c, String s, float x, float y) {
+        p.setTypeface(Ui.BOLD); p.setTextSize(15 * dp); p.setTextAlign(Paint.Align.CENTER); p.setAlpha(255);
+        float half = p.measureText(s) / 2 + 14 * dp, low = y - 6 * dp, mid = Math.max(half, Math.min(getWidth() - half, x));
+        bubble.set(mid - half, low - 30 * dp, mid + half, low);
+        p.setColor(Ui.BG);
+        c.drawRoundRect(bubble, 15 * dp, 15 * dp, p);
+        float at = Math.max(mid - half + 15 * dp, Math.min(mid + half - 15 * dp, x));
+        tip.rewind();
+        tip.moveTo(at - 6 * dp, low - dp); tip.lineTo(at + 6 * dp, low - dp); tip.lineTo(at, low + 5 * dp); tip.close();
+        c.drawPath(tip, p);
+        p.setColor(Ui.TEXT);
+        c.drawText(s, mid, bubble.centerY() - (p.ascent() + p.descent()) / 2, p);
+    }
+
     private void set(int v) {
         if (v == value) return;
         value = v;
@@ -52,7 +79,7 @@ public abstract class Level extends View {
                 if (mine) { getParent().requestDisallowInterceptTouchEvent(true); set(at(x, y)); }
                 return true;
             case MotionEvent.ACTION_MOVE:
-                if (!mine && Math.abs(x - downX) > ViewConfiguration.get(getContext()).getScaledTouchSlop() && Math.abs(x - downX) > Math.abs(y - downY)) {
+                if (!mine && Math.abs(x - downX) > ViewConfiguration.get(getContext()).getScaledTouchSlop() && Row.across(x - downX, y - downY)) {
                     mine = true;                 // sideways: not a scroll
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }

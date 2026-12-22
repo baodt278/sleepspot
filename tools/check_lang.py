@@ -10,6 +10,7 @@ FULL = {"en", "vi"}         # these must have every text; others may lack some a
 # Keys put together while the app runs: the start of the key, and where the rest comes from.
 BUILT = {"theme.": ("ui/widget/Theme.java", r'new Theme\("(\w+)"'), "sound.": ("ui/widget/Clicks.java", r'BUILT_IN = \{(.*?)\}'),
          "hello.": ("core/Greeting.java", r'IDS = \{(.*?)\}'), "motion.": ("ui/widget/Motion.java", r'IDS = \{(.*?)\}'),
+         "cover.": ("ui/widget/Cover.java", r'IDS = \{(.*?)\}'),
          "sky.": ("core/Weather.java", r'SKIES = \{(.*?)\}'), "advice.": ("core/Weather.java", r'ADVICE = \{(.*?)\}')}
 HEAD = {"language", "hello"}      # a language about itself, read by data/Languages
 # Names of playlists are data, not texts.

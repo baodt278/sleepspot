@@ -50,17 +50,22 @@ public final class SleepArc extends Level {
         double a = Math.PI * (1 - part);
         float x = x0 + rad * (float) Math.cos(a), y = y0 - rad * (float) Math.sin(a);
         p.setColor(Ui.GOLD);
+        float glow = .5f + .5f * Beat.sin(Beat.time() * 1.6f);
+        p.setAlpha(Math.round(30 + 40 * glow));
+        c.drawCircle(x, y, (21 + 4 * glow) * dp, p);
+        p.setAlpha(255);
         c.drawCircle(x, y, 18 * dp, p);
         int s = Math.round(11 * dp);
         moon.setBounds(Math.round(x) - s, Math.round(y) - s, Math.round(x) + s, Math.round(y) + s);
         moon.draw(c);
         p.setColor(Ui.TEXT);
-        p.setTypeface(Ui.LIGHT);
-        p.setTextSize(50 * dp);
+        p.setTypeface(Ui.BOLD);
+        p.setTextSize(38 * dp);
         c.drawText("" + value, x0, y0 - 14 * dp, p);
         p.setColor(Ui.DIM);
         p.setTypeface(Ui.BOLD);
         p.setTextSize(14 * dp);
         c.drawText(tr("settings.minutes"), x0, y0 + 8 * dp, p);
+        beat.next(this, Beat.SMOOTH);
     }
 }

@@ -31,6 +31,21 @@ public final class TestHands {
             else v.postDelayed(() -> { root().dispatchTouchEvent(e); e.recycle(); }, hold);
         }
     }
+    /** Scrolls the first view of this class to its end and back, to measure how smooth that is. */
+    public static void glide(String type, int millis) {
+        View v = root() == null ? null : ofType(root(), type);
+        if (!(v instanceof ViewGroup)) { Log.w(Parts.TAG, "glide: no " + type); return; }
+        View in = ((ViewGroup) v).getChildAt(0);
+        boolean down = v instanceof android.widget.ScrollView;
+        android.animation.ValueAnimator m = android.animation.ValueAnimator.ofInt(0, down ? in.getHeight() - v.getHeight() : in.getWidth() - v.getWidth(), 0);
+        m.addUpdateListener(x -> v.scrollTo(down ? 0 : (int) x.getAnimatedValue(), down ? (int) x.getAnimatedValue() : 0));
+        m.setDuration(millis).start();
+    }
+    /** Logs how far the first view of this class is scrolled, and the page. */
+    public static void where(String type) {
+        View v = root() == null ? null : ofType(root(), type), page = root() == null ? null : ofType(root(), "ScrollView");
+        Log.i(Parts.TAG, "where " + type + " " + (v == null ? "none" : v.getScrollX() + "," + v.getScrollY()) + " page " + (page == null ? "none" : "" + page.getScrollY()));
+    }
     private static View ofType(View v, String type) {
         if (v.getClass().getSimpleName().equals(type)) return v;
         if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) { View b = ofType(((ViewGroup) v).getChildAt(i), type); if (b != null) return b; }

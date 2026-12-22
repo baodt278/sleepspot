@@ -19,28 +19,27 @@ final class LooksTab {
         a.title(tr("app.tab_look"));
 
         a.head(tr("look.app"));
-        String[] faces = ClockFace.names(), pats = patterns();
-        int clock = Prefs.CLOCK.get(a), pattern = Prefs.PATTERN.get(a);
+        String[] faces = ClockFace.names();
+        int clock = Prefs.CLOCK.get(a);
+        String scene = scene(a);
         for (boolean light : new boolean[]{false, true}) {
             List<Theme> l = new ArrayList<>();
             for (Theme t : Theme.ALL) if (t.light == light) l.add(t);
-            String now = a.theme.light == light ? a.theme.name() : tr("look.theme_count", l.size());
-            a.fold(light ? "light" : "dark", light ? tr("look.light_themes") : tr("look.dark_themes"), now, c ->
-                    Tiles.grid(a, c, l.size(), i -> {
+            String title = light ? tr("look.light_themes") : tr("look.dark_themes"), now = a.theme.light == light ? a.theme.name() : tr("look.theme_count", l.size());
+            a.fold(light ? "light" : "dark", title, now, c ->
+                    Tiles.options(a, c, light ? R.drawable.ic_sun : R.drawable.ic_moon, title, l.size(), l.indexOf(a.theme), i -> {
                         Theme t = l.get(i);
-                        return Tiles.tile(a, t.name(), t.bg, t.text, t == a.theme, sample(a, t.sleep, pattern),
+                        return Tiles.tile(a, t.name(), t.bg, t.text, t == a.theme, sample(a, t.sleep, scene),
                                 () -> { Prefs.THEME.set(a, t.id); a.swap(); });
                     }));
         }
-        a.fold("clock", tr("look.clock"), faces[clock], c -> clocks(a, c, 0, clock, i -> { Prefs.CLOCK.set(a, i); a.render(); }));
-        a.fold("pattern", tr("look.card_pattern"), pats[pattern], c ->
-                Tiles.grid(a, c, pats.length, i -> Tiles.tile(a, pats[i], BG, TEXT, i == pattern, sample(a, a.theme.sleep, i),
-                        () -> { Prefs.PATTERN.set(a, i); a.render(); })));
+        a.fold("clock", tr("look.clock"), faces[clock], c -> clocks(a, c, tr("look.clock"), 0, clock, i -> { Prefs.CLOCK.set(a, i); a.render(); }));
+        a.fold("pattern", tr("look.card_picture"), tr("motion." + scene), c -> scenes(a, c, tr("look.card_picture"), Motion.all(false), scene, a.theme.sleep, id -> { Prefs.CARD_MOTION.set(a, id); a.render(); }));
 
         int picker = Prefs.PICKER.get(a);
         String[] pickers = TimeInput.names();
         a.fold("picker", tr("look.time_picker"), pickers[picker], c -> {
-            Tiles.grid(a, c, pickers.length, i -> {
+            Tiles.options(a, c, R.drawable.ic_clock, tr("look.time_picker"), pickers.length, picker, i -> {
                 PickerSample s = new PickerSample(a, i);
                 s.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(a, 92)));
                 return Tiles.tile(a, pickers[i], BG, TEXT, i == picker, s, () -> { Prefs.PICKER.set(a, i); a.render(); });
@@ -52,7 +51,7 @@ final class LooksTab {
         int press = Prefs.PRESS.get(a);
         String[] effects = Press.names();
         a.fold("press", tr("look.button_effect"), effects[press], c -> {
-            Tiles.grid(a, c, effects.length, i -> {
+            Tiles.options(a, c, R.drawable.ic_touch, tr("look.button_effect"), effects.length, press, i -> {
                 FrameLayout f = Tiles.high(a, new FrameLayout(a), 64);
                 TextView b = Screen.center(text(a, "SleepSpot", 13, i == press ? ON : TEXT, BOLD));
                 b.setBackground(round(a, 20, i == press ? GOLD : CARD));
@@ -65,36 +64,21 @@ final class LooksTab {
 
         a.head(tr("look.alarm_screen"));
         a.page.addView(pill(a, R.drawable.ic_play, tr("look.preview"), GOLD, ON, v -> RingScreen.preview(a)), wide(a, 12));
-        int back = Prefs.RING_BACK.get(a), pat = Prefs.RING_PATTERN.get(a), face = Prefs.RING_CLOCK.get(a);
+        int back = Prefs.RING_BACK.get(a), face = Prefs.RING_CLOCK.get(a);
         String[] backs = RingLook.names();
-        a.fold("ringBack", tr("look.background"), backs[back], c -> Tiles.grid(a, c, backs.length, i -> {
-            View v = new View(a);
-            v.setBackground(round(a, 14, RingLook.colors(a.theme, i)));
-            v.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(a, 72)));
-            return Tiles.tile(a, backs[i], BG, TEXT, i == back, v, () -> { Prefs.RING_BACK.set(a, i); a.render(); });
+        String motion = RingLook.motion(a), sky = sky(a, motion);
+        int[] colors = RingLook.colors(a.theme, back);
+        a.fold("ringBack", tr("look.background"), backs[back], c -> Tiles.options(a, c, R.drawable.ic_palette, tr("look.background"), backs.length, back, i ->
+                Tiles.tile(a, backs[i], BG, TEXT, i == back, moving(a, sky, RingLook.colors(a.theme, i)), () -> { Prefs.RING_BACK.set(a, i); a.render(); })));
+        a.fold("ringPattern", tr("look.background_picture"), tr("motion." + motion), c -> scenes(a, c, tr("look.background_picture"), Motion.all(true), motion, colors, id -> {
+            Prefs.RING_MOTION.set(a, id);
+            a.render();
+            if (id.equals("weather") && Prefs.PLACE.get(a).isEmpty()) WeatherCard.where(a, false); else WeatherCard.onOpen(a);
         }));
-        String motion = Prefs.RING_MOTION.get(a);
-        boolean still = motion.isEmpty();
-        List<String> moving = Motion.all();
-        a.fold("ringPattern", tr("look.background_picture"), still ? pats[pat] : tr("motion." + motion), c -> {
-            c.addView(text(a, tr("look.moving"), 14, DIM, BOLD));
-            Tiles.grid(a, c, moving.size(), i -> {
-                String id = moving.get(i);
-                return Tiles.tile(a, tr("motion." + id), BG, TEXT, id.equals(motion), moving(a, id.equals("weather") ? sky(a) : id, back, 84), () -> {
-                    Prefs.RING_MOTION.set(a, id);
-                    a.render();
-                    if (id.equals("weather") && Prefs.PLACE.get(a).isEmpty()) WeatherCard.where(a, false); else WeatherCard.onOpen(a);
-                });
-            });
-            c.addView(text(a, tr("look.still"), 14, DIM, BOLD), wide(a, 20));
-            Tiles.grid(a, c, pats.length, i -> Tiles.tile(a, pats[i], BG, TEXT, still && i == pat, sample(a, RingLook.colors(a.theme, back), i),
-                    () -> { Prefs.RING_MOTION.set(a, ""); Prefs.RING_PATTERN.set(a, i); a.render(); }));
-        });
         a.fold("ringClock", tr("look.ring_clock"), face < 0 ? tr("look.ring_clock_same") : faces[face], c -> {
             int style = face < 0 ? clock : face, size = Prefs.RING_SIZE.get(a);
             FrameLayout show = new FrameLayout(a);
-            show.setBackground(card(a, RingLook.pattern(a), RingLook.colors(a.theme, back)));
-            if (!still) show.addView(new Motion(a, motion.equals("weather") ? sky(a) : motion, 20));
+            show.setBackground(card(a, sky, colors));
             ClockFace big = new ClockFace(a, style, 0, WHITE, 0xB3FFFFFF, WHITE, 0x33000000);
             float full = ClockFace.height(style) / 100 * Math.min(1, 1.2f * 100 / ClockFace.height(style));      // everything fits at 150 %
             show.addView(big, new FrameLayout.LayoutParams(-1, dp(a, full * size), Gravity.CENTER));
@@ -106,40 +90,43 @@ final class LooksTab {
                 big.getLayoutParams().height = dp(a, full * n);
                 big.requestLayout();
             });
-            clocks(a, c, -1, face, i -> { Prefs.RING_CLOCK.set(a, i); a.render(); });
+            clocks(a, c, tr("look.ring_clock"), -1, face, i -> { Prefs.RING_CLOCK.set(a, i); a.render(); });
         });
         GreetingCard.draw(a);
         WeatherCard.draw(a);
     }
 
     /** Clock styles; from = -1 adds a first choice that follows the app's clock. */
-    private static void clocks(Screen a, LinearLayout c, int from, int chosen, IntConsumer pick) {
+    private static void clocks(Screen a, LinearLayout c, String title, int from, int chosen, IntConsumer pick) {
         String[] faces = ClockFace.names();
         int app = Prefs.CLOCK.get(a);
-        Tiles.grid(a, c, faces.length - from, n -> {
+        Tiles.options(a, c, R.drawable.ic_clock, title, faces.length - from, chosen - from, n -> {
             int i = n + from;
             ClockFace f = new ClockFace(a, i < 0 ? app : i, SleepPlan.next(10, 9, System.currentTimeMillis()), TEXT, DIM, GOLD, CARD);
+            f.sample = true;
             f.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(a, 104)));
             return Tiles.tile(a, i < 0 ? tr("look.ring_clock_same_tile") : faces[i], BG, TEXT, i == chosen, f, () -> pick.accept(i));
         });
     }
 
-    private static String sky(Screen a) {
-        Weather.Now now = Forecast.at(a, System.currentTimeMillis());
-        return now == null ? "clouds" : Weather.scene(now.sky, now.night);
+    private static void scenes(Screen a, LinearLayout c, String title, List<String> ids, String chosen, int[] colors, Consumer<String> pick) {
+        Tiles.options(a, c, R.drawable.ic_grid, title, ids.size(), ids.indexOf(chosen), i -> {
+            String id = ids.get(i);
+            return Tiles.tile(a, tr("motion." + id), BG, TEXT, id.equals(chosen), moving(a, sky(a, id), colors), () -> pick.accept(id));
+        });
     }
-    private static View moving(Screen a, String scene, int back, float high) {
-        FrameLayout f = Tiles.high(a, new FrameLayout(a), high);
-        f.setBackground(round(a, 14, RingLook.colors(a.theme, back)));
-        f.addView(new Motion(a, scene, 14));
-        return f;
+    private static String sky(Screen a, String id) { return RingLook.scene(id, Forecast.at(a, System.currentTimeMillis())); }
+    private static View moving(Screen a, String scene, int[] colors) {
+        View v = Tiles.high(a, new View(a), 92);
+        v.setBackground(card(a, scene, colors));
+        return v;
     }
 
-    private static View sample(Screen a, int[] grad, int pattern) {
+    private static View sample(Screen a, int[] colors, String scene) {
         TextView t = text(a, "06:30", 24, WHITE, BOLD);
-        t.setPadding(dp(a, 14), dp(a, 12), 0, dp(a, 12));
-        t.setBackground(card(a, pattern, grad));
-        t.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
-        return t;
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setPadding(dp(a, 14), 0, 0, 0);
+        t.setBackground(card(a, scene, colors, Motion.LEFT));
+        return Tiles.high(a, t, 72);
     }
 }

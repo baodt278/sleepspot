@@ -29,7 +29,7 @@ Mọi lớp đều dùng được `core` và `data`.
 | `weather` | Lấy và lưu dự báo từ Open‑Meteo; tìm nơi theo tên hoặc theo vị trí của máy | `Forecast`, `Here` |
 | `alarm` | Hẹn giờ với Android; dịch vụ reo và chuông dự phòng | `Alarms`, `RingService` |
 | `update` | Tải bản mới, kiểm tra rồi giao cho Android cài | `Updater` |
-| `ui.widget` | Các mảnh giao diện không biết gì về màn hình chứa chúng | `Ui`, `Theme`, `ClockFace`, `TimeInput`, `Level`, `StopView`, `Motion`, `Clicks` |
+| `ui.widget` | Các mảnh giao diện không biết gì về màn hình chứa chúng | `Ui`, `Theme`, `ClockFace`, `TimeInput`, `Level`, `StopView`, `Beat` (nhịp chung), `Layer`, `Row`, `Later`, `Motion`, `Cover`, `Clicks` |
 | `ui` | Bốn tab, bảng chọn giờ, màn hình báo thức, câu hỏi lần đầu | `Screen`, `Tiles`, `MainScreen`, `SleepTab`, `AlarmTab`, `LooksTab`, `WeatherCard`, `SettingsTab`, `RingScreen` |
 | gốc | Vỏ mỏng mang tên đã khai trong `AndroidManifest.xml` | `MainActivity`, `AlarmService`, `MediaAccess`… |
 

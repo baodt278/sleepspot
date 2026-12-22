@@ -27,7 +27,8 @@ public final class Prefs {
     public static final Key<String> LANGUAGE = text("lang", "vi");
     public static final Key<String> THEME = text("theme", "night");
     public static final Key<Integer> CLOCK = number("clock", 0);
-    public static final Key<Integer> PATTERN = number("pattern", 1);
+    public static final Key<Integer> PATTERN = number("pattern", 1);          // up to version 2.6; only read when CARD_MOTION is empty
+    public static final Key<String> CARD_MOTION = text("cardMotion", "");     // the moving picture on the cards, see ui/widget/Motion
     public static final Key<Integer> PICKER = number("picker", 0);            // how a time is entered
     public static final Key<Integer> PRESS = number("press", 0);
     public static final Key<Boolean> CLICKS = flag("clicks", true);
@@ -35,8 +36,8 @@ public final class Prefs {
 
     // The alarm screen. "ringMoon" was a switch up to 2.5: do not use that name again.
     public static final Key<Integer> RING_BACK = number("ringBack", 0);
-    public static final Key<Integer> RING_PATTERN = number("ringPattern", 0);
-    public static final Key<String> RING_MOTION = text("ringMotion", "");     // a moving background instead of RING_PATTERN, see ui/widget/Motion
+    public static final Key<Integer> RING_PATTERN = number("ringPattern", 0); // as PATTERN
+    public static final Key<String> RING_MOTION = text("ringMotion", "");     // the moving picture behind the alarm screen
     public static final Key<Integer> RING_CLOCK = number("ringClock", -1);    // -1 = same as CLOCK
     public static final Key<Integer> RING_SIZE = number("ringSize", 125);     // percent
     public static final Key<String> RING_HELLO = text("ringHello", "");       // see core/Greeting; "" = the user's own words below

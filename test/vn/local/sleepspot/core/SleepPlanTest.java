@@ -45,8 +45,8 @@ public class SleepPlanTest {
     }
     public void lengthsInWords() throws java.io.IOException {
         same("Chợp mắt 15 phút", SleepPlan.length(15));
-        same("1 chu kỳ · 1 giờ 30 phút", SleepPlan.length(90));
-        same("6 chu kỳ · 9 giờ", SleepPlan.length(540));
+        same("1 giờ 30 phút · 1 chu kỳ", SleepPlan.length(90));
+        same("9 giờ · 6 chu kỳ", SleepPlan.length(540));
         speak("en");
         same("30-minute nap", SleepPlan.length(30));
         same("1 cycle · 1 h 30 min", SleepPlan.length(90));
