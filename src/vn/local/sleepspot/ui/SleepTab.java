@@ -75,7 +75,7 @@ final class SleepTab {
         r.addView(a.small(tr("missed.known"), v -> { Prefs.MISSED.set(a, 0L); a.render(); }), new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1);
         p.leftMargin = dp(a, 10);
-        r.addView(a.small(tr("missed.settings"), v -> a.startActivity(SettingsTab.details(a))), p);
+        r.addView(a.small(tr("missed.settings"), v -> { if (Xiaomi.is()) SettingsTab.open(a, SettingsTab.autostart(a)); else SettingsTab.open(a); }), p);
         c.addView(r, wide(a, 12));
     }
 

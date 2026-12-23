@@ -40,6 +40,7 @@ Phần dính tới Spotify, màn hình khóa và âm lượng chỉ thử đư�
 | T34 | Khởi động lại máy, tắt mạng, mở ứng dụng, đặt thử 15 giây rồi khóa máy bằng mã PIN | Spotify phát bài nghe gần nhất đã tải về; `adb logcat -s SleepSpot` cho thấy lệnh phát nào được nhận | R07 |
 | T35 | Khởi động lại máy, có mạng, máy mở khóa, đặt thử 15 giây rồi về màn hình chính. Làm lại khi tắt "Hiển thị trên ứng dụng khác" và mở báo thức từ thông báo | Spotify được gọi lại sau mỗi 10 giây cho đến khi phát; mở màn hình báo thức thì gọi ngay | R04, R28 |
 | T36 | Đặt báo thức rồi `adb shell am force-stop vn.local.sleepspot`, chờ qua giờ 30 giây, mở lại. Tắt "Tự tăng âm lượng", đưa âm lượng nhạc về 0 rồi mở bảng xác nhận | Thẻ nói báo thức nào không reo, có nút mở cài đặt; bảng xác nhận báo không nghe thấy gì | R30 |
+| T37 | Trên HyperOS và MIUI: Cài đặt › Quyền cần cấp › Tự khởi chạy trong nền; làm lại từ thẻ báo thức bị lỡ | Mở đúng danh sách có công tắc cho SleepSpot | R30 |
 | T31 | Trên Android 10 và Android 14: mở "Sửa playlist" từ nút bút chì và từ "Xem tất cả", bấm Xóa hai lần; mở lần lượt mọi bảng | Playlist biến mất, số đếm giảm; bảng nào cũng thấy đủ nút | R05 |
 | T30 | Tắt Wi‑Fi, bật "Tự bật Wi‑Fi", mở ứng dụng khi chưa có báo thức; rồi đặt báo thức. Thử cả trên HyperOS | Mở ứng dụng thì không hỏi và không bật gì; đặt báo thức thì Wi‑Fi bật. Trên HyperOS có câu hỏi lúc đặt; sau đó tab Ngủ và Báo thức nói máy không cho tự bật | R10 |
 | T07 | Âm lượng nhạc về 0 trước khi reo | Vẫn kêu, tắt xong âm lượng về 0 | R09 |

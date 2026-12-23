@@ -51,6 +51,6 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 
 - Android không cho ứng dụng nào tự bật dữ liệu di động.
 - HyperOS (Xiaomi, Android 14) bắt chạm xác nhận mỗi lần ứng dụng bật Wi‑Fi. Lúc người dùng đang ngủ thì không ai chạm, nên phải để Wi‑Fi hoặc dữ liệu di động bật sẵn. Mục "Quyền khác" không có lựa chọn cho phép luôn (Redmi Note 13 Pro 5G, HyperOS 1.0.3).
-- HyperOS có thể tắt ứng dụng và xóa báo thức khi người dùng vuốt đóng ứng dụng. Ứng dụng không tự chặn được, chỉ báo lại ở lần mở sau (R30).
+- HyperOS có thể tắt ứng dụng và xóa báo thức khi người dùng vuốt đóng ứng dụng. Bật "Tự khởi chạy trong nền" cho SleepSpot thì hết (người dùng xác nhận trên Redmi Note 13 Pro 5G, HyperOS 1.0.3). Ứng dụng không tự bật được, chỉ mở đúng trang và báo lại ở lần mở sau (R30).
 - Android cũng không cho ứng dụng tự bật vị trí (GPS). Ứng dụng chỉ mở được đúng trang để người dùng gạt.
 - Khi máy khóa, Spotify không cho đổi playlist. Nếu nghe nhạc khác sau khi đặt báo thức, báo thức phát từ danh sách nghe sau cùng.

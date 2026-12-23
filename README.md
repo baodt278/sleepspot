@@ -40,7 +40,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 3. Mở **Cài đặt › Quyền cần cấp** và cấp:
    - **Truy cập thông báo**: để điều khiển Spotify.
    - **Hiển thị trên ứng dụng khác**: để mở Spotify khi màn hình đang tắt.
-   - Trên MIUI: cho phép hiện trên màn hình khóa, mở cửa sổ khi chạy nền, tự khởi chạy, và bỏ hạn chế pin.
+   - Trên MIUI và HyperOS: cho phép hiện trên màn hình khóa, mở cửa sổ khi chạy nền, tự khởi chạy, và bỏ hạn chế pin.
 4. Vào tab **Báo thức**, chạm **Thử báo thức sau 15 giây** trước khi dùng thật.
 
 ## Cập nhật hoạt động thế nào
@@ -94,7 +94,7 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 
 1. You need Android 10 or later, with Spotify installed.
 2. Download `SleepSpot-….apk` from the [latest release](../../releases/latest) and open it.
-3. In **Settings › Permissions**, allow **Notification access** (controls Spotify) and **Display over other apps** (opens Spotify while the screen is off). On MIUI, also allow showing on the lock screen, pop-ups from the background and autostart, and remove battery limits.
+3. In **Settings › Permissions**, allow **Notification access** (controls Spotify) and **Display over other apps** (opens Spotify while the screen is off). On MIUI and HyperOS, also allow showing on the lock screen, pop-ups from the background and autostart, and remove battery limits.
 4. In the **Alarm** tab, tap **Test the alarm in 15 seconds** before you rely on it.
 
 ### Updates and privacy

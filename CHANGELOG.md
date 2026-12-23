@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.9.3
+
+- Trên Xiaomi, nút "Tự khởi chạy trong nền" mở thẳng danh sách của máy; trước đây mở nhầm trang không có công tắc này trên HyperOS (R30).
+- "Không hạn chế pin" là dòng riêng, có dấu đã cấp (R30).
+
 ## 2.9.2
 
 - Máy khóa và Spotify kẹt ở "đang kết nối" thì ứng dụng đổi cách bấm phát, thay vì lặp mãi lệnh Spotify không nghe (R07).

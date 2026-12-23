@@ -5,6 +5,7 @@ import static vn.local.sleepspot.ui.widget.Ui.*;
 
 import android.content.*;
 import android.net.Uri;
+import android.os.PowerManager;
 import android.provider.Settings;
 import android.widget.*;
 import vn.local.sleepspot.R;
@@ -78,17 +79,28 @@ final class SettingsTab {
                 Settings.canDrawOverlays(a), new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, me));
         row(a, c, R.drawable.ic_lock, tr("settings.lock_screen"), tr("settings.lock_screen_why"),
                 yes(a, Xiaomi.ON_LOCK, Xiaomi.POP_UP), new Intent("miui.intent.action.APP_PERM_EDITOR").putExtra("extra_pkgname", a.getPackageName()));
-        row(a, c, R.drawable.ic_battery, tr("settings.autostart"), tr("settings.autostart_why"),
-                yes(a, Xiaomi.AUTOSTART), details(a));
+        if (Xiaomi.is()) row(a, c, R.drawable.ic_alarm, tr("settings.autostart"), tr("settings.autostart_why"), yes(a, Xiaomi.AUTOSTART), autostart(a));
+        row(a, c, R.drawable.ic_battery, tr("settings.battery"), tr("settings.battery_why"),
+                a.getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(a.getPackageName()) ? true : null, details(a));
     }
     /** Only a clear yes counts; whatever else such a phone says, the row stays a way to look. */
     private static Boolean yes(Screen a, int... what) {
         for (int w : what) if (!Boolean.TRUE.equals(Xiaomi.allows(a, w))) return null;
         return true;
     }
+    /** Xiaomi's list of apps that may start by themselves. HyperOS no longer has the switch on the app's own page. */
+    static Intent[] autostart(Screen a) {
+        return new Intent[]{new Intent().setClassName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"),
+                new Intent("miui.intent.action.OP_AUTO_START")};
+    }
+    /** The first page this phone has, or else the app's own. */
+    static void open(Screen a, Intent... pages) {
+        for (Intent i : pages) try { a.startActivity(i); return; } catch (ActivityNotFoundException | SecurityException e) { Journal.warn("settings page", e); }
+        a.startActivity(details(a));
+    }
     static Intent details(Screen a) { return new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + a.getPackageName())); }
 
-    private static void row(Screen a, LinearLayout parent, int icon, String name, String why, Boolean ok, Intent open) {
+    private static void row(Screen a, LinearLayout parent, int icon, String name, String why, Boolean ok, Intent... open) {
         LinearLayout r = box(a, false);
         r.setPadding(0, dp(a, 9), 0, dp(a, 9));
         boolean done = ok != null && ok;
@@ -100,11 +112,7 @@ final class SettingsTab {
             s.setPadding(dp(a, 14), dp(a, 8), dp(a, 14), dp(a, 8));
         }
         r.addView(s);
-        r.setOnClickListener(v -> {
-            try { a.startActivity(open); } catch (Exception e) {
-                a.startActivity(details(a));
-            }
-        });
+        r.setOnClickListener(v -> open(a, open));
         parent.addView(r);
     }
 }
