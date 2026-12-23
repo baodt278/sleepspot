@@ -2,7 +2,7 @@
 
 ## Tự động
 
-`./check.sh <thư mục platform>` kiểm tra quy tắc giữa các lớp, các file ngôn ngữ, rồi chạy test. `build.sh` gọi nó trước tiên, và GitHub chạy lại mỗi lần đẩy mã lên. Không cần tải thêm gì.
+`./check.sh <thư mục platform>` kiểm tra tài liệu, quy tắc giữa các lớp, các file ngôn ngữ, rồi chạy test. `build.sh` chạy nó cùng lúc với việc build, và GitHub chạy lại mỗi lần đẩy mã lên.
 
 | Test | Yêu cầu |
 |---|---|
@@ -20,8 +20,10 @@
 | `SumTest` | R12 |
 | `ReleaseTest` | R16, C03 |
 | `PrefsTest` | C01 |
+| `DefaultsTest` | C06, R13 |
 | `check_lang.py` | R15: đủ câu, đúng chỗ điền số, không còn chữ nằm trong mã |
-| `check_layers.py` | C01, C05, quy tắc kiến trúc |
+| `check_layers.py` | C01, C05, C06, quy tắc kiến trúc |
+| `check_docs.py` | Mã yêu cầu, test và phiên bản trong tài liệu khớp với mã |
 
 ## Trên máy thật
 
@@ -29,7 +31,7 @@ Phần dính tới Spotify, màn hình khóa và âm lượng chỉ thử đư�
 
 | Mã | Các bước | Kết quả đúng | Yêu cầu |
 |---|---|---|---|
-| T01 | Cài mới, trả lời các câu hỏi, thử nút quay lại | Đi hết 4 câu, lựa chọn được lưu | R17 |
+| T01 | Cài mới, trả lời các câu hỏi, thử nút quay lại | Đi hết 4 câu; ba câu sau chỉ có hai nút Có, Không, nút nổi màu là câu trả lời hiện tại; lựa chọn được lưu | R17 |
 | T02 | Cài đè lên bản phát hành trước | Không bị hỏi lại, thiết lập và quyền còn nguyên | C01, R17 |
 | T03 | Đặt báo thức, tắt màn hình, mở khóa kiểu vuốt | Bài mới từ playlist đang bật | R04, R08 |
 | T04 | Như T03 với máy khóa bằng mã PIN hoặc vân tay | Playlist được nạp lúc đặt, reo khi máy vẫn khóa | R07 |
@@ -62,7 +64,7 @@ Phần dính tới Spotify, màn hình khóa và âm lượng chỉ thử đư�
 | T23 | Chọn lần lượt từng hình động và từng kiểu đồng hồ rồi về tab Ngủ; đo bằng `adb shell dumpsys gfxinfo vn.local.sleepspot` | Đọc rõ giờ trên mọi thẻ; khoảng 60 hình mỗi giây, "Missed Vsync" bằng 0 | R13, R26 |
 | T24 | Bấm "Đổi hình ngẫu nhiên"; mở "Sửa playlist", chọn một hình rồi "Thôi", chọn lại rồi "Lưu" | Mọi hình đổi; Thôi thì giữ hình cũ, Lưu thì hiện hình mới | R27 |
 | T25 | Vuốt chéo khoảng 45 độ bắt đầu từ một dải và từ thanh kéo; vuốt gần ngang | Vuốt chéo thì chỉ trang cuộn, dải đứng yên; gần ngang thì chỉ dải trượt | R25 |
-| T26 | Bật tắt vài playlist liên tiếp, cuộn hết tab Giao diện khi mọi mục đang mở (`GLIDE`), xem `gfxinfo framestats` | Không hình nào trễ quá 50 ms, trang không nhảy chỗ | R26 |
+| T26 | Bật tắt vài playlist liên tiếp, cuộn hết tab Giao diện khi mọi mục đang mở, xem `gfxinfo framestats` | Không hình nào trễ quá 50 ms, trang không nhảy chỗ | R26 |
 | T27 | Đặt báo thức trên máy có khóa: khi mất mạng; khi có mạng; ngay sau khi buộc dừng Spotify; khi Spotify đang giữ đúng playlist đó và tạm dừng (chỉ bật một playlist). Theo dõi bằng `adb logcat -s SleepSpot` | Không mở trang nào ngoài playlist đã khai báo; mất mạng thì sang Spotify một lần rồi về, thẻ báo thức có nút "Nạp playlist"; các trường hợp khác nạp xong trong 45 giây; âm lượng trở về như cũ | R28, R07 |
 | T28 | Đang nạp thì quay lại ứng dụng; hủy rồi đặt lại ngay; đổi giờ khi đang nạp | Không bị kéo sang Spotify nữa; chỉ một lượt nạp chạy; âm lượng trở về như cũ | R28 |
 | T29 | Cài đặt › Báo lỗi: gõ mô tả, cuộn xem, chép, gửi file, đăng lên GitHub; làm ứng dụng dừng đột ngột rồi mở lại xem | File có mô tả, thông tin máy và nhật ký, có dòng `CRASH`; không có lời chào tự viết hay tọa độ | R29 |
@@ -73,9 +75,29 @@ Máy MIUI chặn `adb shell input`, nên có `TestReceiver` để bấm hộ. Ch
 adb shell am broadcast -n vn.local.sleepspot/.TestReceiver -a SET --ei sec 20
 ```
 
-Các lệnh khác nằm trong `TestReceiver.java`.
+Các lệnh khác nằm trong `TestReceiver.kt`.
+
+`TAP` tìm chữ theo cách trình đọc màn hình làm, nên bấm được thứ gì nghĩa là trình đọc màn hình cũng thấy nó. `TOUCH` kéo ngón tay trên một mảnh theo tên (`StopView`, `Row`, `Ticks`, `VolumeBars`, `SleepArc`, `GearWheel`, `Dial`).
+
+## So hai bản với nhau
+
+Khi viết lại mã mà không đổi giao diện, chụp cùng một loạt màn hình trên hai bản rồi so từng điểm ảnh: tắt hiệu ứng của máy (mọi hình động đứng yên), đặt cùng một giờ, cùng thiết lập. Bản 3.0 đã được so với 2.9.3 như vậy trên máy ảo Android 14: 50 màn hình, gồm đủ 16 kiểu đồng hồ, 20 bộ màu, 19 hình nền.
+
+Giao diện Compose dựng chữ hơi khác nên không khớp từng điểm ảnh. Phần này đã được đặt cạnh nhau để so bằng mắt.
+
+## Đo độ mượt
+
+Máy ảo phải vẽ bằng chip đồ họa thật (`-gpu host`). Vẽ bằng phần mềm thì mỗi hình đều quá chậm và số đo không nói lên điều gì. Đo ngay sau khi cài, lúc Android chưa biên dịch sẵn mã (`cmd package compile --reset`), rồi ghi lại bằng `atrace … view gfx`. Chỉ tính phần việc của luồng giao diện, trừ thời gian chờ chip đồ họa (`postAndWait`).
+
+| | 2.9.3 | 3.0 |
+|---|---|---|
+| Mở ứng dụng | 0,41 giây | 0,43 giây |
+| Cuộn hết tab Giao diện, mọi mục đang mở: hình lâu nhất | 1 ms | thường 5 ms, có lần 14 ms |
+| Cũng lúc đó, cả thời gian chờ (số giữa) | 16,6 ms | 2 ms |
+| Mở một tab lần đầu | 13 ms | 20 đến 45 ms |
 
 ## Chưa thử được
 
+- Bản 3.0 với Spotify thật, trên Android 10 và trên máy Xiaomi.
 - Chế độ Im lặng riêng của MIUI.
 - Cả một đêm không cắm sạc.

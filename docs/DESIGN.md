@@ -1,6 +1,6 @@
 # Ngôn ngữ thiết kế
 
-Mọi màn hình ghép từ cùng một bộ mảnh. Thêm phần mới thì dùng lại mảnh có sẵn trong `ui/Tiles`, `ui/Screen` và `ui/widget`, đừng vẽ kiểu riêng.
+Mọi màn hình ghép từ cùng một bộ mảnh. Thêm phần mới thì dùng lại mảnh có sẵn trong `ui/Cards`, `ui/Tiles`, `ui/Sheets` và `ui/widget`, đừng vẽ kiểu riêng.
 
 ## Nguyên tắc
 
@@ -14,27 +14,29 @@ Mọi màn hình ghép từ cùng một bộ mảnh. Thêm phần mới thì dù
 
 | Mảnh | Dùng khi | Mã |
 |---|---|---|
-| Thẻ gập | Một nhóm cài đặt; có biểu tượng tròn, tên, giá trị hiện tại | `Screen.fold` |
-| Đầu bảng | Dòng đầu của mọi thẻ mở sẵn và mọi bảng trượt lên | `Tiles.header` |
-| Ô có hình | Chọn một trong vài kiểu; đến 4 kiểu thì xếp hai cột | `Tiles.options`, `Tiles.tile` |
-| Dải trượt | Hơn 4 kiểu: các ô nằm ngang, thanh kéo bên dưới, nút "Xem tất cả" mở bảng cuộn dọc | `Tiles.options`, `Row`, `SlideBar` |
-| Dòng chọn | Chọn một trong nhiều câu chữ | `Tiles.line` |
-| Thước kéo | Một con số theo nấc; giá trị nằm trong bong bóng ngay trên vạch đang chọn | `Screen.ruler`, `VolumeBars` |
-| Nút chọn nhanh | Các giá trị hay dùng, ngay dưới thước | `Tiles.quick` |
-| Công tắc | Bật hoặc tắt; biểu tượng sáng lên khi bật | `Screen.toggle` |
-| Hình động | Nền chuyển động của thẻ và màn hình báo thức; nói rõ chữ nằm bên trái hay ở giữa để hình nhạt đi ở đó | `Motion` |
+| Thẻ gập | Một nhóm cài đặt; có biểu tượng tròn, tên, giá trị hiện tại | `fold` |
+| Đầu bảng | Dòng đầu của mọi thẻ mở sẵn và mọi bảng trượt lên | `Header` |
+| Ô có hình | Chọn một trong vài kiểu; đến 4 kiểu thì xếp hai cột | `Options`, `Tile` |
+| Dải trượt | Hơn 4 kiểu: các ô nằm ngang, thanh kéo bên dưới, nút "Xem tất cả" mở bảng cuộn dọc | `Options`, `Strip`, `SlideBar` |
+| Dòng chọn | Chọn một trong nhiều câu chữ | `Line` |
+| Thước kéo | Một con số theo nấc; giá trị nằm trong bong bóng ngay trên vạch đang chọn | `Ruler`, `Levels`, `VolumeBars` |
+| Nút chọn nhanh | Các giá trị hay dùng, ngay dưới thước | `Usual` |
+| Công tắc | Bật hoặc tắt; biểu tượng sáng lên khi bật | `Toggle` |
+| Hình động | Nền chuyển động của thẻ và màn hình báo thức; nói rõ chữ nằm bên trái hay ở giữa để hình nhạt đi ở đó | `Scenery`, `Motion` |
 | Hình playlist | Nhận ra một playlist; động khi đang bật, đứng yên khi tắt | `Cover` |
-| Xuất hiện | Các mảnh hiện lần lượt khi mở trang, thẻ hoặc bảng | `Enter` |
-| Vệt sáng | Lướt qua nút màu nhấn | `Glint` |
-| Lời nhắc | Điều nên biết, không bấm được | `Tiles.tip` |
-| Thẻ chuyển màu | Mốc giờ và báo thức; thanh vạch cho biết số chu kỳ | `Ui.card`, `CycleBar` |
+| Xuất hiện | Các mảnh hiện lần lượt khi mở trang hoặc bảng | `Modifier.piece` |
+| Vệt sáng | Lướt qua nút màu nhấn | `Pill(main = true)` |
+| Bảng trượt lên | Hỏi thêm một việc rồi quay lại; hai nút ở cuối, nút chính bên phải | `Shell.show`, `Buttons` |
+| Có hay không | Câu hỏi chỉ có hai câu trả lời: hai nút thường, không hình; nút đang chọn có màu nhấn | `Pill` |
+| Lời nhắc | Điều nên biết, không bấm được | `Tip` |
+| Thẻ chuyển màu | Mốc giờ và báo thức; thanh vạch cho biết số chu kỳ | `Scenery`, `CycleBar` |
 
 ## Chuyển động
 
-- Thứ gì chuyển động cũng lấy nhịp từ `Beat`: cả trang vẽ chung một nhịp, 60 hình mỗi giây, phần khuất thì dừng. Đừng tự đặt hẹn giờ.
+- Thứ gì chuyển động cũng lấy nhịp từ `Beat`: cả trang vẽ chung một nhịp, 60 hình mỗi giây, phần khuất thì dừng. Đừng tự đặt hẹn giờ. Chỉ đọc nhịp trong lúc vẽ (`Moving` làm sẵn việc này), đọc ở chỗ khác thì Compose dựng lại cả mảnh ở mỗi hình.
 - Hình lặp lại thì vẽ một lần thành `Layer` rồi dời đi, đừng vẽ lại từng nét ở mỗi hình.
-- Ô trong dải (`Row`), dòng trong bảng (`Tiles.all`) và ruột thẻ gập (`Later`) chỉ được tạo khi sắp nhìn thấy. Đổi một ô thì sửa đúng ô đó, đừng gọi `render()` nếu phần khác không đổi.
-- Phần kéo ngang chỉ nhận ngón tay khi vuốt gần ngang (`Row.across`).
+- Trang, dải trượt và bảng dài đều là danh sách "lazy": chỉ dựng phần sắp nhìn thấy. Trang dựng trước một màn hình, làm dần vào lúc rảnh, để cuộn không khựng. Lúc rảnh chỉ có khi các hình không phải chờ nhau, `Beat` lo việc đó.
+- Phần kéo ngang chỉ nhận ngón tay khi vuốt gần ngang (`across`).
 - Máy tắt hiệu ứng thì mọi thứ đứng yên và vẫn đọc được.
 
 ## Số đo
@@ -43,7 +45,7 @@ Mọi màn hình ghép từ cùng một bộ mảnh. Thêm phần mới thì dù
 - Biểu tượng tròn 40, hình bên trong 21. Khoảng cách giữa hai thẻ 16, giữa hai ô 10.
 - Chữ: tiêu đề trang 28, đầu bảng 18, tên mục 16, ghi chú 13.
 - Số to dùng chữ đậm, màu chữ thường, không quá 44. Nét mảnh chỉ dành cho mặt đồng hồ.
-- Màu luôn lấy từ `Ui` (BG, CARD, GOLD, ON, TEXT, DIM), không viết mã màu riêng, trừ chữ trắng trên thẻ chuyển màu.
+- Màu luôn lấy từ `LocalTheme` (bg, card, accent, onAccent, text, dim, good, bad), không viết mã màu riêng, trừ chữ trắng trên thẻ chuyển màu.
 
 ## Biểu tượng ứng dụng
 

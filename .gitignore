@@ -6,3 +6,5 @@ dist/
 sdk/
 *.apk
 *.idsig
+.idea/
+*.iml

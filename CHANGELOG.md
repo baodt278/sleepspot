@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 3.0
+
+- Toàn bộ mã viết lại bằng Kotlin, giao diện viết lại bằng Jetpack Compose. Thiết lập và báo thức đang chờ giữ nguyên khi cập nhật (C01).
+- Đang chỉnh âm lượng, thời gian hay một công tắc thì dòng tóm tắt trên thẻ đổi theo ngay (R22).
+- Ba câu hỏi có hay không ở lần mở đầu tiên chỉ còn hai nút, bỏ hình nền, dấu ✓ ✕ và dòng "Đổi lại lúc nào cũng được" (R17).
+- Giá trị mặc định chuyển ra `assets/defaults` (C06).
+- Ứng dụng nặng 1,6 MB, trước là 0,35 MB, vì có thêm Compose (C07).
+
 ## 2.9.3
 
 - Trên Xiaomi, nút "Tự khởi chạy trong nền" mở thẳng danh sách của máy; trước đây mở nhầm trang không có công tắc này trên HyperOS (R30).

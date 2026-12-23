@@ -21,7 +21,7 @@ ALLOWED = {
 PARTS = {"MainActivity", "RingActivity", "AlarmService", "MediaAccess", "PrepareReceiver", "BootReceiver", "UpdateJob", "ApkProvider", "ReportProvider", "TestReceiver"}
 
 errors = []
-for f in sorted(SRC.rglob("*.java")):
+for f in sorted(SRC.rglob("*.kt")):
     layer = ".".join(f.relative_to(SRC).parts[:-1])
     where = f.relative_to(ROOT)
     if layer not in ALLOWED:
@@ -34,9 +34,23 @@ for f in sorted(SRC.rglob("*.java")):
         if used[1] != "R" and target != layer and target not in ALLOWED[layer]:
             errors.append(f"{where}: {layer or 'top'} may not use {target or 'top'}.{used[1]}")
     if layer == "core" and re.search(r"\bandroidx?\.", code):
-        errors.append(f"{where}: core must stay plain Java")
-    if "getSharedPreferences" in code and f.name != "Prefs.java":
+        errors.append(f"{where}: core must stay plain Kotlin, without Android")
+    if "getSharedPreferences" in code and f.name != "Prefs.kt":
         errors.append(f"{where}: settings are read and written through Prefs")
+
+for f in sorted([*(ROOT / "src").rglob("*.java"), *(ROOT / "test").rglob("*.java")]):
+    errors.append(f"{f.relative_to(ROOT)}: the app is written in Kotlin")
+
+# What the app starts with stands in assets/defaults, so that it can be changed without touching code.
+for f in sorted(SRC.rglob("*.kt")):
+    for n, line in enumerate(f.read_text().split("\n"), 1):
+        if "spotify:playlist:" in line and f.name not in ("Defaults.kt", "SpotifyLink.kt") or re.search(r"37i9dQZ\w{10}", line):
+            errors.append(f"{f.relative_to(ROOT)}:{n}: playlists belong in assets/defaults/playlists.properties")
+prefs = (SRC / "data/Prefs.kt").read_text()
+kept = set(re.findall(r'= (?:flag|int|long|text)\("(\w+)"\)', prefs))
+given = set(re.findall(r"^(\w+)=", (ROOT / "assets/defaults/settings.properties").read_text(), flags=re.M))
+for n in sorted(kept ^ given):
+    errors.append(f"assets/defaults/settings.properties: {n} is {'missing' if n in kept else 'not a setting in Prefs'}")
 
 manifest = (ROOT / "AndroidManifest.xml").read_text()
 named = set(re.findall(r'<(?:activity|service|receiver|provider) android:name="\.(\w+)"', manifest))

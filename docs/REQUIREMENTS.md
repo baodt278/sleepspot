@@ -22,7 +22,7 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | R14 | Hiệu ứng nút bấm và âm thanh khi chọn; thêm được âm thanh riêng dưới 3 giây | 2.1, 2.2 |
 | R15 | Tiếng Việt và tiếng Anh; mỗi ngôn ngữ là một ô có lời chào riêng, thêm ngôn ngữ chỉ bằng một file, câu chưa dịch hiện tiếng Anh | 2.1, một file mỗi ngôn ngữ từ 2.4 |
 | R16 | Tự tìm và tải bản mới từ GitHub mỗi lần mở ứng dụng và vài lần mỗi ngày ở chế độ nền; thẻ báo bản mới nằm đầu trang cho đến khi cài; người dùng chạm để cài | 2.1, mỗi lần mở từ 2.5 |
-| R17 | Lần mở đầu tiên hỏi ngôn ngữ, tự kéo âm lượng, tự bật Wi‑Fi, nạp sẵn playlist; người cập nhật từ bản cũ không bị hỏi. Ngôn ngữ của máy được chọn sẵn | 2.3, chọn sẵn từ 2.4 |
+| R17 | Lần mở đầu tiên hỏi ngôn ngữ, tự kéo âm lượng, tự bật Wi‑Fi, nạp sẵn playlist; người cập nhật từ bản cũ không bị hỏi. Ngôn ngữ của máy được chọn sẵn. Ngôn ngữ chọn bằng ô, ba câu còn lại trả lời bằng hai nút Có, Không, không kèm hình hay lời nhắc | 2.3, chọn sẵn từ 2.4, hai nút từ 3.0 |
 | R18 | Năm cách chọn giờ: bánh răng, cuộn phẳng, mặt đồng hồ, nút cộng trừ, bàn phím số; có hình minh họa và nút mở thử | 2.4 |
 | R19 | Bảng xác nhận nói rõ ngày reo, ngủ được mấy chu kỳ, còn bao lâu, phát gì, âm lượng nào, có đang mất mạng không | 2.4 |
 | R20 | Âm lượng chỉnh bằng dãy vạch, thời gian chìm vào giấc ngủ chỉnh bằng cung tròn, kèm ví dụ giờ và nút chọn nhanh | 2.4 |
@@ -46,6 +46,8 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | C03 | Bản cập nhật tải về phải đúng mã SHA‑256, tên gói, khóa ký và số phiên bản cao hơn |
 | C04 | Ứng dụng chỉ gọi mạng tới Spotify, GitHub và, khi người dùng chọn nơi xem thời tiết, Open‑Meteo; Open‑Meteo chỉ nhận tên nơi đã gõ và vị trí làm tròn khoảng 1 km. Không theo dõi người dùng |
 | C05 | Android 10 trở lên; `targetSdkVersion` giữ ở 28 vì Android chỉ cho tự bật Wi‑Fi đến mức đó |
+| C06 | Giá trị mặc định (thiết lập, playlist, bộ màu, danh sách lựa chọn) nằm trong `assets/defaults/`, không viết trong mã |
+| C07 | Mọi thứ tải về để build (trình biên dịch, thư viện) có phiên bản cố định và được so mã SHA‑256 trong kho mã |
 
 ## Giới hạn đã biết
 

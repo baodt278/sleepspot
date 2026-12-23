@@ -13,8 +13,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      # Layers, unit tests, then a full build. The APK is signed with a throwaway key and is not kept.
+      # Not the one of the runner, so that every build is made by the same compiler and libraries
+      - uses: actions/cache@v4
+        with:
+          path: |
+            sdk/kotlin/kotlinc
+            sdk/libs
+          key: ${{ hashFiles('tools/get_kotlin.sh', 'tools/libs.py', 'tools/libs.lock') }}
+      - run: tools/get_kotlin.sh && python3 tools/libs.py
+      # Documents, layers, unit tests, then a full build. The APK is signed with a throwaway key and is not kept.
       - run: |
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          [ -d "$ANDROID_HOME/platforms/android-34" ] && [ -d "$ANDROID_HOME/build-tools/34.0.0" ] || yes | "$sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
-          ./build.sh "$ANDROID_HOME/platforms/android-34" "$ANDROID_HOME/build-tools/34.0.0"
+          [ -d "$ANDROID_HOME/platforms/android-37.2" ] && [ -d "$ANDROID_HOME/build-tools/37.0.0" ] || yes | "$sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+          ./build.sh "$ANDROID_HOME/platforms/android-37.2" "$ANDROID_HOME/build-tools/37.0.0"

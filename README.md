@@ -49,7 +49,7 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 
 ## Dành cho người phát triển
 
-[Yêu cầu](docs/REQUIREMENTS.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Thiết kế](docs/DESIGN.md) · [Kiểm thử](docs/TESTING.md) · [Quy trình phát hành](docs/RELEASING.md) · [Nhật ký thay đổi](CHANGELOG.md)
+[Yêu cầu](docs/REQUIREMENTS.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Thiết kế](docs/DESIGN.md) · [Kiểm thử](docs/TESTING.md) · [Quy trình phát hành](docs/RELEASING.md) · [Quyết định](docs/adr/) · [Bài học](docs/LESSONS.md) · [Nhật ký thay đổi](CHANGELOG.md)
 
 ## Quyền riêng tư
 
@@ -105,20 +105,24 @@ The notes for a problem report stay on the phone and are never sent by themselve
 
 ### Build
 
-No Gradle: plain Java and the Android command-line tools. You need JDK 17 or later, the Android 14 platform and build-tools 34.
+No Gradle: Kotlin, Jetpack Compose and the Android command-line tools. You need JDK 17 or later, Python 3, the Android 37.2 platform and build-tools 37. The first two lines download the Kotlin compiler (91 MB, from JetBrains) and the libraries (23 MB, from Google and Maven Central) into `sdk/`, and check them against the SHA-256 kept here.
 
 ```bash
-./build.sh "$ANDROID_HOME/platforms/android-34" "$ANDROID_HOME/build-tools/34.0.0"
+tools/get_kotlin.sh
+python3 tools/libs.py
+./build.sh "$ANDROID_HOME/platforms/android-37.2" "$ANDROID_HOME/build-tools/37.0.0"
 ```
 
-The build first checks the rules between the code's layers and the language files, then runs the unit tests; `./check.sh <platform dir>` does only that.
+The build also checks the documents, the rules between the code's layers and the language files, and runs the unit tests; `./check.sh <platform dir>` does only that.
 
-The first build creates a local `debug.keystore`, which is ignored by Git. A build signed with your own key cannot install over an official release. `tools/` holds the scripts that generate the click sounds and theme styles.
+The first build creates a local `debug.keystore`, which is ignored by Git. A build signed with your own key cannot install over an official release. What the app starts with, such as its playlists, themes and usual settings, stands in `assets/defaults/` and can be changed without touching code. `tools/make_sounds.py` made the click sounds.
 
 ### How the project is organised
 
-These documents are in Vietnamese: [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [design](docs/DESIGN.md), [testing](docs/TESTING.md), [development and releases](docs/RELEASING.md), [changelog](CHANGELOG.md).
+These documents are in Vietnamese: [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [design](docs/DESIGN.md), [testing](docs/TESTING.md), [development and releases](docs/RELEASING.md), [decisions](docs/adr/), [lessons](docs/LESSONS.md), [changelog](CHANGELOG.md).
 
 ---
+
+Built with [Kotlin](https://kotlinlang.org/) and [Jetpack Compose](https://developer.android.com/compose), both under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 SleepSpot is an independent project, not affiliated with or endorsed by Spotify.

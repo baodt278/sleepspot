@@ -7,14 +7,30 @@ SRC = ROOT / "src/vn/local/sleepspot"
 LANG = ROOT / "assets/lang"
 BASE = "en"                 # as Lang.BASE
 FULL = {"en", "vi"}         # these must have every text; others may lack some and show English there
-# Keys put together while the app runs: the start of the key, and where the rest comes from.
-BUILT = {"theme.": ("ui/widget/Theme.java", r'new Theme\("(\w+)"'), "sound.": ("ui/widget/Clicks.java", r'BUILT_IN = \{(.*?)\}'),
-         "hello.": ("core/Greeting.java", r'IDS = \{(.*?)\}'), "motion.": ("ui/widget/Motion.java", r'IDS = \{(.*?)\}'),
-         "cover.": ("ui/widget/Cover.java", r'IDS = \{(.*?)\}'),
-         "sky.": ("core/Weather.java", r'SKIES = \{(.*?)\}'), "advice.": ("core/Weather.java", r'ADVICE = \{(.*?)\}')}
+DEFAULTS = ROOT / "assets/defaults"
+
+def ids(file, pattern):
+    """The words in the first place in the code, or in assets/defaults, that fits; there must be one."""
+    text = (DEFAULTS / file if file.endswith(".properties") else SRC / file).read_text(encoding="utf-8")
+    return [w for part in re.findall(pattern, text, flags=re.S | re.M) for w in re.findall(r"\w+", part)]
+
+# Keys put together while the app runs, by how they start: {} is each of the words found there.
+LIST = r"= listOf\((.*?)\)"
+BUILT = {"theme": (["{}"], ids("themes.properties", r"^all=([^\n]*)")),
+         "ringback": (["{}"], ["match_the_app"] + ids("themes.properties", r"^ringbacks=([^\n]*)")),
+         "sound": (["{}"], ids("lists.properties", r"^sounds=([^\n]*)")),
+         "hello": (["{}", "{}_note"], ids("lists.properties", r"^greetings=([^\n]*)")),
+         "motion": (["{}"], ids("ui/widget/Motion.kt", "IDS " + LIST)),
+         "cover": (["{}"], ids("ui/widget/Cover.kt", "IDS " + LIST)),
+         "clock": (["{}"], ids("ui/widget/ClockFace.kt", "NAMES " + LIST)),
+         "press": (["{}"], ids("ui/widget/Press.kt", r"names\(\): List<String> " + LIST)),
+         "picker": (["style_{}"], ids("ui/widget/TimeInput.kt", r"names\(\): List<String> " + LIST)),
+         "stop": (["{}", "{}_note"], ids("ui/widget/StopView.kt", "WAYS " + LIST)),
+         "sky": (["{}"], ids("core/Weather.kt", "SKIES " + LIST)),
+         "advice": (["{}"], ids("core/Weather.kt", "ADVICE " + LIST)),
+         "settings": (["{}", "{}_why"], ids("ui/SettingsTab.kt", r'PermissionRow\(R\.drawable\.\w+, "(\w+)"')),
+         "welcome": (["{}_why"], ids("ui/Welcome.kt", r'Question\([^"]*"welcome\.(\w+)"'))}
 HEAD = {"language", "hello"}      # a language about itself, read by data/Languages
-# Names of playlists are data, not texts.
-NOT_TEXT = {"Playlists.java"}
 
 errors, notes = [], []
 
@@ -35,28 +51,36 @@ def read(f):
         out[key] = value
     return out
 
+all_ = {f.stem: read(f) for f in sorted(LANG.glob("*.properties"))}
+base = all_[BASE]
+groups = {k.partition(".")[0] for k in base}
+
 used = {}
-for f in sorted(SRC.rglob("*.java")):
+for f in sorted(SRC.rglob("*.kt")):
     code = re.sub(r"/\*.*?\*/", lambda m: "\n" * m[0].count("\n"), f.read_text(encoding="utf-8"), flags=re.S)
     for n, line in enumerate(code.split("\n"), 1):
         line = re.sub(r'("(?:\\.|[^"\\])*")|//.*', lambda m: m[1] or "", line)
-        for key in re.findall(r'\btr\("([^"]*)"', line):
-            used.setdefault(key, f"{f.name}:{n}")
-        if f.name not in NOT_TEXT:
-            for s in re.findall(r'"((?:\\.|[^"\\])*)"', line):
-                if re.search(r"[À-ÖØ-öø-ỹ]", s) and not s.startswith("(?"):     # a pattern is looked for, not shown
-                    errors.append(f"{f.name}:{n}: put this text in assets/lang: {s[:40]}")
+        line = re.sub(r'(Defaults\.\w+\()"[^"]*"', r"\1", line)        # names in assets/defaults look like keys
+        for s in re.findall(r'"((?:\\.|[^"\\])*)"', line):
+            if re.search(r"[À-ÖØ-öø-ỹ]", s) and not s.startswith("(?"):     # a pattern is looked for, not shown
+                errors.append(f"{f.name}:{n}: put this text in assets/lang: {s[:40]}")
+            group = s.partition(".")[0]
+            # Any key in quotes counts, as many go through a variable first. Names of files look alike.
+            if re.fullmatch(r"[a-z]+\.\w+", s) and group in groups and not re.search(r"\.(apk|part|txt)$", s):
+                used.setdefault(s, f"{f.name}:{n}")
+            elif group in groups and re.match(r"[a-z]+\.(\w*\$|$)", s):
+                if group not in BUILT:
+                    errors.append(f"{f.name}:{n}: tell BUILT in {pathlib.Path(__file__).name} what \"{s}\" can become")
+                    continue
+                forms, words = BUILT[group]
+                for i in words:
+                    for form in forms:
+                        used.setdefault(f"{group}.{form.format(i)}", f"{f.name}:{n}")
+used.update({f"welcome.{BUILT['welcome'][0][0].format(i)}": "Welcome.kt" for i in BUILT["welcome"][1]})
+for group, (_, words) in BUILT.items():
+    if not words:
+        errors.append(f"{pathlib.Path(__file__).name}: no words found for {group}, its pattern must fit the code")
 
-for start, (name, pattern) in BUILT.items():
-    if used.pop(start, None):
-        found = re.findall(pattern, (SRC / name).read_text(encoding="utf-8"), flags=re.S)
-        for i in re.findall(r"\w+", " ".join(found)):
-            used[start + i] = name
-            if start == "hello.":
-                used[start + i + "_note"] = name
-
-all_ = {f.stem: read(f) for f in sorted(LANG.glob("*.properties"))}
-base = all_[BASE]
 for key, where in used.items():
     if key not in base:
         errors.append(f"{where}: {key} is not in {BASE}.properties")
