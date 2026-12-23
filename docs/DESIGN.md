@@ -47,7 +47,7 @@ Mọi màn hình ghép từ cùng một bộ mảnh. Thêm phần mới thì dù
 
 ## Biểu tượng ứng dụng
 
-Trăng màu nhấn ôm ba vạch nhạc trắng, trên nền chuyển màu của thẻ trong bộ màu mặc định. Có bản một màu cho kiểu biểu tượng theo hình nền của Android 13 (`ic_launcher_mono`). Mọi nét nằm trong vòng tròn bán kính 33 ở giữa ô 108, vì mỗi máy cắt viền một kiểu.
+Trăng màu nhấn ở trên, năm vạch nhạc trắng ở dưới, trên nền hoàng hôn từ xanh đêm qua tím đến cam. Có bản một màu cho kiểu biểu tượng theo hình nền của Android 13 (`ic_launcher_mono`). Mọi nét nằm trong vòng tròn bán kính 33 ở giữa ô 108, vì mỗi máy cắt viền một kiểu.
 
 ## Trước khi xong
 

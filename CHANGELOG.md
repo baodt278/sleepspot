@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.9.1
+
+- Biểu tượng mới: trăng ở trên, vạch nhạc bên dưới, nền hoàng hôn (R13).
+
 ## 2.9
 
 - Chuông dự phòng: chọn chuông của máy hoặc một bài nhạc có sẵn trong máy, có nút nghe thử (R06).

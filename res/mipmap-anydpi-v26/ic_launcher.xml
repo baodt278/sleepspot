@@ -1,4 +1,4 @@
-<!-- The moon and the cards' colours of the default theme; the bars are music. monochrome: for the coloured icons of Android 13 -->
+<!-- The moon over a sunset; the bars are music. monochrome: for the coloured icons of Android 13 -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
   <background android:drawable="@drawable/ic_launcher_bg"/><foreground android:drawable="@drawable/ic_launcher_fg"/>
   <monochrome android:drawable="@drawable/ic_launcher_mono"/>
