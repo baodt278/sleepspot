@@ -85,8 +85,8 @@ final class AlarmSheets {
         int lists = Playlists.enabled(a).size();
         line(a, c, R.drawable.ic_music, lists == 0 ? tr("confirm.random_top50")
                 : tr("confirm.random_song", lists), DIM);
-        boolean raise = Prefs.RAISE.get(a);
-        line(a, c, R.drawable.ic_volume, raise ? tr("confirm.volume", Prefs.VOLUME.get(a)) : tr("confirm.volume_phone"), DIM);
+        boolean raise = Prefs.RAISE.get(a), mute = !raise && a.getSystemService(android.media.AudioManager.class).getStreamVolume(android.media.AudioManager.STREAM_MUSIC) == 0;
+        line(a, c, R.drawable.ic_volume, raise ? tr("confirm.volume", Prefs.VOLUME.get(a)) : mute ? tr("confirm.volume_zero") : tr("confirm.volume_phone"), mute ? a.bad() : DIM);
         if (Net.offline(a)) line(a, c, R.drawable.ic_wifi, Net.alone(a) ? tr("confirm.offline_wifi")
                 : Prefs.WIFI.get(a) ? tr("confirm.offline_asks") : tr("confirm.offline"), Net.alone(a) ? DIM : a.bad());
         a.buttons(c, d, tr("confirm.set_alarm"), true, () -> { Alarms.set(a, at[0]); Preload.start(a); a.go(Screen.SLEEP); });

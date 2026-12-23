@@ -18,7 +18,7 @@ public final class Journal {
     /** Settings whose words may be shown; of all other texts only that they changed. */
     private static final Set<String> OPEN = new HashSet<>(Arrays.asList("lang", "theme", "cardMotion", "ringMotion", "loadUri"));
     private static final Set<String> DULL = new HashSet<>(Arrays.asList("placeLooked", "weatherAt", "weatherData", "updAt", "updName", "updNotes", "helloLast"));
-    private static final Set<String> TIMES = new HashSet<>(Arrays.asList("at", "loadAt"));
+    private static final Set<String> TIMES = new HashSet<>(Arrays.asList("at", "loadAt", "missed"));
     private static final ExecutorService out = Executors.newSingleThreadExecutor();
     private static Path file;
     // Android itself holds it only weakly

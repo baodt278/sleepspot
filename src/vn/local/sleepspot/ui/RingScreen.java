@@ -107,8 +107,8 @@ public class RingScreen extends Activity implements Ringing.Screen {
     /** The real alarm may start while the preview is open. */
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); if (preview) recreate(); }
 
-    @Override protected void onResume() { super.onResume(); TestHands.front = this; }
-    @Override protected void onPause() { TestHands.front = null; super.onPause(); }
+    @Override protected void onResume() { super.onResume(); TestHands.front = this; if (Ringing.screen == this) Ringing.front = true; }
+    @Override protected void onPause() { TestHands.front = null; if (Ringing.screen == this) Ringing.front = false; super.onPause(); }
     private void send(String action) { if (preview) finishAndRemoveTask(); else startService(Parts.alarm(this, action)); }
     /** The song Spotify has now, so the preview looks like the real thing. */
     private String sample() {

@@ -24,6 +24,7 @@ public class RingService extends Service {
     private MediaPlayer tone;
     private String uri;
     private int last = -2, sec, silent, tries, oldVolume = -1, oldAlarm = -1, volume;
+    private final Calling calling = new Calling();
     private boolean raise, loud, heard, linked, fixed, ready;      // ready: Spotify already holds the playlist
 
     @Override public IBinder onBind(Intent i) { return null; }
@@ -52,6 +53,7 @@ public class RingService extends Service {
         Preload.stop(this);                  // gives the volume back before it is remembered below
         String loaded = Preload.ready(this, Alarms.next(this));
         Prefs.AT.set(this, 0L);
+        Prefs.MISSED.set(this, 0L);
         wake = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sleepspot:ring");
         wake.acquire((GIVE_UP + 60) * 1000L);
 
@@ -96,8 +98,8 @@ public class RingService extends Service {
                 // queue on play(). A freshly started Spotify also drops the first link, hence the retries.
                 if (!heard) {
                     if (locked()) resume(c);
-                    else if (sec >= 1 && !linked || (c == null && sec == 40)) openLink();
-                    else if (c != null && !Loading.busy(state) && (ready || !Net.offline(RingService.this))) {
+                    else if (!Loading.busy(state) && calling.next(sec, Ringing.front, c != null)) openLink();
+                    else if (linked && c != null && !Loading.busy(state) && (ready || !Net.offline(RingService.this))) {
                         tries++;             // seconds in which it did nothing at all
                         if (tries == 6 && ready) { Journal.note(sec + "s play"); c.getTransportControls().play(); }
                         else if (tries == 6 || tries == 15 || tries == 24) relink(c, state);
@@ -118,15 +120,18 @@ public class RingService extends Service {
     /**
      * Behind a secure lock Spotify's screen cannot open: trying only hides the alarm screen under the lock, and the
      * link never plays. Spotify also ignores every remote command that names a playlist. It does obey play, shuffle
-     * and next, so the song comes from whatever it had last.
+     * and next, so the song comes from whatever it had last. Without a network it can stay "connecting" for good and not
+     * hear play at all, while the play button of a headset gets through; so the ways take turns.
      */
     private void resume(MediaController c) {
         if (c == null) {
             if (sec % 8 == 1) { Journal.note(sec + "s locked, play button"); Spotify.playButton(this); }
-        } else if (tries++ % 3 == 0) {
-            Journal.note(sec + "s locked, play");
-            c.getTransportControls().play();
-        }
+        } else if (tries % 3 == 0) {
+            int way = tries / 3 % 3;
+            Journal.note(sec + "s locked, play " + way);
+            if (way == 0) c.getTransportControls().play(); else if (way == 1) Spotify.playButton(this); else Spotify.playButton(c);
+            tries++;
+        } else tries++;
     }
 
     /** Spotify always starts with the song it had last. Shuffle and skip while still muted, so only the new song is heard. */
@@ -158,13 +163,15 @@ public class RingService extends Service {
         String other = tries > 6 && !fixed ? Playlists.other(this, uri) : uri;
         if (tries > 6 && other.equals(uri) && state == Loading.PAUSED) { Journal.note(sec + "s play"); c.getTransportControls().play(); return; }
         uri = other;
+        calling.opened(sec, Ringing.front);
         openLink();
     }
 
     private void openLink() {
         linked = true;
-        Journal.note(sec + "s open " + uri);
+        Journal.note(sec + "s open " + uri + (Ringing.front ? "" : ", alarm screen not in front"));
         view(uri + ":play");
+        if (tone != null) h.postDelayed(() -> { if (!heard) bringBack(); }, 6000);      // awake already: the stop button must be in reach
     }
 
     private void view(String link) {
@@ -181,7 +188,8 @@ public class RingService extends Service {
     }
 
     private void startTone() {
-        Journal.note("fallback tone, own song=" + Backup.own(this));
+        Journal.note("fallback tone, own song=" + Backup.own(this) + ", alarm screen in front=" + Ringing.front);
+        if (linked && !Ringing.front) bringBack();
         AudioManager am = getSystemService(AudioManager.class);
         if (raise && oldAlarm < 0) {             // the tone has its own volume, which may well be at zero
             oldAlarm = am.getStreamVolume(AudioManager.STREAM_ALARM);

@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2.9.2
+
+- Máy khóa và Spotify kẹt ở "đang kết nối" thì ứng dụng đổi cách bấm phát, thay vì lặp mãi lệnh Spotify không nghe (R07).
+- Spotify khởi động chậm sau khi bật lại máy thì được gọi lại sau 10 giây, không đợi tới 40 giây (R04, R28).
+- Báo thức bị máy xóa khi vuốt đóng ứng dụng: lần mở sau ứng dụng báo và chỉ chỗ sửa (R30).
+- Lúc đặt báo thức, nói rõ nếu âm lượng nhạc đang là 0 (R30).
+
 ## 2.9.1
 
 - Biểu tượng mới: trăng ở trên, vạch nhạc bên dưới, nền hoàng hôn (R13).

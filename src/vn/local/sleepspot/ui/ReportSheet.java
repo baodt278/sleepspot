@@ -101,6 +101,7 @@ final class ReportSheet {
                 + "\nSpotify: " + spotify + ", state " + Spotify.state(a)
                 + "\nAllowed: notifications " + SettingsTab.notifications(a) + ", over other apps " + Settings.canDrawOverlays(a)
                 + ", battery " + a.getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(a.getPackageName())
+                + (Xiaomi.is() ? "\nXiaomi: autostart " + Xiaomi.allows(a, Xiaomi.AUTOSTART) + ", on lock screen " + Xiaomi.allows(a, Xiaomi.ON_LOCK) + ", pop-ups " + Xiaomi.allows(a, Xiaomi.POP_UP) : "")
                 + "\nSecure lock: " + Preload.secure(a) + ", network: " + Net.kind(a)
                 + "\nVolume: music " + volume(am, AudioManager.STREAM_MUSIC) + ", alarm " + volume(am, AudioManager.STREAM_ALARM)
                 + "\nPlaylists: " + Playlists.enabled(a).size() + " on of " + Playlists.all(a).size()

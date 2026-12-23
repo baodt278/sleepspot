@@ -23,7 +23,7 @@ Mọi lớp đều dùng được `core` và `data`.
 
 | Lớp | Việc | File chính |
 |---|---|---|
-| `core` | Chu kỳ ngủ, đọc link Spotify, so phiên bản, phép toán để tắt báo thức, ngôn ngữ. Chạy được không cần điện thoại nên có test | `SleepPlan`, `TimeEntry`, `Gauge`, `SpotifyLink`, `Release`, `Sum`, `Greeting`, `Weather`, `Loading`, `Lang` |
+| `core` | Chu kỳ ngủ, đọc link Spotify, so phiên bản, phép toán để tắt báo thức, ngôn ngữ. Chạy được không cần điện thoại nên có test | `SleepPlan`, `TimeEntry`, `Gauge`, `SpotifyLink`, `Release`, `Sum`, `Greeting`, `Weather`, `Loading`, `Calling`, `Lang` |
 | `data` | Nơi duy nhất đọc và ghi thiết lập, kèm giá trị mặc định; nạp file ngôn ngữ; nhật ký để báo lỗi | `Prefs`, `Journal`, `Languages`, `Store`, `Ringing`, `Parts` |
 | `spotify` | Mở playlist, phát, trộn bài, nạp sẵn, thử phát, bật Wi‑Fi | `Spotify`, `Playlists`, `Attempt`, `Preload`, `TrialPlay`, `Net` |
 | `weather` | Lấy và lưu dự báo từ Open‑Meteo; tìm nơi theo tên hoặc theo vị trí của máy | `Forecast`, `Here` |

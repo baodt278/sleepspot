@@ -12,7 +12,7 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | R04 | Báo thức phát một bài ngẫu nhiên từ các playlist Spotify đang bật | 2.1 |
 | R05 | Thêm, sửa, xóa, khôi phục playlist; kiểm tra link; thử phát | 2.1 |
 | R06 | Spotify không phát được sau thời gian đã chọn (mặc định 30 giây) thì dùng chuông dự phòng: chuông của máy, hoặc một bài người dùng chọn trong máy, được chép vào ứng dụng nên xóa file gốc vẫn reo. Bài đó không phát được thì dùng chuông của máy | 2.1, chỉnh được từ 2.2.2, chọn bài từ 2.9 |
-| R07 | Reo được khi máy khóa bằng vân tay, mã PIN hoặc hình vẽ; nạp sẵn playlist lúc đặt | 2.2.1 |
+| R07 | Reo được khi máy khóa bằng vân tay, mã PIN hoặc hình vẽ; nạp sẵn playlist lúc đặt. Spotify kẹt ở "đang kết nối" thì lần lượt thử lệnh phát và nút phát của tai nghe | 2.2.1 |
 | R08 | Chỉ nghe thấy bài mới, không nghe bài cũ rồi mới đổi | 2.2.2 |
 | R09 | Tự kéo âm lượng khi reo dù máy đang tắt tiếng, xong trả lại như cũ; tắt được | 2.2.2 |
 | R10 | Tự bật Wi‑Fi trước báo thức nếu không có mạng (mặc định tắt); báo trước khi máy đang mất mạng. Chỉ thử bật khi có báo thức; máy nào bắt chạm xác nhận mỗi lần thì ứng dụng nhận ra, nói rõ và không hỏi lúc sắp reo | 2.2.2, nhận ra máy hỏi từ 2.9 |
@@ -35,6 +35,7 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | R27 | Mỗi playlist có một hình động: chia ngẫu nhiên, 12 playlist liền nhau không trùng hình, giữ nguyên khi thêm playlist mới; đổi được cả loạt hoặc chọn riêng từng cái | 2.7 |
 | R28 | Nạp playlist, thử phát và lúc reo chỉ mở những playlist người dùng đã khai báo, không ghé trang nào khác. Mỗi lần nạp mở Spotify tối đa 3 lần và luôn dừng trong khoảng 45 giây; mất mạng thì chỉ mở một lần. Người dùng quay lại ứng dụng thì không kéo họ đi nữa. Chưa nạp được thì nói rõ và có nút nạp lại | 2.8 |
 | R29 | Có nhật ký các bước vừa chạy và lỗi làm ứng dụng dừng, chỉ lưu trên máy. Người dùng xem trọn nội dung rồi tự gửi file, chép hoặc đăng lên GitHub. Không ghi lời chào tự viết, nơi ở; không bao giờ tự gửi | 2.8 |
+| R30 | Báo thức đã qua giờ mà không reo (máy tắt ứng dụng và bỏ luôn báo thức) thì lần mở sau ứng dụng nói rõ báo thức nào bị lỡ, vì sao và mở được trang cài đặt để sửa. Âm lượng nhạc đang bằng 0 mà không cho tự tăng thì báo ngay lúc đặt | 2.9.2 |
 
 ## Ràng buộc
 
@@ -50,5 +51,6 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 
 - Android không cho ứng dụng nào tự bật dữ liệu di động.
 - HyperOS (Xiaomi, Android 14) bắt chạm xác nhận mỗi lần ứng dụng bật Wi‑Fi. Lúc người dùng đang ngủ thì không ai chạm, nên phải để Wi‑Fi hoặc dữ liệu di động bật sẵn. Mục "Quyền khác" không có lựa chọn cho phép luôn (Redmi Note 13 Pro 5G, HyperOS 1.0.3).
+- HyperOS có thể tắt ứng dụng và xóa báo thức khi người dùng vuốt đóng ứng dụng. Ứng dụng không tự chặn được, chỉ báo lại ở lần mở sau (R30).
 - Android cũng không cho ứng dụng tự bật vị trí (GPS). Ứng dụng chỉ mở được đúng trang để người dùng gạt.
 - Khi máy khóa, Spotify không cho đổi playlist. Nếu nghe nhạc khác sau khi đặt báo thức, báo thức phát từ danh sách nghe sau cùng.

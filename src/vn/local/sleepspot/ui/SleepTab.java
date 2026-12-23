@@ -9,7 +9,7 @@ import java.util.*;
 import vn.local.sleepspot.R;
 import vn.local.sleepspot.alarm.Alarms;
 import vn.local.sleepspot.core.SleepPlan;
-import vn.local.sleepspot.data.Prefs;
+import vn.local.sleepspot.data.*;
 import vn.local.sleepspot.spotify.*;
 import vn.local.sleepspot.ui.widget.*;
 
@@ -29,6 +29,7 @@ final class SleepTab {
     void draw() {
         long next = Alarms.next(a);
         if (next > System.currentTimeMillis()) active(next); else a.title(tr("sleep.title"));
+        if (Prefs.MISSED.get(a) != 0) missed(Prefs.MISSED.get(a));
 
         LinearLayout seg = box(a, false);
         seg.setBackground(round(a, 24, CARD));
@@ -64,6 +65,18 @@ final class SleepTab {
         List<SleepPlan.Choice> choices = wakeMode ? SleepPlan.bedtimes(wake, fall, now) : SleepPlan.wakeTimes(bed == 0 ? now : bed, fall);
         for (SleepPlan.Choice c : choices) card(c, wakeMode ? wake : c.at, wakeMode ? c.at : bed);
         if (choices.isEmpty()) a.page.addView(text(a, tr("sleep.too_close"), 16, TEXT, BOLD), wide(a, 12));
+    }
+
+    /** Android gives no reason, but closing the app is the usual one. */
+    private void missed(long at) {
+        LinearLayout c = a.panel(R.drawable.ic_alarm, tr("missed.title", SleepPlan.clock(at)));
+        Tiles.tip(a, c, Xiaomi.is() ? tr("missed.xiaomi") : tr("missed.other"), a.bad());
+        LinearLayout r = box(a, false);
+        r.addView(a.small(tr("missed.known"), v -> { Prefs.MISSED.set(a, 0L); a.render(); }), new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1);
+        p.leftMargin = dp(a, 10);
+        r.addView(a.small(tr("missed.settings"), v -> a.startActivity(SettingsTab.details(a))), p);
+        c.addView(r, wide(a, 12));
     }
 
     /** The card of the pending alarm, in the look it had when it was confirmed. */

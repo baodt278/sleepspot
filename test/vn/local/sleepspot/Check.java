@@ -9,7 +9,7 @@ import vn.local.sleepspot.core.Lang;
 /** A very small test runner, so the project needs no downloads. Every public method of the classes below is one test. */
 public final class Check {
     private static final Class<?>[] TESTS = {vn.local.sleepspot.core.SleepPlanTest.class, vn.local.sleepspot.core.ReleaseTest.class,
-            vn.local.sleepspot.core.SpotifyLinkTest.class, vn.local.sleepspot.core.SumTest.class, vn.local.sleepspot.core.TimeEntryTest.class, vn.local.sleepspot.core.GaugeTest.class, vn.local.sleepspot.core.DealTest.class, vn.local.sleepspot.core.LoadingTest.class, vn.local.sleepspot.core.WifiTryTest.class,
+            vn.local.sleepspot.core.SpotifyLinkTest.class, vn.local.sleepspot.core.SumTest.class, vn.local.sleepspot.core.TimeEntryTest.class, vn.local.sleepspot.core.GaugeTest.class, vn.local.sleepspot.core.DealTest.class, vn.local.sleepspot.core.LoadingTest.class, vn.local.sleepspot.core.CallingTest.class, vn.local.sleepspot.core.WifiTryTest.class,
             vn.local.sleepspot.core.LangTest.class, vn.local.sleepspot.core.GreetingTest.class, vn.local.sleepspot.core.WeatherTest.class, vn.local.sleepspot.data.PrefsTest.class};
 
     public static void main(String[] args) throws Exception {

@@ -10,7 +10,7 @@ import android.os.*;
 import android.view.*;
 import android.widget.*;
 import vn.local.sleepspot.R;
-import vn.local.sleepspot.alarm.Backup;
+import vn.local.sleepspot.alarm.*;
 import vn.local.sleepspot.core.*;
 import vn.local.sleepspot.data.*;
 import vn.local.sleepspot.spotify.*;
@@ -78,6 +78,7 @@ public class MainScreen extends Screen {
         super.onResume();
         TestHands.front = this;
         if (Theme.of(this) != theme || !Lang.id().equals(Prefs.LANGUAGE.get(this))) { recreate(); return; }
+        Alarms.look(this);
         Preload.back(this);
         Preload.front = this::render;
         TrialPlay.back();

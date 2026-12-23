@@ -8,6 +8,7 @@ import vn.local.sleepspot.data.*;
 public final class Alarms {
     /** Spotify can need 30 s or more to start cold, so it is woken this long before the alarm. */
     private static final long PREPARE = 90_000;
+    private static final long LATE = 30_000;       // a sleeping phone may need some seconds
 
     public static long next(Context c) { return Prefs.AT.get(c); }
 
@@ -30,6 +31,15 @@ public final class Alarms {
     public static void restore(Context c) {
         long at = next(c);
         if (at > System.currentTimeMillis()) set(c, at); else if (at != 0) cancel(c);
+    }
+
+    /** The app was opened. An alarm still waiting after its time was thrown away by the phone, together with the app. */
+    public static void look(Context c) {
+        long at = next(c);
+        if (at == 0 || Ringing.on || System.currentTimeMillis() - at < LATE) return;
+        Journal.note("alarm never rang: " + Journal.time(at));
+        cancel(c);
+        Prefs.MISSED.set(c, at);
     }
 
     private static AlarmManager manager(Context c) { return c.getSystemService(AlarmManager.class); }

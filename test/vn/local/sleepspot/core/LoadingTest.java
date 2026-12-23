@@ -24,6 +24,8 @@ public class LoadingTest {
     public void theSecondTryCanWork() { same("1 done 10", run(true, s -> s < 8 ? 0 : 3)); }
     public void offlineItOpensOnlyOnce() { same("0 gave up 9", run(false, s -> s < 5 ? 8 : 0)); }
     public void musicKeptOnThePhonePlaysOffline() { same("0 done 4", run(false, s -> s < 2 ? 8 : 3)); }
-    public void withoutSpotifyItEndsToo() { same("0 gave up 45", run(true, s -> Loading.ABSENT)); }
+    public void withoutSpotifyItEndsToo() { same("2 gave up 45", run(true, s -> Loading.ABSENT)); same("0 gave up 45", run(false, s -> Loading.ABSENT)); }
+    /** After a reboot. */
+    public void aLinkForgottenWhileStartingIsOpenedAgain() { same("1 done 16", run(true, s -> s < 14 ? Loading.ABSENT : 3)); }
     public void changingItsMindAllTheTimeEnds() { yes(run(true, s -> s % 3 == 0 ? 2 : 6).matches("[012] gave up 4\\d")); }
 }

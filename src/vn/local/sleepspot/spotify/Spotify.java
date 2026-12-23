@@ -72,6 +72,11 @@ public final class Spotify {
             c.sendBroadcast(button().putExtra(Intent.EXTRA_KEY_EVENT, new KeyEvent(action, KeyEvent.KEYCODE_MEDIA_PLAY)));
     }
 
+    /** The same button, given to a session that is already there. */
+    public static void playButton(MediaController c) {
+        for (int action : new int[]{KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP}) c.dispatchMediaButtonEvent(new KeyEvent(action, KeyEvent.KEYCODE_MEDIA_PLAY));
+    }
+
     private static Intent button() {
         return new Intent(Intent.ACTION_MEDIA_BUTTON).setComponent(new ComponentName(PACKAGE,
                 "com.spotify.mediasession.mediasession.receiver.MediaButtonReceiver"))

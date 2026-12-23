@@ -77,10 +77,16 @@ final class SettingsTab {
         row(a, c, R.drawable.ic_layers, tr("settings.overlay"), tr("settings.overlay_why"),
                 Settings.canDrawOverlays(a), new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, me));
         row(a, c, R.drawable.ic_lock, tr("settings.lock_screen"), tr("settings.lock_screen_why"),
-                null, new Intent("miui.intent.action.APP_PERM_EDITOR").putExtra("extra_pkgname", a.getPackageName()));
+                yes(a, Xiaomi.ON_LOCK, Xiaomi.POP_UP), new Intent("miui.intent.action.APP_PERM_EDITOR").putExtra("extra_pkgname", a.getPackageName()));
         row(a, c, R.drawable.ic_battery, tr("settings.autostart"), tr("settings.autostart_why"),
-                null, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me));
+                yes(a, Xiaomi.AUTOSTART), details(a));
     }
+    /** Only a clear yes counts; whatever else such a phone says, the row stays a way to look. */
+    private static Boolean yes(Screen a, int... what) {
+        for (int w : what) if (!Boolean.TRUE.equals(Xiaomi.allows(a, w))) return null;
+        return true;
+    }
+    static Intent details(Screen a) { return new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + a.getPackageName())); }
 
     private static void row(Screen a, LinearLayout parent, int icon, String name, String why, Boolean ok, Intent open) {
         LinearLayout r = box(a, false);
@@ -96,7 +102,7 @@ final class SettingsTab {
         r.addView(s);
         r.setOnClickListener(v -> {
             try { a.startActivity(open); } catch (Exception e) {
-                a.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + a.getPackageName())));
+                a.startActivity(details(a));
             }
         });
         parent.addView(r);

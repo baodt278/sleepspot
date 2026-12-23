@@ -10,6 +10,7 @@ import vn.local.sleepspot.core.*;
 public final class Prefs {
     // The alarm
     public static final Key<Long> AT = number("at", 0L);                      // the pending alarm, 0 = none
+    public static final Key<Long> MISSED = number("missed", 0L);              // the last one never rang, 0 = it did, or the user knows
     public static final Key<Integer> SNOOZE = number("snooze", 10);           // minutes, 0 = no snooze button
     public static final Key<Integer> FALLBACK = number("fallback", 30);       // seconds without music before the phone's own alarm sound
     public static final Key<Boolean> BACKUP_OWN = flag("backupOwn", false);   // a song of the user's instead of that sound, see alarm/Backup
