@@ -46,7 +46,8 @@ public class RingService extends Service {
             Prefs.HELLO_LAST.set(this, Ringing.greeting);
         }
         Journal.note("ring, network " + Net.kind(this) + ", locked=" + locked());
-        Net.wake(this);
+        Backup.quiet();
+        Net.wakeAlone(this);
         TrialPlay.stop();
         Preload.stop(this);                  // gives the volume back before it is remembered below
         String loaded = Preload.ready(this, Alarms.next(this));
@@ -96,7 +97,7 @@ public class RingService extends Service {
                 if (!heard) {
                     if (locked()) resume(c);
                     else if (sec >= 1 && !linked || (c == null && sec == 40)) openLink();
-                    else if (c != null && !Loading.busy(state) && !Net.offline(RingService.this)) {
+                    else if (c != null && !Loading.busy(state) && (ready || !Net.offline(RingService.this))) {
                         tries++;             // seconds in which it did nothing at all
                         if (tries == 6 && ready) { Journal.note(sec + "s play"); c.getTransportControls().play(); }
                         else if (tries == 6 || tries == 15 || tries == 24) relink(c, state);
@@ -180,27 +181,17 @@ public class RingService extends Service {
     }
 
     private void startTone() {
-        Journal.note("fallback tone");
-        say(Net.offline(this) ? tr("ring.offline")
-                : tr("ring.no_spotify"));
+        Journal.note("fallback tone, own song=" + Backup.own(this));
         AudioManager am = getSystemService(AudioManager.class);
         if (raise && oldAlarm < 0) {             // the tone has its own volume, which may well be at zero
             oldAlarm = am.getStreamVolume(AudioManager.STREAM_ALARM);
             am.setStreamVolume(AudioManager.STREAM_ALARM, Math.max(1, am.getStreamMaxVolume(AudioManager.STREAM_ALARM)
                     * Prefs.VOLUME.get(this) / 100), 0);
         }
-        for (int type : new int[]{RingtoneManager.TYPE_ALARM, RingtoneManager.TYPE_RINGTONE}) {
-            MediaPlayer p = new MediaPlayer();
-            try {
-                p.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build());
-                p.setDataSource(this, RingtoneManager.getDefaultUri(type));
-                p.setLooping(true);
-                p.prepare();
-                p.start();
-                tone = p;
-                return;
-            } catch (Exception e) { Journal.warn("tone " + type, e); p.release(); }
-        }
+        tone = Backup.start(this);
+        boolean offline = Net.offline(this);
+        if (Backup.ownPlays) say(Prefs.BACKUP_NAME.get(this) + "\n" + (offline ? tr("ring.offline_short") : tr("ring.no_spotify_short")));
+        else say(offline ? tr("ring.offline") : tr("ring.no_spotify"));
     }
 
     private void stopTone() { if (tone != null) { tone.release(); tone = null; } }

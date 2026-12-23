@@ -1,5 +1,14 @@
 # Nhật ký thay đổi
 
+## 2.9
+
+- Chuông dự phòng: chọn chuông của máy hoặc một bài nhạc có sẵn trong máy, có nút nghe thử (R06).
+- Mở ứng dụng khi chưa đặt báo thức không còn xin bật Wi‑Fi (R10).
+- Trên máy bắt xác nhận mỗi lần bật Wi‑Fi, như Xiaomi chạy HyperOS, ứng dụng nói rõ là không tự bật được và nhắc bật Wi‑Fi hoặc dữ liệu di động trước khi ngủ (R10).
+- Trên Android 14, bảng "Sửa playlist" không còn bị dãy hình đẩy mất các nút Xóa, Thử phát và Lưu (R05).
+- Khi mất mạng, nếu Spotify đang giữ sẵn playlist đã nạp thì ứng dụng vẫn bấm phát, để dùng được nhạc đã tải về trong Spotify (R04).
+- Biểu tượng mới cùng kiểu với ứng dụng: trăng và vạch nhạc trên nền chuyển màu; đổi màu theo hình nền trên Android 13 trở lên (R13).
+
 ## 2.8
 
 - Sửa lỗi nhảy qua lại không dứt giữa playlist và Bài hát đã thích khi đặt báo thức lúc mất mạng hoặc mạng chậm. Ứng dụng giờ chỉ mở playlist bạn đã khai báo (R28).

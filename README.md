@@ -18,9 +18,9 @@ Báo thức theo chu kỳ giấc ngủ cho Android, đánh thức bạn bằng m
 - **Giờ dậy theo chu kỳ 90 phút**, tính cả thời gian để chìm vào giấc ngủ. Có chợp mắt 15 và 30 phút, hoặc tự chọn giờ bất kỳ.
 - **Nhạc chuông là bài ngẫu nhiên** từ các playlist bạn bật. Thêm, sửa, xóa playlist, kiểm tra link và thử phát ngay trong ứng dụng.
 - **Chạy cả khi máy khóa** bằng vân tay, mã PIN hoặc hình vẽ. Lúc đó Spotify không cho đổi playlist, nên ứng dụng nạp sẵn một playlist ngay khi bạn đặt báo thức (tắt được trong tab Báo thức).
-- **Có chuông dự phòng**: nếu Spotify không lên tiếng sau 30 giây (chỉnh được từ 10 đến 120 giây), ứng dụng dùng chuông báo thức của máy.
+- **Có chuông dự phòng**: nếu Spotify không lên tiếng sau 30 giây (chỉnh được từ 10 đến 120 giây), ứng dụng dùng chuông báo thức của máy hoặc một bài nhạc bạn chọn trong máy.
 - **Tự kéo âm lượng** khi reo dù máy đang tắt tiếng, xong trả lại như cũ. Tắt được.
-- **Tự bật Wi‑Fi** trước báo thức nếu máy không có mạng (tùy chọn, mặc định tắt).
+- **Tự bật Wi‑Fi** trước báo thức nếu máy không có mạng (tùy chọn, mặc định tắt). Máy Xiaomi chạy HyperOS bắt bấm xác nhận mỗi lần nên không tự bật được.
 - **Năm cách chọn giờ**: bánh răng, cuộn phẳng, mặt đồng hồ, nút cộng trừ hoặc bàn phím số.
 - **Giao diện**: 20 bộ màu, 16 kiểu đồng hồ, 17 hình động trên thẻ.
 - **Màn hình báo thức tùy chỉnh được**: màu nền, hình nền động hoặc hình theo thời tiết, kiểu và cỡ đồng hồ. Lời chào ngẫu nhiên mỗi lần reo, chọn câu có sẵn hoặc tự viết. Có nút xem trước.
@@ -75,9 +75,9 @@ A sleep-cycle alarm for Android that wakes you with a random song from Spotify.
 - **Wake-up times in 90-minute cycles**, including the time you need to fall asleep. 15 and 30-minute naps, or any time you like.
 - **A random song** from the playlists you turn on. Add, edit, delete, check and test playlists in the app.
 - **Works on a locked phone** (fingerprint, PIN or pattern). Spotify cannot switch playlists then, so the app loads one when you set the alarm (can be turned off in the Alarm tab).
-- **Fallback tone**: if Spotify stays silent for 30 seconds (adjustable from 10 to 120), the phone's own alarm sound plays.
+- **Fallback tone**: if Spotify stays silent for 30 seconds (adjustable from 10 to 120), the phone's own alarm or a song you picked from the phone plays.
 - **Sets the volume by itself** while ringing, even on a muted phone, then puts it back. Can be turned off.
-- **Turns on Wi‑Fi** before the alarm if there is no internet (optional, off by default).
+- **Turns on Wi‑Fi** before the alarm if there is no internet (optional, off by default). Not possible on Xiaomi phones with HyperOS, which ask for a tap every time.
 - **Five ways to pick a time**: gears, flat list, clock dial, plus and minus, or a number pad.
 - **Looks**: 20 themes, 16 clock faces, 17 moving pictures for the cards.
 - **Customisable alarm screen**: background, moving picture or one that follows the weather, clock style and size, with a preview. The greeting can be random, ready-made or your own.

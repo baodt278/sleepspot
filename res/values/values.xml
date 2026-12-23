@@ -1,5 +1,4 @@
 <resources>
-  <color name="card">#1A2145</color>
   <style name="Night" parent="@android:style/Theme.DeviceDefault.NoActionBar">
     <item name="android:colorAccent">#FFF6C453</item><item name="android:windowBackground">@color/bgNight</item>
     <item name="android:statusBarColor">#FF0B1026</item><item name="android:navigationBarColor">#FF1A2145</item>

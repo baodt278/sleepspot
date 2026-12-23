@@ -45,6 +45,10 @@ Mọi màn hình ghép từ cùng một bộ mảnh. Thêm phần mới thì dù
 - Số to dùng chữ đậm, màu chữ thường, không quá 44. Nét mảnh chỉ dành cho mặt đồng hồ.
 - Màu luôn lấy từ `Ui` (BG, CARD, GOLD, ON, TEXT, DIM), không viết mã màu riêng, trừ chữ trắng trên thẻ chuyển màu.
 
+## Biểu tượng ứng dụng
+
+Trăng màu nhấn ôm ba vạch nhạc trắng, trên nền chuyển màu của thẻ trong bộ màu mặc định. Có bản một màu cho kiểu biểu tượng theo hình nền của Android 13 (`ic_launcher_mono`). Mọi nét nằm trong vòng tròn bán kính 33 ở giữa ô 108, vì mỗi máy cắt viền một kiểu.
+
 ## Trước khi xong
 
 Xem ở một màu tối và một màu sáng, bằng tiếng Việt và tiếng Anh. Mọi phần kéo được phải kêu theo nấc, rung nhẹ, và không cản cuộn trang.

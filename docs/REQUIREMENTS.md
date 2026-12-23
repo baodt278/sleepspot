@@ -11,11 +11,11 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 | R03 | Đặt báo thức ở giờ bất kỳ bằng bánh xe, chỉnh nhanh ±5 phút trước khi xác nhận | 2.1 |
 | R04 | Báo thức phát một bài ngẫu nhiên từ các playlist Spotify đang bật | 2.1 |
 | R05 | Thêm, sửa, xóa, khôi phục playlist; kiểm tra link; thử phát | 2.1 |
-| R06 | Spotify không phát được sau thời gian đã chọn (mặc định 30 giây) thì dùng chuông của máy | 2.1, chỉnh được từ 2.2.2 |
+| R06 | Spotify không phát được sau thời gian đã chọn (mặc định 30 giây) thì dùng chuông dự phòng: chuông của máy, hoặc một bài người dùng chọn trong máy, được chép vào ứng dụng nên xóa file gốc vẫn reo. Bài đó không phát được thì dùng chuông của máy | 2.1, chỉnh được từ 2.2.2, chọn bài từ 2.9 |
 | R07 | Reo được khi máy khóa bằng vân tay, mã PIN hoặc hình vẽ; nạp sẵn playlist lúc đặt | 2.2.1 |
 | R08 | Chỉ nghe thấy bài mới, không nghe bài cũ rồi mới đổi | 2.2.2 |
 | R09 | Tự kéo âm lượng khi reo dù máy đang tắt tiếng, xong trả lại như cũ; tắt được | 2.2.2 |
-| R10 | Tự bật Wi‑Fi trước báo thức nếu không có mạng (mặc định tắt); báo trước khi máy đang mất mạng | 2.2.2 |
+| R10 | Tự bật Wi‑Fi trước báo thức nếu không có mạng (mặc định tắt); báo trước khi máy đang mất mạng. Chỉ thử bật khi có báo thức; máy nào bắt chạm xác nhận mỗi lần thì ứng dụng nhận ra, nói rõ và không hỏi lúc sắp reo | 2.2.2, nhận ra máy hỏi từ 2.9 |
 | R11 | Báo lại sau 1 đến 30 phút, hoặc không có nút báo lại | 2.1 |
 | R12 | Năm cách tắt: chạm, vuốt, giữ, chạm 10 lần, giải toán | 2.2 |
 | R13 | Bộ màu, 16 kiểu đồng hồ, hình động trên thẻ; màn hình báo thức chỉnh riêng, có xem trước | 2.1, đồng hồ và hình động từ 2.7 |
@@ -49,5 +49,6 @@ Mỗi yêu cầu có một mã cố định. Mã được dùng trong [danh mụ
 ## Giới hạn đã biết
 
 - Android không cho ứng dụng nào tự bật dữ liệu di động.
+- HyperOS (Xiaomi, Android 14) bắt chạm xác nhận mỗi lần ứng dụng bật Wi‑Fi. Lúc người dùng đang ngủ thì không ai chạm, nên phải để Wi‑Fi hoặc dữ liệu di động bật sẵn. Mục "Quyền khác" không có lựa chọn cho phép luôn (Redmi Note 13 Pro 5G, HyperOS 1.0.3).
 - Android cũng không cho ứng dụng tự bật vị trí (GPS). Ứng dụng chỉ mở được đúng trang để người dùng gạt.
 - Khi máy khóa, Spotify không cho đổi playlist. Nếu nghe nhạc khác sau khi đặt báo thức, báo thức phát từ danh sách nghe sau cùng.

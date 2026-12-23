@@ -27,7 +27,7 @@ Mọi lớp đều dùng được `core` và `data`.
 | `data` | Nơi duy nhất đọc và ghi thiết lập, kèm giá trị mặc định; nạp file ngôn ngữ; nhật ký để báo lỗi | `Prefs`, `Journal`, `Languages`, `Store`, `Ringing`, `Parts` |
 | `spotify` | Mở playlist, phát, trộn bài, nạp sẵn, thử phát, bật Wi‑Fi | `Spotify`, `Playlists`, `Attempt`, `Preload`, `TrialPlay`, `Net` |
 | `weather` | Lấy và lưu dự báo từ Open‑Meteo; tìm nơi theo tên hoặc theo vị trí của máy | `Forecast`, `Here` |
-| `alarm` | Hẹn giờ với Android; dịch vụ reo và chuông dự phòng | `Alarms`, `RingService` |
+| `alarm` | Hẹn giờ với Android; dịch vụ reo và chuông dự phòng | `Alarms`, `RingService`, `Backup` |
 | `update` | Tải bản mới, kiểm tra rồi giao cho Android cài | `Updater` |
 | `ui.widget` | Các mảnh giao diện không biết gì về màn hình chứa chúng | `Ui`, `Theme`, `ClockFace`, `TimeInput`, `Level`, `StopView`, `Beat` (nhịp chung), `Layer`, `Row`, `Later`, `Motion`, `Cover`, `Clicks` |
 | `ui` | Bốn tab, bảng chọn giờ, màn hình báo thức, câu hỏi lần đầu | `Screen`, `Tiles`, `MainScreen`, `SleepTab`, `AlarmTab`, `LooksTab`, `WeatherCard`, `SettingsTab`, `ReportSheet`, `RingScreen` |

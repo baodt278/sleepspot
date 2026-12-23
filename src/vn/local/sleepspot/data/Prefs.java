@@ -12,10 +12,13 @@ public final class Prefs {
     public static final Key<Long> AT = number("at", 0L);                      // the pending alarm, 0 = none
     public static final Key<Integer> SNOOZE = number("snooze", 10);           // minutes, 0 = no snooze button
     public static final Key<Integer> FALLBACK = number("fallback", 30);       // seconds without music before the phone's own alarm sound
+    public static final Key<Boolean> BACKUP_OWN = flag("backupOwn", false);   // a song of the user's instead of that sound, see alarm/Backup
+    public static final Key<String> BACKUP_NAME = text("backupName", "");     // its name, "" = none picked yet
     public static final Key<Integer> STOP = number("stop", StopWay.TAP);
     public static final Key<Boolean> RAISE = flag("raise", true);             // set the volume while ringing
     public static final Key<Integer> VOLUME = number("vol", 70);              // percent, used when RAISE is on
     public static final Key<Boolean> WIFI = flag("wifi", false);              // turn Wi-Fi on before the alarm
+    public static final Key<Boolean> WIFI_ASKS = flag("wifiAsks", false);     // this phone wants a tap each time, see spotify/Net
     public static final Key<Boolean> PRELOAD = flag("preload", true);         // load the playlist when the alarm is set
 
     // Sleep

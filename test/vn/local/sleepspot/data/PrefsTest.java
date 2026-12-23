@@ -11,10 +11,10 @@ public class PrefsTest {
      * What is on people's phones. A line here may be added, never changed: a renamed key loses that setting on update,
      * and a changed default changes the app for everyone who never touched it.
      */
-    private static final String SAVED = "at=0 autoUpdate=true cardMotion= clicks=true clock=0 fall=14 fallback=30 helloLast= lang=vi loadAt=0 loadState=0 loadUri= pattern=1 picker=0 "
+    private static final String SAVED = "at=0 autoUpdate=true backupName= backupOwn=false cardMotion= clicks=true clock=0 fall=14 fallback=30 helloLast= lang=vi loadAt=0 loadState=0 loadUri= pattern=1 picker=0 "
             + "place= placeGps=false placeLooked=0 placeName= placePage=false preload=true press=0 quietFrom=-1 raise=true ringBack=0 ringClock=-1 ringHello= ringMotion= ringNote= "
             + "ringPattern=0 ringSize=125 ringSong=true ringText= snooze=10 sound=gear src= stop=0 theme=night updAt=0 updName= updNotes= vol=70 weather=false "
-            + "weatherAt=0 weatherData= welcome=false wh=7 wifi=false wm=0";
+            + "weatherAt=0 weatherData= welcome=false wh=7 wifi=false wifiAsks=false wm=0";
 
     private static List<Prefs.Key<?>> all() throws IllegalAccessException {
         List<Prefs.Key<?>> l = new ArrayList<>();

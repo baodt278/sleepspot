@@ -10,6 +10,7 @@ import android.os.*;
 import android.view.*;
 import android.widget.*;
 import vn.local.sleepspot.R;
+import vn.local.sleepspot.alarm.Backup;
 import vn.local.sleepspot.core.*;
 import vn.local.sleepspot.data.*;
 import vn.local.sleepspot.spotify.*;
@@ -88,7 +89,9 @@ public class MainScreen extends Screen {
         if (welcome == null) UpdateSheet.onOpen(this);
         WeatherCard.onOpen(this);
     }
-    @Override protected void onPause() { TestHands.front = null; Preload.front = null; h.removeCallbacks(everyMinute); super.onPause(); }
+    @Override protected void onPause() { TestHands.front = null; Preload.front = null; Backup.quiet(); h.removeCallbacks(everyMinute); super.onPause(); }
+
+    @Override public void onWindowFocusChanged(boolean on) { super.onWindowFocusChanged(on); Net.focused = on; }
 
     @Override protected void onDestroy() { TestHands.sheet = null; super.onDestroy(); }
 
@@ -128,7 +131,9 @@ public class MainScreen extends Screen {
     }
 
     @Override protected void onActivityResult(int code, int result, Intent data) {
-        if (code != SoundList.PICK || result != RESULT_OK || data == null || data.getData() == null) return;
+        if (result != RESULT_OK || data == null || data.getData() == null) return;
+        if (code == AlarmTab.PICK) { AlarmTab.picked(this, data.getData()); render(); }
+        if (code != SoundList.PICK) return;
         String error = Clicks.add(this, data.getData());
         Toast.makeText(this, error == null ? tr("sounds.added") : error, Toast.LENGTH_LONG).show();
         render();

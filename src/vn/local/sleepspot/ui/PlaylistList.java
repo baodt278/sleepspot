@@ -134,8 +134,8 @@ final class PlaylistList {
             f.setPadding(dp(a, 3), dp(a, 3), dp(a, 3), dp(a, 3));
             f.setBackground(round(a, 16, i == now[0] ? GOLD : BG));
             f.setSelected(i == now[0]);
-            f.setMinimumHeight(dp(a, 56));
-            f.addView(Tiles.cover(a, id, Cover.IDS[i], true), new FrameLayout.LayoutParams(-1, -1));
+            // A height of its own: on Android 14 a picture that fills its parent takes the whole sheet
+            f.addView(Tiles.cover(a, id, Cover.IDS[i], true), new FrameLayout.LayoutParams(-1, dp(a, 50)));
             f.setContentDescription(tr("cover." + Cover.IDS[i]));
             f.setOnClickListener(x -> { now[0] = i; mark.run(); });
             return f;

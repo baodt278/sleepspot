@@ -11,6 +11,7 @@
 | `GaugeTest` | R20 |
 | `DealTest` | R27 |
 | `LoadingTest` | R28 |
+| `WifiTryTest` | R10 |
 | `LangTest` | R15 |
 | `GreetingTest` | R21 |
 | `WeatherTest` | R23, R24 |
@@ -33,6 +34,10 @@ Phần dính tới Spotify, màn hình khóa và âm lượng chỉ thử đư�
 | T04 | Như T03 với máy khóa bằng mã PIN hoặc vân tay | Playlist được nạp lúc đặt, reo khi máy vẫn khóa | R07 |
 | T05 | Tắt mạng rồi để báo thức reo | Chuông của máy sau thời gian đã chọn | R06 |
 | T06 | Tắt Wi‑Fi, bật "Tự bật Wi‑Fi" | Wi‑Fi bật trước giờ reo | R10 |
+| T32 | Báo thức › Chuông dự phòng: chọn một file MP3 có tên bài, nghe thử, chọn một file hỏng; xóa file gốc, tắt mạng rồi cho reo | Hiện tên bài; file hỏng thì báo và giữ bài cũ; mất mạng vẫn reo bằng bài đã chọn, có ghi lý do | R06 |
+| T33 | Trên HyperOS mới cài: đặt báo thức lúc có mạng, tắt mạng, chờ reo | Không có câu hỏi bật Wi‑Fi nào hiện trước hay trong lúc reo | R10 |
+| T31 | Trên Android 10 và Android 14: mở "Sửa playlist" từ nút bút chì và từ "Xem tất cả", bấm Xóa hai lần; mở lần lượt mọi bảng | Playlist biến mất, số đếm giảm; bảng nào cũng thấy đủ nút | R05 |
+| T30 | Tắt Wi‑Fi, bật "Tự bật Wi‑Fi", mở ứng dụng khi chưa có báo thức; rồi đặt báo thức. Thử cả trên HyperOS | Mở ứng dụng thì không hỏi và không bật gì; đặt báo thức thì Wi‑Fi bật. Trên HyperOS có câu hỏi lúc đặt; sau đó tab Ngủ và Báo thức nói máy không cho tự bật | R10 |
 | T07 | Âm lượng nhạc về 0 trước khi reo | Vẫn kêu, tắt xong âm lượng về 0 | R09 |
 | T08 | Lần lượt năm cách tắt, và báo lại | Tắt đúng cách; báo lại đúng số phút | R11, R12 |
 | T09 | Mở bốn tab bằng cả hai ngôn ngữ, một màu tối và một màu sáng | Không chữ nào bị cắt hay lẫn ngôn ngữ | R13, R15 |

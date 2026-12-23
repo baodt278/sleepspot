@@ -87,8 +87,8 @@ final class AlarmSheets {
                 : tr("confirm.random_song", lists), DIM);
         boolean raise = Prefs.RAISE.get(a);
         line(a, c, R.drawable.ic_volume, raise ? tr("confirm.volume", Prefs.VOLUME.get(a)) : tr("confirm.volume_phone"), DIM);
-        if (Net.offline(a)) line(a, c, R.drawable.ic_wifi, Prefs.WIFI.get(a) ? tr("confirm.offline_wifi")
-                : tr("confirm.offline"), Prefs.WIFI.get(a) ? DIM : a.bad());
+        if (Net.offline(a)) line(a, c, R.drawable.ic_wifi, Net.alone(a) ? tr("confirm.offline_wifi")
+                : Prefs.WIFI.get(a) ? tr("confirm.offline_asks") : tr("confirm.offline"), Net.alone(a) ? DIM : a.bad());
         a.buttons(c, d, tr("confirm.set_alarm"), true, () -> { Alarms.set(a, at[0]); Preload.start(a); a.go(Screen.SLEEP); });
         d.show();
     }

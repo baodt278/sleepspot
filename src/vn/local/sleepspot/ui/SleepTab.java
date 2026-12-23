@@ -95,7 +95,7 @@ final class SleepTab {
         a.page.addView(c, wide(a, 0));
         if (Net.offline(a)) {
             LinearLayout w = a.panel(R.drawable.ic_wifi, tr("sleep.offline_title"));
-            Tiles.tip(a, w, Prefs.WIFI.get(a) ? tr("sleep.offline_wifi") : tr("sleep.offline"), Prefs.WIFI.get(a) ? DIM : a.bad());
+            Tiles.tip(a, w, Net.alone(a) ? tr("sleep.offline_wifi") : Prefs.WIFI.get(a) ? tr("sleep.offline_asks") : tr("sleep.offline"), Net.alone(a) ? DIM : a.bad());
             w.addView(a.small(tr("sleep.connect"), v -> Net.panel(a)), wide(a, 10));
         }
     }
